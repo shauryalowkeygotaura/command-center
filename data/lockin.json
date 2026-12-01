@@ -746,56 +746,6 @@
       ]
     },
     {
-      "id": "d-diamond-team",
-      "date": "2026-11-28",
-      "track": "t20",
-      "title": "Diamond Challenge 2027: pick 1 to 3 teammates and register the team",
-      "minutes": 30,
-      "how": [
-        "Registration opened 16 Sep. Team of 2 to 4. Concept is due 14 Jan 2027.",
-        "Pick people who will actually do work (Exun teammates are the obvious pool). Message them today with one line: 'Diamond Challenge team, concept due Jan 14, in?'",
-        "Register at diamondchallenge.org once 2 have said yes."
-      ]
-    },
-    {
-      "id": "d-roblox-2fa",
-      "date": "2026-11-28",
-      "track": "systems",
-      "title": "Roblox account: turn on 2FA and do the age check (nightcrew games are 16+ only until you do)",
-      "minutes": 10,
-      "how": [
-        "roblox.com > Settings > Security: turn on 2-Step Verification.",
-        "Settings > Account Info > Verify My Age (facial estimation is fine under 18).",
-        "Why: without both, every nightcrew game stays visible to 16+ players only and can never reach Roblox Kids or Select, where most players are.",
-        "Reply to Claude `roblox = 2fa + age checked`."
-      ]
-    },
-    {
-      "id": "d-vayuvani-answer-key",
-      "date": "2026-11-28",
-      "track": "t20",
-      "title": "VayuVani: send the two answer-key requests (Dr Shahzad Gani email + RTI for hourly source data)",
-      "minutes": 30,
-      "how": [
-        "Why: Kaun failed its blind test (local source calls at chance level). Only measured hourly source data can tune it toward a real accuracy number.",
-        "Open Code/vayuvani/docs/outreach/answer_key_requests.md. Both drafts are there, with what to check before sending.",
-        "Send the Dr Shahzad Gani (IIT Delhi) email from your own Gmail. It is also a mentorship and rec-letter opening, so read it once before sending.",
-        "File the RTI online for the hourly source data.",
-        "Tell Claude what came back."
-      ]
-    },
-    {
-      "id": "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm",
-      "date": "2026-11-28",
-      "track": "brand",
-      "title": "20‑minute brand engagement: reply to comments/DMs on @revengineee",
-      "minutes": 20,
-      "how": [
-        "Open Instagram",
-        "Respond to each pending comment/DM"
-      ]
-    },
-    {
       "id": "d-auto-2026-11-27-walk-to-new-delhi-dental-centre-and-intr",
       "date": "2026-11-28",
       "track": "clinic",
@@ -819,6 +769,56 @@
         "Paste each post's text and author line to Claude with: /li-comment. It writes a comment that adds a fact, a number or a counterpoint. No 'Great post!'.",
         "Post them yourself. Then reply to anyone who answers you within the day: the reply thread is where the profile visits come from.",
         "Note in the outcome box which comment got a reply from the author. Claude uses that to aim next month's picks."
+      ]
+    },
+    {
+      "id": "d-diamond-team",
+      "date": "2026-12-02",
+      "track": "t20",
+      "title": "Diamond Challenge 2027: pick 1 to 3 teammates and register the team",
+      "minutes": 30,
+      "how": [
+        "Registration opened 16 Sep. Team of 2 to 4. Concept is due 14 Jan 2027.",
+        "Pick people who will actually do work (Exun teammates are the obvious pool). Message them today with one line: 'Diamond Challenge team, concept due Jan 14, in?'",
+        "Register at diamondchallenge.org once 2 have said yes."
+      ]
+    },
+    {
+      "id": "d-roblox-2fa",
+      "date": "2026-12-02",
+      "track": "systems",
+      "title": "Roblox account: turn on 2FA and do the age check (nightcrew games are 16+ only until you do)",
+      "minutes": 10,
+      "how": [
+        "roblox.com > Settings > Security: turn on 2-Step Verification.",
+        "Settings > Account Info > Verify My Age (facial estimation is fine under 18).",
+        "Why: without both, every nightcrew game stays visible to 16+ players only and can never reach Roblox Kids or Select, where most players are.",
+        "Reply to Claude `roblox = 2fa + age checked`."
+      ]
+    },
+    {
+      "id": "d-vayuvani-answer-key",
+      "date": "2026-12-02",
+      "track": "t20",
+      "title": "VayuVani: send the two answer-key requests (Dr Shahzad Gani email + RTI for hourly source data)",
+      "minutes": 30,
+      "how": [
+        "Why: Kaun failed its blind test (local source calls at chance level). Only measured hourly source data can tune it toward a real accuracy number.",
+        "Open Code/vayuvani/docs/outreach/answer_key_requests.md. Both drafts are there, with what to check before sending.",
+        "Send the Dr Shahzad Gani (IIT Delhi) email from your own Gmail. It is also a mentorship and rec-letter opening, so read it once before sending.",
+        "File the RTI online for the hourly source data.",
+        "Tell Claude what came back."
+      ]
+    },
+    {
+      "id": "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm",
+      "date": "2026-12-02",
+      "track": "brand",
+      "title": "20‑minute brand engagement: reply to comments/DMs on @revengineee",
+      "minutes": 20,
+      "how": [
+        "Open Instagram",
+        "Respond to each pending comment/DM"
       ]
     },
     {
