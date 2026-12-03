@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LI comment drafts: Groq keys</title>
+<style>
+  body { background:#0A0807; color:#F0E4CC; font:14px/1.5 monospace; max-width:640px; margin:32px auto; padding:0 16px; }
+  textarea { width:100%; height:120px; background:#15100e; color:#F0E4CC; border:1px solid #722F37; border-radius:4px; padding:8px; font:inherit; }
+  button { margin-top:8px; background:#722F37; color:#F0E4CC; border:0; border-radius:4px; padding:6px 14px; font:inherit; cursor:pointer; }
+  code { background:#15100e; padding:1px 4px; }
+  .dim { color:#b8ab93; }
+</style>
+</head>
+<body>
+  <h1>Groq keys</h1>
+  <p class="dim">One key per line. Keys from <b>different</b> Groq accounts add up; two keys from one account share one quota.
+  They stay in this browser only (chrome.storage.local).</p>
+  <p class="dim">To copy your pool's LIVE keys (dead ones skipped, nothing printed), run in the Vault folder:<br>
+  <code>python Scripts/groq_keys_to_clipboard.py</code><br>
+  then paste below and Save.</p>
+  <textarea id="keys" spellcheck="false" placeholder="gsk_..."></textarea>
+  <button id="save">Save</button> <span id="msg" class="dim"></span>
+  <h2>Use</h2>
+  <ol class="dim">
+    <li>Open linkedin.com/feed and scroll past 10-15 posts.</li>
+    <li>Click the extension icon.</li>
+    <li>Drafts land in Command Center, DESK, LinkedIn. Copy one, click "open post", paste, edit, post.</li>
+  </ol>
+  <script src="options.js"></script>
+</body>
+</html>

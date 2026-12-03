@@ -66,6 +66,21 @@ export function Board() {
     setMounted(true);
   }, [today]);
 
+  // Deep link: #desk-linkedin opens DESK on its LinkedIn view (used by the
+  // LI comment drafts extension when drafts land).
+  useEffect(() => {
+    const go = () => {
+      const m = location.hash.match(/^#desk-(\w+)$/);
+      if (!m) return;
+      try { localStorage.setItem("cc.desk.view.v1", m[1]); } catch { /* ignore */ }
+      setTab("desk");
+      window.dispatchEvent(new CustomEvent("cc-desk-view", { detail: m[1] }));
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+
   function selectTab(id: TabId) {
     setTab(id);
     try {

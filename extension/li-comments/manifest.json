@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "LI comment drafts",
+  "version": "1.0.0",
+  "description": "Click on your scrolled LinkedIn feed: Groq drafts 2 comment options per post and lands them in the Command Center DESK > LinkedIn tab. You post them yourself.",
+  "permissions": ["storage", "scripting", "activeTab", "tabs"],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://api.groq.com/*",
+    "https://shauryalowkeygotaura.github.io/*",
+    "http://localhost:3000/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Draft comments for the posts on screen" },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://shauryalowkeygotaura.github.io/command-center/*",
+        "http://localhost:3000/*"
+      ],
+      "js": ["cc-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

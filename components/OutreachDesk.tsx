@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GH_OWNER } from "@/lib/pipelines";
 import { decryptDesk, EncBlob, WrongPassphrase } from "./desk/crypto";
+import { LiComments } from "./desk/LiComments";
 
 // DESK: Harvey's dashboard (Today / Conversations / Sends / Campaigns /
 // Activity / Controls), rebranded into the Command Center and fed by
@@ -285,6 +286,15 @@ export function OutreachDesk() {
     if (saved) void unlock(saved);
   }, [blob, priv, unlock]);
 
+  // #desk-linkedin (the LI comments extension) switches an already-open desk too.
+  useEffect(() => {
+    const onView = (e: Event) => {
+      const v = (e as CustomEvent<string>).detail as ViewId;
+      if (VIEWS.some((x) => x.id === v)) setView(v);
+    };
+    window.addEventListener("cc-desk-view", onView);
+    return () => window.removeEventListener("cc-desk-view", onView);
+  }, []);
   const pick = (v: ViewId) => { setView(v); try { localStorage.setItem(VIEW_STORE, v); } catch { /* ignore */ } };
   const d: PublicDesk | null = priv ?? pub;
   const funnelMax = useMemo(() => Math.max(1, ...(d ? FUNNEL.map((f) => d.funnel?.[f] ?? 0) : [1])), [d]);
@@ -391,6 +401,7 @@ export function OutreachDesk() {
           </div>
         )}
 
+        {view === "linkedin" && <div className="mb-8"><LiComments /></div>}
         {view === "linkedin" && needKey(
           <div className="grid gap-8">
             <PeopleQueue items={priv?.people_today ?? []} />
