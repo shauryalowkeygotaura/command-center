@@ -152,6 +152,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "2026-12-03, re 'nasa is in nov, diamond is till jan right': yes. NASA Space Apps was 14-15 Nov and is over. Diamond closes 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan), so the team and idea need locking in December.\n1. If you entered Space Apps, write what you built in one line for the T20 log.\n2. Pick 1-3 classmates aged 14-18 (team of 2-4, each student on one team only).\n3. Ask a teacher or parent aged 21+ to be adult advisor.\n4. Register the team at diamondchallenge.org.\n5. Pick the idea (I suggest the dental receptionist or VayuVani; both have real data).\n6. Tell me the names and the idea, and I draft the concept narrative with you.\nReply `t20 = spaceapps <what happened>, diamond <names>`.",
   },
   {
+    id: "h-top3-pipecat-prs",
+    text: "P1 · TOP 3 by 2027 (Deepgram, Sarvam, paid contract): start with Pipecat. Review PR #6028 this week, then claim issue #7134",
+    done: false,
+    seeded: true,
+    note: "Why: Deepgram owns Pipecat and Sarvam has services in it, so every merged Pipecat PR is proof for both top targets. Full plan: Code/job-hunt/TOP3.md.\n1. Review https://github.com/pipecat-ai/pipecat/pull/6028 (Sarvam STT reconnect): check it out, run it with a free Sarvam key, drop the websocket mid-call, comment what you tested.\n2. On https://github.com/pipecat-ai/pipecat/issues/7134 comment 'I'd like to take this', read PR #7131 first, then fix it with a test.\n3. Next: issue #7084 (mono audio labelled stereo).\n4. Check risefortheworld.org for the 2027 Rise cycle (ages 15-17, past deadlines late Jan).\n5. Mid-Feb, with 2+ merged PRs: I draft the message to James Hush (Deepgram).\nReply `pipecat = reviewed 6028` / `pr = <link>`.",
+  },
+  {
     id: "h-jobs-apply-3",
     text: "P1 · JOBS: 3 hand-picked applications are written (resume + answers each). Submit them: Flywheel today, Pump Up this week, StaysUp after a PR",
     done: false,
