@@ -152,6 +152,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "2026-12-03, re 'nasa is in nov, diamond is till jan right': yes. NASA Space Apps was 14-15 Nov and is over. Diamond closes 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan), so the team and idea need locking in December.\n1. If you entered Space Apps, write what you built in one line for the T20 log.\n2. Pick 1-3 classmates aged 14-18 (team of 2-4, each student on one team only).\n3. Ask a teacher or parent aged 21+ to be adult advisor.\n4. Register the team at diamondchallenge.org.\n5. Pick the idea (I suggest the dental receptionist or VayuVani; both have real data).\n6. Tell me the names and the idea, and I draft the concept narrative with you.\nReply `t20 = spaceapps <what happened>, diamond <names>`.",
   },
   {
+    id: "h-jobs-apply-3",
+    text: "P1 · JOBS: 3 hand-picked applications are written (resume + answers each). Submit them: Flywheel today, Pump Up this week, StaysUp after a PR",
+    done: false,
+    seeded: true,
+    note: "Why: you asked for up to 3 perfect jobs until you land 3. Everything is in the PRIVATE repo Code/job-hunt/apps/2026-12-03/<company>/ (resume.pdf + application.md with paste-ready answers). A cloud agent now picks new jobs at 8:30 IST daily and emails you.\n1. We The Flywheel (Agentic QA, hourly, worldwide): open application.md, paste the answers into https://wetheflywheel.com/en/careers/agentic-qa-engineer/, upload resume.pdf, then do their short assessment.\n2. Pump Up (fractional AI creator): build one workflow in Pump Up, record a 30-45s vertical walkthrough, then fill the form linked in application.md.\n3. StaysUp (AgentBus, Go): review one open PR, then fix flaky-test issue #203 after their Dec 4 release, then apply at staysup.io/apply with the PR link.\n4. After each submit, tell me 'applied <company>' so the tracker moves it; 'landed <company>' when one says yes (guardian signs any contract).\nReply `jobs = applied flywheel` etc.",
+  },
+  {
     id: "h-clipkontrast-first-payout",
     text: "P2 · CLIPKONTRAST: sign up with UPI and claim ONE campaign. Pays domestic UPI, which unblocks clipworks (Whop's payout was the blocker)",
     done: false,
@@ -185,13 +192,6 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "Why: pushing to master deploys to production, so this waits for your eyes and ears. Screenshots were checked; nobody has listened to the sounds yet.\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\"\n2. git checkout feat/cursor-sfx && npm run dev\n3. Open http://localhost:3000, click once to enable sound, hover links and the Hire Me button, scroll sections, try the mute button bottom-right.\n4. Happy: git checkout master && git merge feat/cursor-sfx && git push (this deploys).\nReply `portfolio = merge` or what to change.",
-  },
-  {
-    id: "h-jobs-digest-secret",
-    text: "P3 · JOB DIGEST: set one GitHub secret so the daily HN/YC jobs email reaches your personal Gmail, not the outreach inbox",
-    done: false,
-    seeded: true,
-    note: "Why: the daily digest (8:30 IST) is live. The first one already reached your Gmail from my laptop run; CI needs the recipient as a secret (my attempt to set it was blocked).\n1. Open a terminal in Code/client-acquisition-pipeline.\n2. Run: gh secret set JOBS_DIGEST_TO\n3. Paste your personal Gmail address and press Enter.\nReply `jobs = set`.",
   },
   {
     id: "h-groq-cleanup",
