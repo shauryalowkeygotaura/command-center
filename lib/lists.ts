@@ -103,6 +103,13 @@ export function mergeChecklistSeed(
 //   (connected: 28 Nov sessions hot-reloaded nightcrew into live Studio).
 export const HANDOFF_SEED: ChecklistItem[] = [
   {
+    id: "h-laptop-battery",
+    text: "P1 · LAPTOP BATTERY is dying (46% health, losing ~1,000 mWh a day): it shuts off on unplug. Check for swelling today, then get it replaced",
+    done: false,
+    seeded: true,
+    note: "Why: battery report (2026-12-03) shows 18,810 of 41,040 mWh after only 135 cycles, down from 36k in Sept. It reads 100% then drops to 1-3% and cuts out the moment you unplug. Software cannot fix this. A swollen cell is a fire risk.\n1. Look for swelling: trackpad lifted or stiff, gap at the bottom panel seam, laptop rocks on a flat table. If yes, stop charging it overnight and go to service this week.\n2. Until it is replaced: stay plugged in, save often.\n3. Get the serial: Settings > System > About (or the sticker under the laptop).\n4. Check warranty at support.hp.com/checkwarranty (bought ~May 2025, 1-year warranty is probably just over; still push HP, this is premature failure).\n5. Run HP's test: power off, power on while tapping F2 > Component Tests > Power > Battery. Screenshot the result (a 'Replace' verdict is what HP accepts).\n6. Note the battery part number (printed on the battery, or in the F2 test result) for model HP Laptop 15-fd1xxx.\n7. Replace it: HP service centre, or a local shop / genuine part online (expect roughly Rs 2,500-5,000). It is internal, a few screws on the bottom panel.\nReply `battery = swollen`, `battery = warranty ok`, or `battery = replaced`, plus the part number if you want me to price it.",
+  },
+  {
     id: "h-lockin-log-check",
     text: "P1 · OPEN LOCK IN and check for 'log ✓' in the button row at the top: it decides whether tonight's review reads your real day",
     done: false,
