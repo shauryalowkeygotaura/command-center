@@ -138,6 +138,34 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "2026-12-03, re 'nasa is in nov, diamond is till jan right': yes. NASA Space Apps was 14-15 Nov and is over. Diamond closes 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan), so the team and idea need locking in December.\n1. If you entered Space Apps, write what you built in one line for the T20 log.\n2. Pick 1-3 classmates aged 14-18 (team of 2-4, each student on one team only).\n3. Ask a teacher or parent aged 21+ to be adult advisor.\n4. Register the team at diamondchallenge.org.\n5. Pick the idea (I suggest the dental receptionist or VayuVani; both have real data).\n6. Tell me the names and the idea, and I draft the concept narrative with you.\nReply `t20 = spaceapps <what happened>, diamond <names>`.",
   },
   {
+    id: "h-clipkontrast-first-payout",
+    text: "P2 · CLIPKONTRAST: sign up with UPI and claim ONE campaign. Pays domestic UPI, which unblocks clipworks (Whop's payout was the blocker)",
+    done: false,
+    seeded: true,
+    note: "Why: ClipKontrast pays Rs 25 per 1K views straight to UPI, so the clipworks payout blocker is gone. But its own counters say Rs 0 paid out so far: prove one payout before scaling.\n1. On your phone, open https://clipkontrast.com and tap 'Start earning'.\n2. Sign up and add your UPI ID (a guardian's UPI if they ask for 18+).\n3. Open Campaigns, pick ONE live campaign, copy its stream link and rules.\n4. Paste the campaign link + rules into the Command Center INBOX.\n5. I cut the clips with clipworks/publikclip; you post 3 from your accounts and submit the links.\nReply `ck = signed up` + the campaign link, or `ck = skip`.",
+  },
+  {
+    id: "h-tapline-key",
+    text: "P2 · TAPLINE: drop the key in KEYS and tell me what Tapline is. I can't find it anywhere, so I can't test why it says 'invalid'",
+    done: false,
+    seeded: true,
+    note: "Why: you said Tapline has 100k free credits but shows 'invalid key'. It's not in the vault, Doppler or a web search (closest name: Taplio, the LinkedIn tool).\n1. Open the site where you got the key and copy the API key again with its copy button (not by selecting the text).\n2. Check it is the API key, not a project or workspace id.\n3. Command Center, INBOX tab, KEYS panel, smart drop: type 'tapline api key' and paste it.\n4. Drop the Tapline website URL into the INBOX.\nReply `tapline = <site url>`.",
+  },
+  {
+    id: "h-football-autopilot-mode",
+    text: "P2 · FOOTBALL autopilot: it uploads 3-5 PRIVATE videos to YouTube daily right now. Pick: keep auto-upload, or switch to render + review (ready, not pushed)",
+    done: false,
+    seeded: true,
+    note: "Why: the live workflow uploads private videos every day and its dry-run switch never worked. The render+review version (commit c860c32, local) renders, opens a review issue, and only uploads when you run publish.yml. It also resumes after Groq rate limits instead of losing the render.\nTo switch to render + review:\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/football-shorts-autopilot\"\n2. git pull --rebase && git push origin main\n3. After reviewing a run: gh workflow run publish.yml -f run_id=<id> -f asset=all\nTo stop everything now: gh workflow disable \"Football Shorts Autopilot\" -R shauryalowkeygotaura/football-shorts-autopilot\nFull write-up: Projects/render-autopilot-2026-12-03.md\nReply `football = review` or `football = keep`.",
+  },
+  {
+    id: "h-jobs-digest-secret",
+    text: "P3 · JOB DIGEST: set one GitHub secret so the daily HN/YC jobs email reaches your personal Gmail, not the outreach inbox",
+    done: false,
+    seeded: true,
+    note: "Why: the daily digest (8:30 IST) is live. The first one already reached your Gmail from my laptop run; CI needs the recipient as a secret (my attempt to set it was blocked).\n1. Open a terminal in Code/client-acquisition-pipeline.\n2. Run: gh secret set JOBS_DIGEST_TO\n3. Paste your personal Gmail address and press Enter.\nReply `jobs = set`.",
+  },
+  {
     id: "h-groq-cleanup",
     text: "P2 · RUN one Groq cleanup command: the revoked key still breaks autoshop's CI and 2 other projects",
     done: false,
@@ -303,5 +331,6 @@ const PHONE_HANDOFF_IDS = new Set([
   "h-clipworks-meta-app", // Meta developer phone verification
   "h-trial-reels-loop", // Instagram app settings
   "h-ca-whatsapp-template", // WhatsApp business number
+  "h-clipkontrast-first-payout", // UPI signup + posting clips
 ]);
 for (const h of HANDOFF_SEED) if (PHONE_HANDOFF_IDS.has(h.id)) h.phone = true;
