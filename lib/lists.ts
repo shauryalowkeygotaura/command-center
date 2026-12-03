@@ -124,6 +124,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "2026-11-24: this is the missing Roblox connection. roblox.py and all 3 workflows already read these values, but none are set, so the smoke test and publish stages skip every run.\n1. On create.roblox.com, click Create, make a new empty Baseplate experience named 'nightcrew test'. Keep it private.\n2. Make 2 more empty experiences: 'nightcrew slot 1' and 'nightcrew slot 2'.\n3. For each one, open it in Creator Hub. The URL holds the universe id, and Places shows the place id. Write each down as universeId:placeId.\n4. Open create.roblox.com/dashboard/credentials, then API Keys, then Create API Key. Name it nightcrew.\n5. Add API system 'universe-places' with Write, and 'Luau execution session' (universe.place.luau-execution-session) with Write.\n6. Add 'assets' with Read and Write, and 'universe.thumbnail' with Read and Write.\n7. For each permission, pick only the 3 nightcrew experiences, not your whole account.\n8. Accepted IP addresses: 0.0.0.0/0 (GitHub runners change IP). Set an expiry of 90 days.\n9. Click Save, then copy the key (it is shown once).\n10. In a terminal: `gh secret set ROBLOX_API_KEY -R shauryalowkeygotaura/nightcrew`, then paste the key and press Enter.\n11. `gh variable set NIGHTCREW_TEST_SLOT -R shauryalowkeygotaura/nightcrew -b <test universeId:placeId>`\n12. `gh variable set NIGHTCREW_SLOTS -R shauryalowkeygotaura/nightcrew -b <slot1>,<slot2>`\n13. `gh variable set NIGHTCREW_CREATOR -R shauryalowkeygotaura/nightcrew -b user:<your Roblox user id>` (the number in your profile URL).\nReply `roblox key = set` and I run the smoke stage on the next game.",
   },
   {
+    id: "h-nightcrew-studio-verify",
+    text: "P2 · NIGHTCREW place1: open Studio so I can screenshot-test the new worlds, eggs, animations and metamorphosis looks (built, not yet seen live)",
+    done: false,
+    seeded: true,
+    note: "Why: commit bff43ca added 4 worlds unlocked by metamorphosis (Crystal Caverns, Sky Kingdom, Ember Wastes, Cosmic Rift), 8 new eggs, cheer/flex/point/power poses, pet celebrations, form auras/trails/sigils and new halo/crown/horns/tail. All gates + 141 tests pass, but Studio was closed so nothing is visually checked.\n1. Open Roblox Studio and load C:/Users/shaur/Downloads/Place1.rbxl (or Code/nightcrew/playtest/place1.rbxlx for the newest build; backup at playtest/backups/place1-2026-12-03.rbxlx).\n2. Stay in Edit mode and keep the window visible (not minimized), so screenshots work.\n3. Start a Claude session in Code/nightcrew and say: verify bff43ca in Studio.\n4. I hot-load the bundle, use Admin (+5 rebirths, Go to each world) and screenshot portals, landmarks, sky moods, arrival cutscenes, world egg stations and form FX, then fix what looks off.\n5. After that, playtest yourself and tell me what feels wrong.\nReply `studio = open`.",
+  },
+  {
     id: "h-vayuvani-answer-key",
     text: "P1 · POST the VayuVani RTI to DPCC (booked online via India Post). The email to Dr Shahzad Gani is SENT",
     done: false,
@@ -160,10 +167,24 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-football-autopilot-mode",
-    text: "P2 · FOOTBALL autopilot: it uploads 3-5 PRIVATE videos to YouTube daily right now. Pick: keep auto-upload, or switch to render + review (ready, not pushed)",
+    text: "P2 · FOOTBALL autopilot is now RENDER + REVIEW (pushed 3 Dec). Run one test, and delete the old private uploads if you want",
     done: false,
     seeded: true,
-    note: "Why: the live workflow uploads private videos every day and its dry-run switch never worked. The render+review version (commit c860c32, local) renders, opens a review issue, and only uploads when you run publish.yml. It also resumes after Groq rate limits instead of losing the render.\nTo switch to render + review:\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/football-shorts-autopilot\"\n2. git pull --rebase && git push origin main\n3. After reviewing a run: gh workflow run publish.yml -f run_id=<id> -f asset=all\nTo stop everything now: gh workflow disable \"Football Shorts Autopilot\" -R shauryalowkeygotaura/football-shorts-autopilot\nFull write-up: Projects/render-autopilot-2026-12-03.md\nReply `football = review` or `football = keep`.",
+    note: "Why: before 3 Dec it uploaded 3-5 private videos a day and its dry-run switch never worked. Now it renders, opens a GitHub issue for review, and only uploads when you run publish.yml.\n1. Run: gh workflow run \"Football Shorts Autopilot\" -R shauryalowkeygotaura/football-shorts-autopilot\n2. Open the run: it must say '[DRY RUN] would upload', have a download, and open a render-review issue.\n3. Watch the clips. If good: gh workflow run publish.yml -R shauryalowkeygotaura/football-shorts-autopilot -f run_id=<run id> -f asset=all (uploads PRIVATE).\n4. Optional: delete the old private uploads in YouTube Studio > Content.\nFull write-up: Projects/render-autopilot-2026-12-03.md\nReply `football = ok` or what broke.",
+  },
+  {
+    id: "h-render-queues-empty",
+    text: "P2 · RENDER queues are EMPTY: vtuber-render needs scripts, format-render needs new briefs. Both crons run but skip",
+    done: false,
+    seeded: true,
+    note: "Why: both daily renders are live and open a review issue when they finish, but every run for a week skipped with nothing to render.\n1. vtuber-render: write a script as Code/vtuber-render/scripts/queue/YYYY-MM-DD-slug.txt (or drop the idea in INBOX and I write it).\n2. format-render: in Code/format-engine run the pipeline up to the 'brief' step for 2-3 new topics, then commit + push the brief files (or reply with topics and I do it).\nReply `vtuber = <topic>` and/or `format = <topics>`.",
+  },
+  {
+    id: "h-portfolio-cursor-sfx",
+    text: "P3 · PORTFOLIO: new cursor + UI sounds are on branch feat/cursor-sfx (pushed, NOT merged). Preview, then merge or bin",
+    done: false,
+    seeded: true,
+    note: "Why: pushing to master deploys to production, so this waits for your eyes and ears. Screenshots were checked; nobody has listened to the sounds yet.\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\"\n2. git checkout feat/cursor-sfx && npm run dev\n3. Open http://localhost:3000, click once to enable sound, hover links and the Hire Me button, scroll sections, try the mute button bottom-right.\n4. Happy: git checkout master && git merge feat/cursor-sfx && git push (this deploys).\nReply `portfolio = merge` or what to change.",
   },
   {
     id: "h-jobs-digest-secret",
