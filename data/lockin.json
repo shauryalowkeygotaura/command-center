@@ -746,8 +746,19 @@
       ]
     },
     {
+      "id": "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm",
+      "date": "2026-12-02",
+      "track": "brand",
+      "title": "20‑minute brand engagement: reply to comments/DMs on @revengineee",
+      "minutes": 20,
+      "how": [
+        "Open Instagram",
+        "Respond to each pending comment/DM"
+      ]
+    },
+    {
       "id": "d-auto-2026-11-27-walk-to-new-delhi-dental-centre-and-intr",
-      "date": "2026-11-28",
+      "date": "2026-12-04",
       "track": "clinic",
       "title": "Walk to New Delhi Dental Centre and introduce voice‑agent demo",
       "minutes": 45,
@@ -759,7 +770,7 @@
     },
     {
       "id": "d-li-comments-2026-12",
-      "date": "2026-12-01",
+      "date": "2026-12-04",
       "track": "brand",
       "title": "LinkedIn comment session (Dec): 10 sharp comments on posts that matter",
       "minutes": 30,
@@ -773,7 +784,7 @@
     },
     {
       "id": "d-diamond-team",
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "track": "t20",
       "title": "Diamond Challenge 2027: pick 1 to 3 teammates and register the team",
       "minutes": 30,
@@ -785,7 +796,7 @@
     },
     {
       "id": "d-roblox-2fa",
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "track": "systems",
       "title": "Roblox account: turn on 2FA and do the age check (nightcrew games are 16+ only until you do)",
       "minutes": 10,
@@ -798,7 +809,7 @@
     },
     {
       "id": "d-vayuvani-answer-key",
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "track": "t20",
       "title": "VayuVani: send the two answer-key requests (Dr Shahzad Gani email + RTI for hourly source data)",
       "minutes": 30,
@@ -808,17 +819,6 @@
         "Send the Dr Shahzad Gani (IIT Delhi) email from your own Gmail. It is also a mentorship and rec-letter opening, so read it once before sending.",
         "File the RTI online for the hourly source data.",
         "Tell Claude what came back."
-      ]
-    },
-    {
-      "id": "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm",
-      "date": "2026-12-02",
-      "track": "brand",
-      "title": "20‑minute brand engagement: reply to comments/DMs on @revengineee",
-      "minutes": 20,
-      "how": [
-        "Open Instagram",
-        "Respond to each pending comment/DM"
       ]
     },
     {
