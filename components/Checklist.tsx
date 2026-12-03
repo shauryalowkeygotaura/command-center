@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChecklistItem, mergeChecklistSeed } from "@/lib/lists";
+import { phoneWindow, type PhoneWindow } from "@/lib/phoneWindow";
+
+const PHONE_FILTER_KEY = "revengine.command-center.handoffs.phoneOnly.v1";
 import {
   EXPECTED_OWNER,
   findOrCreateInboxGist,
@@ -40,6 +43,7 @@ export function Checklist({
   replies = false,
   exportForClaude = false,
   sync = false,
+  phoneFilter = false,
 }: {
   title: string;
   store: Store;
@@ -54,8 +58,32 @@ export function Checklist({
   // sync: cross-device gist sync (inbox only) — same pasted PAT as HABITS.
   // Items get updatedAt stamps and deletes become tombstones so they merge.
   sync?: boolean;
+  // phoneFilter: header chip that narrows the list to items tagged `phone`
+  // (needs the phone in hand) and shows whether the phone window is open now.
+  phoneFilter?: boolean;
 }) {
   const [items, setItems] = useState<ChecklistItem[]>([]);
+  const [phoneOnly, setPhoneOnly] = useState(false);
+  const [pw, setPw] = useState<PhoneWindow | null>(null);
+  useEffect(() => {
+    if (!phoneFilter) return;
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- house hydration pattern
+      setPhoneOnly(window.localStorage.getItem(PHONE_FILTER_KEY) === "1");
+    } catch {}
+    const tick = () => setPw(phoneWindow());
+    tick();
+    const t = window.setInterval(tick, 60_000);
+    return () => window.clearInterval(t);
+  }, [phoneFilter]);
+  function togglePhoneOnly() {
+    setPhoneOnly((v) => {
+      try {
+        window.localStorage.setItem(PHONE_FILTER_KEY, v ? "0" : "1");
+      } catch {}
+      return !v;
+    });
+  }
   const [mounted, setMounted] = useState(false);
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
@@ -266,6 +294,8 @@ export function Checklist({
   // Tombstoned items stay in state (they still need to sync out) but never render.
   const visible = items.filter((i) => !i.deleted);
   const done = visible.filter((i) => i.done).length;
+  const shown = phoneFilter && phoneOnly ? visible.filter((i) => i.phone) : visible;
+  const phoneOpenCount = visible.filter((i) => i.phone && !i.done).length;
   const showCopy = replies || exportForClaude;
 
   const syncChip =
@@ -284,6 +314,20 @@ export function Checklist({
           {title}
         </span>
         <div className="flex items-center gap-3">
+          {phoneFilter && mounted && pw && (
+            <button
+              onClick={togglePhoneOnly}
+              aria-pressed={phoneOnly}
+              title="Show only handoffs that need your phone in hand"
+              className={`rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide transition ${
+                phoneOnly
+                  ? "border-burgundy-bright bg-burgundy-bright/20 text-cream"
+                  : "border-line text-indigo hover:text-burgundy-bright"
+              } ${pw.open ? "animate-pulse" : ""}`}
+            >
+              📱 {phoneOpenCount} · {pw.label}
+            </button>
+          )}
           {showCopy && mounted && (
             <button
               onClick={copyForClaude}
@@ -343,11 +387,13 @@ export function Checklist({
 
       {!mounted ? (
         <p className="p-3 font-mono text-xs text-cream-dim">loading…</p>
-      ) : visible.length === 0 ? (
-        <p className="p-4 font-mono text-xs text-cream-dim">{emptyText}</p>
+      ) : shown.length === 0 ? (
+        <p className="p-4 font-mono text-xs text-cream-dim">
+          {visible.length > 0 ? "Nothing here needs your phone." : emptyText}
+        </p>
       ) : (
         <ul className="space-y-0.5 p-2">
-          {visible.map((it) => (
+          {shown.map((it) => (
             <li
               key={it.id}
               className="group rounded px-2 py-1.5 hover:bg-panel-2"
@@ -369,6 +415,9 @@ export function Checklist({
                     it.done ? "text-cream-dim line-through" : "text-cream"
                   }`}
                 >
+                  {phoneFilter && it.phone && !phoneOnly && (
+                    <span title="needs your phone" className="mr-1">📱</span>
+                  )}
                   {it.text}
                   {it.seeded && (
                     <span className="ml-1.5 align-middle font-mono text-[10px] text-indigo">

@@ -189,6 +189,7 @@ export function Board() {
                 placeholder="+ add your own note"
                 emptyText="Things only you can do for me show up here."
                 replies
+                phoneFilter
               />
             )}
 

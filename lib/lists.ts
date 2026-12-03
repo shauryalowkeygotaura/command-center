@@ -10,6 +10,7 @@ export interface ChecklistItem {
   done: boolean;
   note?: string;
   seeded?: boolean; // true = comes from a code seed (HANDOFF_SEED), not hand-added
+  phone?: boolean; // needs Shaurya's PHONE (OTP, app, call, camera). Phone hours: lib/phoneWindow.ts
   // Your answer back to me on a handoff. replyStatus is the one-tap verdict;
   // reply is optional free text. Both survive seed refreshes and are surfaced
   // by the "Copy replies for Claude" button so I can act on them next session.
@@ -59,7 +60,7 @@ export function mergeChecklistSeed(
   const byId = new Map(existing.map((it) => [it.id, it]));
   const seeded = seed.map((s) => {
     const it = byId.get(s.id);
-    return it ? { ...it, text: s.text, note: s.note, seeded: true } : s;
+    return it ? { ...it, text: s.text, note: s.note, phone: s.phone, seeded: true } : s;
   });
   const handAdded = existing.filter((it) => !it.seeded && !seed.some((s) => s.id === it.id));
   return [...seeded, ...handAdded];
@@ -296,3 +297,23 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Full list mapped to your projects: Deliverables/github-student-pack-picks-2026-09-25.md.\n1. Open education.github.com/pack while logged in.\n2. Open the file and tick the picks you want.\n3. Claim Doppler Team first (removes the 10-project cap).\n4. Claim the free domain (Namecheap or name.com offer).\nReply `pack = <picks>` and I wire each one.",
   },
 ];
+
+// Handoffs that need the PHONE in hand (OTP / authenticator, an app only on the
+// phone, a call, the mic or camera). He only has it 14:00-17:00 IST, and till
+// 19:30 on Sun + Wed, so the HANDOFFS tab can filter to just these. Tag new
+// handoffs here when adding them.
+const PHONE_HANDOFF_IDS = new Set([
+  "h-roblox-creator-ready", // 2FA + age check
+  "h-dental-targets-tier-a", // walk-ins, maps + calls
+  "h-t20-deadlines", // messaging teammates + advisor
+  "h-revengine-ig-autopost", // posting from the Instagram app
+  "h-oracle-free-server", // SMS verification at signup
+  "h-mistral-free-api", // phone-number verification
+  "h-reel-brain-login", // Instagram login OTP
+  "h-rt-agent-mic", // talk to the Jio agent
+  "h-vtuber-avatar", // record voice into the phone
+  "h-clipworks-meta-app", // Meta developer phone verification
+  "h-trial-reels-loop", // Instagram app settings
+  "h-ca-whatsapp-template", // WhatsApp business number
+]);
+for (const h of HANDOFF_SEED) if (PHONE_HANDOFF_IDS.has(h.id)) h.phone = true;
