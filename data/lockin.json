@@ -654,18 +654,6 @@
   ],
   "dated": [
     {
-      "id": "d-auto-2026-11-13-call-dua-care-homes-for-scam-safety-sess",
-      "date": "2026-11-23",
-      "track": "seniors",
-      "title": "Call Dua Care Homes for scam‑safety session",
-      "minutes": 30,
-      "how": [
-        "dial number",
-        "explain session outline",
-        "schedule date"
-      ]
-    },
-    {
       "id": "d-exun-national-youth-robotics-challenge-nyrc-2027",
       "date": "2026-11-23",
       "track": "t20",
@@ -746,29 +734,6 @@
       ]
     },
     {
-      "id": "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm",
-      "date": "2026-12-02",
-      "track": "brand",
-      "title": "20‑minute brand engagement: reply to comments/DMs on @revengineee",
-      "minutes": 20,
-      "how": [
-        "Open Instagram",
-        "Respond to each pending comment/DM"
-      ]
-    },
-    {
-      "id": "d-auto-2026-11-27-walk-to-new-delhi-dental-centre-and-intr",
-      "date": "2026-12-05",
-      "track": "clinic",
-      "title": "Walk to New Delhi Dental Centre and introduce voice‑agent demo",
-      "minutes": 45,
-      "how": [
-        "Walk to centre",
-        "Ask to meet manager",
-        "Show 2‑minute demo"
-      ]
-    },
-    {
       "id": "d-li-comments-2026-12",
       "date": "2026-12-05",
       "track": "brand",
@@ -783,8 +748,43 @@
       ]
     },
     {
+      "id": "d-auto-2026-11-13-call-dua-care-homes-for-scam-safety-sess",
+      "date": "2026-12-08",
+      "track": "seniors",
+      "title": "Call Dua Care Homes for scam‑safety session",
+      "minutes": 30,
+      "how": [
+        "dial number",
+        "explain session outline",
+        "schedule date"
+      ]
+    },
+    {
+      "id": "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm",
+      "date": "2026-12-08",
+      "track": "brand",
+      "title": "20‑minute brand engagement: reply to comments/DMs on @revengineee",
+      "minutes": 20,
+      "how": [
+        "Open Instagram",
+        "Respond to each pending comment/DM"
+      ]
+    },
+    {
+      "id": "d-auto-2026-11-27-walk-to-new-delhi-dental-centre-and-intr",
+      "date": "2026-12-08",
+      "track": "clinic",
+      "title": "Walk to New Delhi Dental Centre and introduce voice‑agent demo",
+      "minutes": 45,
+      "how": [
+        "Walk to centre",
+        "Ask to meet manager",
+        "Show 2‑minute demo"
+      ]
+    },
+    {
       "id": "d-diamond-team",
-      "date": "2026-12-05",
+      "date": "2026-12-08",
       "track": "t20",
       "title": "Diamond Challenge 2027: pick 1 to 3 teammates and register the team",
       "minutes": 30,
@@ -796,7 +796,7 @@
     },
     {
       "id": "d-roblox-2fa",
-      "date": "2026-12-05",
+      "date": "2026-12-08",
       "track": "systems",
       "title": "Roblox account: turn on 2FA and do the age check (nightcrew games are 16+ only until you do)",
       "minutes": 10,
@@ -809,7 +809,7 @@
     },
     {
       "id": "d-vayuvani-answer-key",
-      "date": "2026-12-05",
+      "date": "2026-12-08",
       "track": "t20",
       "title": "VayuVani: send the two answer-key requests (Dr Shahzad Gani email + RTI for hourly source data)",
       "minutes": 30,
