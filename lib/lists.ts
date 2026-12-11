@@ -73,6 +73,7 @@ export function mergeChecklistSeed(
 //   P1 = this week, money or a live person waiting. P2 = unblocks automation
 //   or closes a real risk. P3 = parked or nice to have. RULE: every time a
 //   handoff is added, re-rank the WHOLE list, not just prepend the new one.
+// Retired 2026-12-11: h-portfolio-cursor-sfx (merged to master: 093f2b4 + 930e920).
 // Retired 2026-11-24: h-voice-pacing (picked E_orpheus_diana_onecall; now the format-render default),
 //   h-groq-key-dead (replaced by h-groq-cleanup, one command). Every note is now numbered steps (asked 2026-11-24).
 // Retired 2026-11-18: h-vayuvani-kaun-merge (PR #4 merged 18 Nov).
@@ -166,6 +167,20 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: you asked for up to 3 perfect jobs until you land 3. Everything is in the PRIVATE repo Code/job-hunt/apps/2026-12-03/<company>/ (resume.pdf + application.md with paste-ready answers). A cloud agent now picks new jobs at 8:30 IST daily and emails you.\n1. We The Flywheel (Agentic QA, hourly, worldwide): open application.md, paste the answers into https://wetheflywheel.com/en/careers/agentic-qa-engineer/, upload resume.pdf, then do their short assessment.\n2. Pump Up (fractional AI creator): build one workflow in Pump Up, record a 30-45s vertical walkthrough, then fill the form linked in application.md.\n3. StaysUp (AgentBus, Go): review one open PR, then fix flaky-test issue #203 after their Dec 4 release, then apply at staysup.io/apply with the PR link.\n4. After each submit, tell me 'applied <company>' so the tracker moves it; 'landed <company>' when one says yes (guardian signs any contract).\nReply `jobs = applied flywheel` etc.",
   },
   {
+    id: "h-portfolio-domain",
+    text: "P2 · CLAIM a free .dev / .studio domain for the portfolio (Name.com, GitHub Student Pack). Open now: revengine.studio, shandilya.dev",
+    done: false,
+    seeded: true,
+    note: "Why: revengine-studio.vercel.app reads like a test link; a real domain is free for year 1 through the Student Pack (Name.com offer: .dev, .app, .studio, .live and 20+ more). Checked open on 11 Dec: revengine.studio, shandilya.dev, shauryavs.dev, shauryavardhan.dev, revengineee.dev, shaurya.app, shaurya.live. Taken: revengine.dev, shaurya.dev, revengine.app. My pick: revengine.studio (matches the current URL and the @revengineee brand); shandilya.dev if you want the .dev.\n1. Open https://education.github.com/pack while logged in to GitHub, search 'Name.com', click 'Get access' (or go to https://name.com/partner/github-students).\n2. Sign in to Name.com with GitHub and approve the link. Use an email no other Name.com account has, or the offer gets flagged as a duplicate.\n3. Search your pick. In the cart the domain line must show $0.00 for year 1; if it shows a price, that TLD isn't in the free list, so try the next name. Note the renewal price shown for year 2.\n4. Check out. If it asks for a card at $0, stop and reply 'card wall' instead of entering one.\n5. Open https://vercel.com, project 'portfolio' > Settings > Domains > Add, type the domain, choose 'Add' (keep the www redirect it suggests).\n6. Vercel shows the DNS records it wants. On Name.com go to My Domains > your domain > Manage DNS Records and add exactly those (usually A @ 76.76.21.21 and CNAME www cname.vercel-dns.com). Delete any default parking A/CNAME records first.\n7. Wait until Vercel shows 'Valid Configuration' (5-30 min). HTTPS is automatic; .dev only works over HTTPS, which Vercel handles.\nReply `domain = <name>` and I switch the sitemap, metadata and NEXT_PUBLIC_BASE_URL to it.",
+  },
+  {
+    id: "h-portfolio-declutter",
+    text: "P2 · PORTFOLIO declutter is on branch declutter-work-pages (NOT merged): 3 featured projects, /work pages, voice = contact. Look, then merge",
+    done: false,
+    seeded: true,
+    note: "Why: master deploys straight to production, so this waits for your eyes. Homepage went from 7,919px to 5,068px; easter eggs untouched. Project pages still use a placeholder hero until you send inspo for each.\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\"\n2. git checkout declutter-work-pages && npm run dev\n3. Open http://localhost:3000, scroll the homepage, click a featured card and a line in 'Also built', try the voice box at the bottom.\n4. Happy: git checkout master && git merge declutter-work-pages && git push (this deploys).\nReply `declutter = merge` or what to change.",
+  },
+  {
     id: "h-clipkontrast-first-payout",
     text: "P2 · CLIPKONTRAST: sign up with UPI and claim ONE campaign. Pays domestic UPI, which unblocks clipworks (Whop's payout was the blocker)",
     done: false,
@@ -192,13 +207,6 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "Why: both daily renders are live and open a review issue when they finish, but every run for a week skipped with nothing to render.\n1. vtuber-render: write a script as Code/vtuber-render/scripts/queue/YYYY-MM-DD-slug.txt (or drop the idea in INBOX and I write it).\n2. format-render: in Code/format-engine run the pipeline up to the 'brief' step for 2-3 new topics, then commit + push the brief files (or reply with topics and I do it).\nReply `vtuber = <topic>` and/or `format = <topics>`.",
-  },
-  {
-    id: "h-portfolio-cursor-sfx",
-    text: "P3 · PORTFOLIO: new cursor + UI sounds are on branch feat/cursor-sfx (pushed, NOT merged). Preview, then merge or bin",
-    done: false,
-    seeded: true,
-    note: "Why: pushing to master deploys to production, so this waits for your eyes and ears. Screenshots were checked; nobody has listened to the sounds yet.\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\"\n2. git checkout feat/cursor-sfx && npm run dev\n3. Open http://localhost:3000, click once to enable sound, hover links and the Hire Me button, scroll sections, try the mute button bottom-right.\n4. Happy: git checkout master && git merge feat/cursor-sfx && git push (this deploys).\nReply `portfolio = merge` or what to change.",
   },
   {
     id: "h-groq-cleanup",
@@ -345,7 +353,7 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     text: "P3 · PICK your GitHub Student Pack offers (my shortlist: Doppler Team, a free domain, Sentry, BrowserStack)",
     done: false,
     seeded: true,
-    note: "Full list mapped to your projects: Deliverables/github-student-pack-picks-2026-09-25.md.\n1. Open education.github.com/pack while logged in.\n2. Open the file and tick the picks you want.\n3. Claim Doppler Team first (removes the 10-project cap).\n4. Claim the free domain (Namecheap or name.com offer).\nReply `pack = <picks>` and I wire each one.",
+    note: "Full list mapped to your projects: Deliverables/github-student-pack-picks-2026-09-25.md.\n1. Open education.github.com/pack while logged in.\n2. Open the file and tick the picks you want.\n3. Claim Doppler Team first (removes the 10-project cap).\n4. Domain: now its own handoff (h-portfolio-domain, Name.com).\nReply `pack = <picks>` and I wire each one.",
   },
 ];
 
