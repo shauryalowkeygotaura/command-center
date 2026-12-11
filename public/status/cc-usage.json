@@ -1,12 +1,12 @@
 {
-  "ts": "2026-12-11T18:21:46Z",
-  "todayTokens": 270531056,
-  "todayCostUsd": 533.85,
-  "weekTokens": 290319566,
-  "live5hTokens": 195256054,
-  "live5hCostUsd": 361.33,
-  "peak5hTokens": 195256054,
-  "burnTokPerMin": 4820,
-  "burnCostPerHour": 137.46,
+  "ts": "2026-12-11T18:30:22Z",
+  "todayTokens": 286938265,
+  "todayCostUsd": 561.54,
+  "weekTokens": 306726775,
+  "live5hTokens": 211663263,
+  "live5hCostUsd": 389.02,
+  "peak5hTokens": 211663263,
+  "burnTokPerMin": 3540,
+  "burnCostPerHour": 197.31,
   "limitNote": "Estimated from local transcripts (list-price cost). Rate limits reset on a rolling 5h + weekly window."
 }
