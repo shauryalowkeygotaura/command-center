@@ -175,10 +175,10 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-portfolio-declutter",
-    text: "P2 · PORTFOLIO declutter is on branch declutter-work-pages (NOT merged): 3 featured projects, /work pages, voice = contact. Look, then merge",
+    text: "P2 · PORTFOLIO declutter is on branch declutter-work-pages (NOT merged): 4 featured (VayuVani, voicezero, nightcrew, Content Studio), /work pages, voice = contact. Look, then merge",
     done: false,
     seeded: true,
-    note: "Why: master deploys straight to production, so this waits for your eyes. Homepage went from 7,919px to 5,068px; easter eggs untouched. Project pages still use a placeholder hero until you send inspo for each.\n1. cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\"\n2. git checkout declutter-work-pages && npm run dev\n3. Open http://localhost:3000, scroll the homepage, click a featured card and a line in 'Also built', try the voice box at the bottom.\n4. Happy: git checkout master && git merge declutter-work-pages && git push (this deploys).\nReply `declutter = merge` or what to change.",
+    note: "Why: master deploys straight to production, so this waits for your eyes. Homepage is about a third shorter; easter eggs untouched. Project pages use a placeholder hero until you send inspo for each.\n1. Open https://portfolio-git-dec-9032e1-shauryavardhanshandilya-9309s-projects.vercel.app while logged in to Vercel (previews are login-protected).\n2. Scroll the homepage, click a featured card and a line under 'Also built', try the voice box at the bottom.\n3. Happy: cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\" then git checkout master && git merge declutter-work-pages && git push (this deploys).\nReply `declutter = merge` or what to change.",
   },
   {
     id: "h-clipkontrast-first-payout",
