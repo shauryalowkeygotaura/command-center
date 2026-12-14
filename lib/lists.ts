@@ -137,14 +137,7 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     text: "P1 · PIPECAT #7388 is CLAIMED and FIXED (branch on your fork, 3 new tests). Open the PR if it isn't open yet, then answer the maintainer",
     done: false,
     seeded: true,
-    note: "2026-12-14: claimed #7388 for you (comment https://github.com/pipecat-ai/pipecat/issues/7388#issuecomment-7697672861). The fix + 3 regression tests are on branch fix/gemini-live-multipart-model-turn of github.com/shauryalowkeygotaura/pipecat (commit 6189b84). All 3 tests fail on main and pass with the fix; 92 existing Gemini Live tests pass. PR text: C:/Users/shaur/AppData/Local/Temp/claude/s/470791342323/scratchpad/pr7388.md.
-1. Check https://github.com/pipecat-ai/pipecat/pulls?q=author:shauryalowkeygotaura. If the PR is there, skip to step 4.
-2. Open https://github.com/shauryalowkeygotaura/pipecat/pull/new/fix/gemini-live-multipart-model-turn, title 'Gemini Live: handle every part of a model turn', paste the PR text, Create.
-3. Note the PR number, tell me, and I add changelog/<number>.fixed.md (CI fails without it).
-4. When a maintainer comments, paste it here; I draft the reply and any changes.
-5. Backups after this merges: #7387 (realtime turn answered twice), #7385 (48 kHz labelled 16 kHz, hits Groq Whisper), #7356 (word timestamps split '9:00'). One at a time.
-6. PR #6028 needs nothing more: your 4 Dec review + Pranav's real-API test are in, conflict fixed 14 Dec, waiting on a maintainer.
-Reply `pr = <number>`.",
+    note: "2026-12-14: claimed #7388 for you (comment https://github.com/pipecat-ai/pipecat/issues/7388#issuecomment-7697672861). The fix + 3 regression tests are on branch fix/gemini-live-multipart-model-turn of github.com/shauryalowkeygotaura/pipecat (commit 6189b84). All 3 tests fail on main and pass with the fix; 92 existing Gemini Live tests pass. PR text: C:/Users/shaur/AppData/Local/Temp/claude/s/470791342323/scratchpad/pr7388.md.\n1. Check https://github.com/pipecat-ai/pipecat/pulls?q=author:shauryalowkeygotaura. If the PR is there, skip to step 4.\n2. Open https://github.com/shauryalowkeygotaura/pipecat/pull/new/fix/gemini-live-multipart-model-turn, title 'Gemini Live: handle every part of a model turn', paste the PR text, Create.\n3. Note the PR number, tell me, and I add changelog/<number>.fixed.md (CI fails without it).\n4. When a maintainer comments, paste it here; I draft the reply and any changes.\n5. Backups after this merges: #7387 (realtime turn answered twice), #7385 (48 kHz labelled 16 kHz, hits Groq Whisper), #7356 (word timestamps split '9:00'). One at a time.\n6. PR #6028 needs nothing more: your 4 Dec review + Pranav's real-API test are in, conflict fixed 14 Dec, waiting on a maintainer.\nReply `pr = <number>`.",
   },
   {
     id: "h-t20-deadlines",
