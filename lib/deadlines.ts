@@ -159,6 +159,29 @@ export const DEADLINE_SEED: Deadline[] = [
     seeded: true,
     source: "seed",
   },
+  // ── College apps plan (2026-12-11): vault Deliverables/college-apps-countries-chances-deadlines-2026-12-11.md
+  ...(
+    [
+      ["dl:nightcrew-publish", "nightcrew: publish ONE game publicly", "2027-01-15", "Not perfect: mobile works, no broken buttons, monetization on. Only shipped numbers count for apps."],
+      ["dl:clinic-paid", "First PAYING clinic: invoice received", "2027-01-31", "Any amount, with an invoice. Targets live in the private vault doc."],
+      ["dl:essay-storybank", "Essay story bank: 20 real moments", "2027-01-31", "Failures, arguments, things that changed your mind. Voice memos are fine."],
+      ["dl:pearson-ask", "Ask DPS counselor: Pearson (U of T) nomination + US/intl plan", "2027-01-20", "Pearson needs a SCHOOL nomination (~Oct 9, 2027)."],
+      ["dl:nightcrew-check", "nightcrew checkpoint: 5k visits, D1 retention 15%+", "2027-03-31", "Under 1k visits: fix thumbnail/icon/title first, not gameplay."],
+      ["dl:sat-may-reg", "SAT May 1: registration closes", "2027-04-16", "Late reg until Apr 20. Verify on College Board."],
+      ["dl:sat-may", "SAT attempt 1", "2027-05-01", "Score targets live in the private vault doc."],
+      ["dl:mext", "MEXT 2028 application (estimated)", "2027-05-01", "Embassy of Japan India; last cycle closed May 25. Degree is Japanese-taught: decide first."],
+      ["dl:clinic-kill", "Clinic checkpoint: decide main application story", "2027-05-31", "Rule is in the private vault doc."],
+      ["dl:sat-jun", "SAT attempt 2 (reg closes May 21)", "2027-06-05", "Superscore. Aug 28 is a provisional backup."],
+      ["dl:essay-draft1", "Common App essay: draft 1", "2027-06-15", "650 words. Two outside readers by Jul 15."],
+      ["dl:nightcrew-good", "nightcrew 'good': 50k visits OR 2k Robux", "2027-06-30", "Stretch 100k visits by Aug 31."],
+      ["dl:numbers-freeze", "Common App FINAL + numbers freeze", "2027-08-31", "Screenshot dashboards; activities list with numbers."],
+      ["dl:pearson-nom", "Pearson school nomination (estimated)", "2027-10-09", "Student application ~Nov 6. Verify on future.utoronto.ca."],
+      ["dl:oxford-ucas", "Oxford UCAS (estimated, only if doing UK)", "2027-10-15", "Reach Oxford form ~late Jan 2028."],
+      ["dl:mit-ea", "SUBMIT MIT Early Action (real deadline Nov 1)", "2027-10-25", "Never submit on deadline day."],
+      ["dl:rd-supp", "All RD supplements final", "2027-12-15", "Stanford, Yale, Princeton, Harvard, Dartmouth, Amherst, Bowdoin."],
+      ["dl:rd-submit", "Submit RD + KAIST + NUS + HKU", "2027-12-28", "US RD due Jan 1-5; KAIST ~mid Jan; NUS ~Feb."],
+    ] as const
+  ).map(([id, title, date, note]): Deadline => ({ id, title, date, note, done: false, seeded: true, source: "seed" })),
 ];
 
 // ── Classroom sync feed ──────────────────────────────────────────────────────
