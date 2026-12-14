@@ -134,10 +134,17 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-top3-pipecat-prs",
-    text: "P1 · PIPECAT: claim issue #7388 today (smallest fix, from the 14 Dec Jobs email). Every merged Pipecat PR is proof for Deepgram and Sarvam",
+    text: "P1 · PIPECAT #7388 is CLAIMED and FIXED (branch on your fork, 3 new tests). Open the PR if it isn't open yet, then answer the maintainer",
     done: false,
     seeded: true,
-    note: "Why: Deepgram owns Pipecat and Sarvam has services in it, so merged PRs count for both top targets. Full plan: Code/job-hunt/TOP3.md. Updated 2026-12-14 with the fresh issues from the daily Jobs email.\n1. Open https://github.com/pipecat-ai/pipecat/issues/7388 (Gemini Live drops audio in parts[1:]). Check no PR is linked yet, then comment \"I'd like to take this\".\n2. Wait for a maintainer to say yes. The fix: in src/pipecat/services/google/gemini_live/llm.py, _handle_msg_model_turn() loops over all parts and the early returns become continue. Add a test with a thought part first.\n3. Backups if #7388 is taken: #7387 (realtime turn answered twice: _push_aggregation(run_llm=False) in 4 places in llm_response_universal.py), then #7385 (48 kHz audio labelled 16 kHz in stt_service.py; hits Groq Whisper, needs a test), then #7356 (word timestamps split '9:00').\n4. PR #6028 (Sarvam STT reconnect) needs nothing more from you. Your review is posted (4 Dec, mock server). Pranav Aikkara confirmed it on the real Sarvam API on 12 Dec (12 of 12 transcripts after a drop vs 0 on main, about 115 ms reconnect). The author merged main on 14 Dec, which fixed the conflict, and added ff3c951. It's waiting on a maintainer. Don't comment again. Issue #7134 is still open with no comments.\n5. Mid-Feb, with 2+ merged PRs: I draft the message to James Hush (Deepgram).\nReply `pipecat = claimed 7388` / `pr = <link>`.",
+    note: "2026-12-14: claimed #7388 for you (comment https://github.com/pipecat-ai/pipecat/issues/7388#issuecomment-7697672861). The fix + 3 regression tests are on branch fix/gemini-live-multipart-model-turn of github.com/shauryalowkeygotaura/pipecat (commit 6189b84). All 3 tests fail on main and pass with the fix; 92 existing Gemini Live tests pass. PR text: C:/Users/shaur/AppData/Local/Temp/claude/s/470791342323/scratchpad/pr7388.md.
+1. Check https://github.com/pipecat-ai/pipecat/pulls?q=author:shauryalowkeygotaura. If the PR is there, skip to step 4.
+2. Open https://github.com/shauryalowkeygotaura/pipecat/pull/new/fix/gemini-live-multipart-model-turn, title 'Gemini Live: handle every part of a model turn', paste the PR text, Create.
+3. Note the PR number, tell me, and I add changelog/<number>.fixed.md (CI fails without it).
+4. When a maintainer comments, paste it here; I draft the reply and any changes.
+5. Backups after this merges: #7387 (realtime turn answered twice), #7385 (48 kHz labelled 16 kHz, hits Groq Whisper), #7356 (word timestamps split '9:00'). One at a time.
+6. PR #6028 needs nothing more: your 4 Dec review + Pranav's real-API test are in, conflict fixed 14 Dec, waiting on a maintainer.
+Reply `pr = <number>`.",
   },
   {
     id: "h-t20-deadlines",
