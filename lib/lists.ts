@@ -73,6 +73,7 @@ export function mergeChecklistSeed(
 //   P1 = this week, money or a live person waiting. P2 = unblocks automation
 //   or closes a real risk. P3 = parked or nice to have. RULE: every time a
 //   handoff is added, re-rank the WHOLE list, not just prepend the new one.
+// 2026-12-14: RTI switched to the online Delhi portal (hostel, no post office); added h-vayuvani-bloss-email; dental walk-ins demoted to P2.
 // Retired 2026-12-11: h-portfolio-cursor-sfx (merged to master: 093f2b4 + 930e920).
 // Retired 2026-11-24: h-voice-pacing (picked E_orpheus_diana_onecall; now the format-render default),
 //   h-groq-key-dead (replaced by h-groq-cleanup, one command). Every note is now numbered steps (asked 2026-11-24).
@@ -111,6 +112,41 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: battery report (2026-12-03) shows 18,810 of 41,040 mWh after only 135 cycles, down from 36k in Sept. It reads 100% then drops to 1-3% and cuts out the moment you unplug. Software cannot fix this. A swollen cell is a fire risk.\n1. Look for swelling: trackpad lifted or stiff, gap at the bottom panel seam, laptop rocks on a flat table. If yes, stop charging it overnight and go to service this week.\n2. Until it is replaced: stay plugged in, save often.\n3. Get the serial: Settings > System > About (or the sticker under the laptop).\n4. Check warranty at support.hp.com/checkwarranty (bought ~May 2025, 1-year warranty is probably just over; still push HP, this is premature failure).\n5. Run HP's test: power off, power on while tapping F2 > Component Tests > Power > Battery. Screenshot the result (a 'Replace' verdict is what HP accepts).\n6. Note the battery part number (printed on the battery, or in the F2 test result) for model HP Laptop 15-fd1xxx.\n7. Replace it: HP service centre, or a local shop / genuine part online (expect roughly Rs 2,500-5,000). It is internal, a few screws on the bottom panel.\nReply `battery = swollen`, `battery = warranty ok`, or `battery = replaced`, plus the part number if you want me to price it.",
   },
   {
+    id: "h-vayuvani-bloss-email",
+    text: "P1 · SEND the Prof. Bloss (Birmingham) email Tue 15 to Thu 17 Dec, 2:30-4:30 pm IST, from your school ID. All online, works from hostel",
+    done: false,
+    seeded: true,
+    note: "Why: he co-published the ASAP-Delhi dataset Kaun scores worst on (88.4%). A specific question about a researcher's own data is the kind most likely to get a reply, and it is step 1 of the order of play in Projects/vayuvani/researchers-like-gani-2026-12-12.md.\n1. Open Projects/vayuvani/outreach-emails-2026-12-14.md, section 1.\n2. Check his address on https://birmingham.ac.uk/research/activity/environmental-health/staff (draft has w.j.bloss@bham.ac.uk).\n3. In your school email, new message to him only. Copy the subject and body exactly.\n4. Attach Deliverables/vayuvani-paper-draft-2026-12-12.pdf.\n5. Send between 2:30 and 4:30 pm IST on Tue 15, Wed 16 or Thu 17 Dec (9-11 am UK).\n6. No reply by 27 Dec: one follow-up in the same thread, never a third.\n7. Next in line: Dr Batra in January (Tue 12 to Thu 14 Jan), Dr Gani in early March in his 25 Nov thread. Same file, sections 2 and 3.\nReply `bloss = sent <date>`, then paste his reply when it comes.",
+  },
+  {
+    id: "h-vayuvani-answer-key",
+    text: "P1 · FILE the VayuVani RTI to DPCC ONLINE (you're in hostel, so no post office): rtionline.delhi.gov.in, Rs 10 paid online. The email to Dr Gani is SENT",
+    done: false,
+    seeded: true,
+    note: "2026-12-14: switched from Speed Post to the Delhi online RTI portal because you're in hostel and can't reach a post office. Why: Kaun's local source calls were at chance level in the blind test; DPCC's measured hourly source data is the answer key. Draft: Projects/vayuvani/outreach-final-2026-11-23.md, section 2 (line 53).\n1. Open https://rtionline.delhi.gov.in (the Delhi government portal, NOT rtionline.gov.in, which is central-only and returns state requests without refunding the fee).\n2. Click Submit Request, sign up with your email + mobile, enter the OTP.\n3. Public Authority: pick 'Delhi Pollution Control Committee' (it may sit under the Environment Department). If DPCC is NOT in the list, stop and reply `rti = not listed`; do not file to the wrong body, the fee is not refunded.\n4. Fill name and address (your home address, replies may also come by post), Citizenship: Indian, BPL: No.\n5. Copy the questions from section 2 of the draft into the request box. If it hits a character limit, put the short version in the box and attach the full letter as a PDF (Ctrl+P > Save as PDF).\n6. Pay Rs 10 online (UPI, card or net banking; a parent's is fine).\n7. Screenshot the confirmation and note the Registration Number. The 30-day reply clock starts today; track status on the same site with that number.\n8. No reply by day 30: file a First Appeal on the same portal (free).\nReply `vayu = rti filed <registration no>` or `rti = not listed`, and later with what came back from Dr Gani or DPCC.",
+  },
+  {
+    id: "h-jobs-apply-3",
+    text: "P1 · JOBS: scoreboard is 5 picked, 0 applied. Send the Taskdesk draft (ready in Gmail) and submit Flywheel; both are online, no travel",
+    done: false,
+    seeded: true,
+    note: "2026-12-14: the daily Jobs email has run for 12 days and nothing has been sent, so it can't get replies. 13 and 14 Dec had 0 job picks (only GitHub issues), so the work now is sending what's already written. Everything is in the PRIVATE repo Code/job-hunt/apps/<date>/<company>/.\n1. Taskdesk, Open Source Developer Advocate (part-time, $38-54/h, remote): first read the role at https://taskdesk.dev/careers (I couldn't open it).\n2. Make the PDF: open apps/2026-12-12/taskdesk/resume.html, Ctrl+P, Save as PDF.\n3. In Gmail Drafts, open the one to jobs@taskdesk.dev, attach the PDF, read it once, send.\n4. We The Flywheel (Agentic QA, hourly): paste the answers from apps/2026-12-03/flywheel/application.md into https://wetheflywheel.com/en/careers/agentic-qa-engineer/, upload resume.pdf, do the short assessment.\n5. Pump Up (needs a 30-45s screen recording) and StaysUp (needs a merged PR first) wait until after these two.\n6. After each one, reply 'applied <company>' so the tracker and the daily email's scoreboard move. 'landed <company>' if one says yes (a guardian signs any contract).\nReply `jobs = applied taskdesk, flywheel` etc.",
+  },
+  {
+    id: "h-top3-pipecat-prs",
+    text: "P1 · PIPECAT: claim issue #7388 today (smallest fix, from the 14 Dec Jobs email). Every merged Pipecat PR is proof for Deepgram and Sarvam",
+    done: false,
+    seeded: true,
+    note: "Why: Deepgram owns Pipecat and Sarvam has services in it, so merged PRs count for both top targets. Full plan: Code/job-hunt/TOP3.md. Updated 2026-12-14 with the fresh issues from the daily Jobs email.\n1. Open https://github.com/pipecat-ai/pipecat/issues/7388 (Gemini Live drops audio in parts[1:]). Check no PR is linked yet, then comment \"I'd like to take this\".\n2. Wait for a maintainer to say yes. The fix: in src/pipecat/services/google/gemini_live/llm.py, _handle_msg_model_turn() loops over all parts and the early returns become continue. Add a test with a thought part first.\n3. Backups if #7388 is taken: #7387 (realtime turn answered twice: _push_aggregation(run_llm=False) in 4 places in llm_response_universal.py), then #7385 (48 kHz audio labelled 16 kHz in stt_service.py; hits Groq Whisper, needs a test), then #7356 (word timestamps split '9:00').\n4. Still open from before: review PR #6028 (Sarvam STT reconnect) and issue #7134.\n5. Mid-Feb, with 2+ merged PRs: I draft the message to James Hush (Deepgram).\nReply `pipecat = claimed 7388` / `pr = <link>`.",
+  },
+  {
+    id: "h-t20-deadlines",
+    text: "P1 · T20: Diamond Challenge concept due 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan). Lock a team of 2-4 + an adult advisor",
+    done: false,
+    seeded: true,
+    note: "2026-12-03, re 'nasa is in nov, diamond is till jan right': yes. NASA Space Apps was 14-15 Nov and is over. Diamond closes 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan), so the team and idea need locking in December.\n1. If you entered Space Apps, write what you built in one line for the T20 log.\n2. Pick 1-3 classmates aged 14-18 (team of 2-4, each student on one team only).\n3. Ask a teacher or parent aged 21+ to be adult advisor.\n4. Register the team at diamondchallenge.org.\n5. Pick the idea (I suggest the dental receptionist or VayuVani; both have real data).\n6. Tell me the names and the idea, and I draft the concept narrative with you.\nReply `t20 = spaceapps <what happened>, diamond <names>`.",
+  },
+  {
     id: "h-lockin-log-check",
     text: "P1 · OPEN LOCK IN and check for 'log ✓' in the button row at the top: it decides whether tonight's review reads your real day",
     done: false,
@@ -125,46 +161,18 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "2026-11-24: this is the missing Roblox connection. roblox.py and all 3 workflows already read these values, but none are set, so the smoke test and publish stages skip every run.\n1. On create.roblox.com, click Create, make a new empty Baseplate experience named 'nightcrew test'. Keep it private.\n2. Make 2 more empty experiences: 'nightcrew slot 1' and 'nightcrew slot 2'.\n3. For each one, open it in Creator Hub. The URL holds the universe id, and Places shows the place id. Write each down as universeId:placeId.\n4. Open create.roblox.com/dashboard/credentials, then API Keys, then Create API Key. Name it nightcrew.\n5. Add API system 'universe-places' with Write, and 'Luau execution session' (universe.place.luau-execution-session) with Write.\n6. Add 'assets' with Read and Write, and 'universe.thumbnail' with Read and Write.\n7. For each permission, pick only the 3 nightcrew experiences, not your whole account.\n8. Accepted IP addresses: 0.0.0.0/0 (GitHub runners change IP). Set an expiry of 90 days.\n9. Click Save, then copy the key (it is shown once).\n10. In a terminal: `gh secret set ROBLOX_API_KEY -R shauryalowkeygotaura/nightcrew`, then paste the key and press Enter.\n11. `gh variable set NIGHTCREW_TEST_SLOT -R shauryalowkeygotaura/nightcrew -b <test universeId:placeId>`\n12. `gh variable set NIGHTCREW_SLOTS -R shauryalowkeygotaura/nightcrew -b <slot1>,<slot2>`\n13. `gh variable set NIGHTCREW_CREATOR -R shauryalowkeygotaura/nightcrew -b user:<your Roblox user id>` (the number in your profile URL).\nReply `roblox key = set` and I run the smoke stage on the next game.",
   },
   {
+    id: "h-dental-targets-tier-a",
+    text: "P2 · WALK INTO the 4 Tier-A Delhi clinics I handpicked (nearest 1.0 km from school). Only on a day you're out of hostel",
+    done: false,
+    seeded: true,
+    note: "2026-12-14: moved to P2 because hostel blocks walk-ins; do it on an outing or home day. Why: a student walking in converts differently from a cold DM. List and reasoning: Deliverables/handpicked-dental-targets-2026-08-28.md (Kalra Dental lists 4 phone numbers, the strongest buy signal; New Delhi Dental Centre is 1.0 km from DPS RK Puram).\n1. Open the file and pick New Delhi Dental Centre first (closest).\n2. Call the listed number once to check it is current.\n3. Go between classes, ask the front desk how many calls they miss when busy.\n4. Offer the free 2-week trial and ask for the owner's number.\n5. Write what they said in the file under the clinic's name.\n6. Repeat for the other 3.\nReply `targets = walked <name>`, or `targets = physio` if you want the physio pitch written.",
+  },
+  {
     id: "h-nightcrew-studio-verify",
     text: "P2 · NIGHTCREW place1: open Studio so I can screenshot-test the new worlds, eggs, animations and metamorphosis looks (built, not yet seen live)",
     done: false,
     seeded: true,
     note: "Why: commit bff43ca added 4 worlds unlocked by metamorphosis (Crystal Caverns, Sky Kingdom, Ember Wastes, Cosmic Rift), 8 new eggs, cheer/flex/point/power poses, pet celebrations, form auras/trails/sigils and new halo/crown/horns/tail. All gates + 141 tests pass, but Studio was closed so nothing is visually checked.\n1. Open Roblox Studio and load C:/Users/shaur/Downloads/Place1.rbxl (or Code/nightcrew/playtest/place1.rbxlx for the newest build; backup at playtest/backups/place1-2026-12-03.rbxlx).\n2. Stay in Edit mode and keep the window visible (not minimized), so screenshots work.\n3. Start a Claude session in Code/nightcrew and say: verify bff43ca in Studio.\n4. I hot-load the bundle, use Admin (+5 rebirths, Go to each world) and screenshot portals, landmarks, sky moods, arrival cutscenes, world egg stations and form FX, then fix what looks off.\n5. After that, playtest yourself and tell me what feels wrong.\nReply `studio = open`.",
-  },
-  {
-    id: "h-vayuvani-answer-key",
-    text: "P1 · POST the VayuVani RTI to DPCC (booked online via India Post). The email to Dr Shahzad Gani is SENT",
-    done: false,
-    seeded: true,
-    note: "2026-12-03: email to Dr Gani SENT. Only the RTI is left. Why: Kaun's local source calls were at chance level in the blind test; DPCC's measured hourly source data is the answer key. Draft: Projects/vayuvani/outreach-final-2026-11-23.md, section 2.\n1. At the post office counter, buy a Rs 10 Indian Postal Order payable to 'Accounts Officer, Delhi Pollution Control Committee'. The online booking cannot sell an IPO.\n2. Print section 2 of the file. Write your postal address and the IPO number on it, sign it, and pin the IPO to it.\n3. Photocopy everything for yourself, then seal the original in an envelope.\n4. Open app.indiapost.gov.in, Self Booking, Domestic. Service: Speed Post (document, under 50 g).\n5. Receiver: SPIO (Administrative Officer), Delhi Pollution Control Committee, 4th & 5th Floor, ISBT Building, Kashmere Gate, Delhi 110006. Sender: your home address.\n6. Pay online and note the booking ID / article number.\n7. Write the article number on the envelope (or print the label) and hand it in at the counter. Home pickup is only free for items over Rs 500, so dropping it off is cheaper.\n8. Keep the receipt. Track it with the article number; the 30-day reply clock starts the day DPCC receives it.\nReply `vayu = rti posted <article no>`, and later with what came back from Dr Gani or DPCC.",
-  },
-  {
-    id: "h-dental-targets-tier-a",
-    text: "P1 · WALK INTO the 4 Tier-A Delhi clinics I handpicked, nearest is 1.0 km from your school",
-    done: false,
-    seeded: true,
-    note: "Why: a student walking in converts differently from a cold DM. List and reasoning: Deliverables/handpicked-dental-targets-2026-08-28.md (Kalra Dental lists 4 phone numbers, the strongest buy signal; New Delhi Dental Centre is 1.0 km from DPS RK Puram).\n1. Open the file and pick New Delhi Dental Centre first (closest).\n2. Call the listed number once to check it is current.\n3. Go between classes, ask the front desk how many calls they miss when busy.\n4. Offer the free 2-week trial and ask for the owner's number.\n5. Write what they said in the file under the clinic's name.\n6. Repeat for the other 3.\nReply `targets = walked <name>`, or `targets = physio` if you want the physio pitch written.",
-  },
-  {
-    id: "h-t20-deadlines",
-    text: "P1 · T20: Diamond Challenge concept due 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan). Lock a team of 2-4 + an adult advisor",
-    done: false,
-    seeded: true,
-    note: "2026-12-03, re 'nasa is in nov, diamond is till jan right': yes. NASA Space Apps was 14-15 Nov and is over. Diamond closes 14 Jan 2027, 5 PM EST (3:30 AM IST on 15 Jan), so the team and idea need locking in December.\n1. If you entered Space Apps, write what you built in one line for the T20 log.\n2. Pick 1-3 classmates aged 14-18 (team of 2-4, each student on one team only).\n3. Ask a teacher or parent aged 21+ to be adult advisor.\n4. Register the team at diamondchallenge.org.\n5. Pick the idea (I suggest the dental receptionist or VayuVani; both have real data).\n6. Tell me the names and the idea, and I draft the concept narrative with you.\nReply `t20 = spaceapps <what happened>, diamond <names>`.",
-  },
-  {
-    id: "h-top3-pipecat-prs",
-    text: "P1 · TOP 3 by 2027 (Deepgram, Sarvam, paid contract): start with Pipecat. Review PR #6028 this week, then claim issue #7134",
-    done: false,
-    seeded: true,
-    note: "Why: Deepgram owns Pipecat and Sarvam has services in it, so every merged Pipecat PR is proof for both top targets. Full plan: Code/job-hunt/TOP3.md.\n1. Review https://github.com/pipecat-ai/pipecat/pull/6028 (Sarvam STT reconnect): check it out, run it with a free Sarvam key, drop the websocket mid-call, comment what you tested.\n2. On https://github.com/pipecat-ai/pipecat/issues/7134 comment 'I'd like to take this', read PR #7131 first, then fix it with a test.\n3. Next: issue #7084 (mono audio labelled stereo).\n4. Check risefortheworld.org for the 2027 Rise cycle (ages 15-17, past deadlines late Jan).\n5. Mid-Feb, with 2+ merged PRs: I draft the message to James Hush (Deepgram).\nReply `pipecat = reviewed 6028` / `pr = <link>`.",
-  },
-  {
-    id: "h-jobs-apply-3",
-    text: "P1 · JOBS: 3 hand-picked applications are written (resume + answers each). Submit them: Flywheel today, Pump Up this week, StaysUp after a PR",
-    done: false,
-    seeded: true,
-    note: "Why: you asked for up to 3 perfect jobs until you land 3. Everything is in the PRIVATE repo Code/job-hunt/apps/2026-12-03/<company>/ (resume.pdf + application.md with paste-ready answers). A cloud agent now picks new jobs at 8:30 IST daily and emails you.\n1. We The Flywheel (Agentic QA, hourly, worldwide): open application.md, paste the answers into https://wetheflywheel.com/en/careers/agentic-qa-engineer/, upload resume.pdf, then do their short assessment.\n2. Pump Up (fractional AI creator): build one workflow in Pump Up, record a 30-45s vertical walkthrough, then fill the form linked in application.md.\n3. StaysUp (AgentBus, Go): review one open PR, then fix flaky-test issue #203 after their Dec 4 release, then apply at staysup.io/apply with the PR link.\n4. After each submit, tell me 'applied <company>' so the tracker moves it; 'landed <company>' when one says yes (guardian signs any contract).\nReply `jobs = applied flywheel` etc.",
   },
   {
     id: "h-portfolio-domain",
@@ -375,5 +383,6 @@ const PHONE_HANDOFF_IDS = new Set([
   "h-trial-reels-loop", // Instagram app settings
   "h-ca-whatsapp-template", // WhatsApp business number
   "h-clipkontrast-first-payout", // UPI signup + posting clips
+  "h-vayuvani-answer-key", // RTI portal signup OTP + online fee payment
 ]);
 for (const h of HANDOFF_SEED) if (PHONE_HANDOFF_IDS.has(h.id)) h.phone = true;
