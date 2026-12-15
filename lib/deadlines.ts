@@ -162,6 +162,11 @@ export const DEADLINE_SEED: Deadline[] = [
   // ── College apps plan (2026-12-11): vault Deliverables/college-apps-countries-chances-deadlines-2026-12-11.md
   ...(
     [
+      ["dl:nontrivial-priority", "Non-Trivial: priority deadline", "2026-12-15", "End of day IST, about 50 min, free. Source: non-trivial.org/faqs."],
+      ["dl:ssp-asks", "SSP: teachers + transcript asked (self-set)", "2026-12-19", "One math or science teacher is required. Steps in HANDOFFS."],
+      ["dl:nontrivial-final", "Non-Trivial: final deadline", "2027-01-04", "Only if you missed 15 Dec. Source: non-trivial.org/faqs."],
+      ["dl:ssp-open", "SSP applications OPEN (8:30 PM IST)", "2027-01-04", "Closing date not posted yet: read it the moment this opens. Source: ssp.org/application."],
+      ["dl:yygs-rd", "Yale Young Global Scholars closes, aid form included", "2027-01-06", "11:59 PM ET = 10:29 AM IST on 7 Jan. Only if flight + visa are covered. Source: globalscholars.yale.edu."],
       ["dl:nightcrew-publish", "nightcrew: publish ONE game publicly", "2027-01-15", "Not perfect: mobile works, no broken buttons, monetization on. Only shipped numbers count for apps."],
       ["dl:clinic-paid", "First PAYING clinic: invoice received", "2027-01-31", "Any amount, with an invoice. Targets live in the private vault doc."],
       ["dl:essay-storybank", "Essay story bank: 20 real moments", "2027-01-31", "Failures, arguments, things that changed your mind. Voice memos are fine."],

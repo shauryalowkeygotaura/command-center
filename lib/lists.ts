@@ -106,11 +106,25 @@ export function mergeChecklistSeed(
 //   (connected: 28 Nov sessions hot-reloaded nightcrew into live Studio).
 export const HANDOFF_SEED: ChecklistItem[] = [
   {
+    id: "h-summer-nontrivial",
+    text: "P1 · TONIGHT: apply to Non-Trivial (free online research program). Priority deadline is 15 Dec, about 50 minutes",
+    done: false,
+    seeded: true,
+    note: "Why: free, best odds of the 2027 summer options, and you can do an AI/ML project or bring VayuVani. Plans for about 600 finalists and 200 fellows.\n1. Open https://www.non-trivial.org and click Apply.\n2. Part 1 (about 25 min): basic info and brainteasers.\n3. Part 2 (about 25 min): probability and game theory puzzles. No prep needed.\n4. Submit before midnight IST: deadlines are end of day in YOUR time zone.\n5. Missed tonight? The final deadline is 4 Jan 2027.\n6. If it asks for a session, pick Winter (25 Jan to 28 Feb) or Spring (1 Mar to 4 Apr). Pick the one that avoids your finals.\nReply `nontrivial = submitted`.",
+  },
+  {
     id: "h-laptop-battery",
     text: "P1 · LAPTOP BATTERY is dying (46% health, losing ~1,000 mWh a day): it shuts off on unplug. Check for swelling today, then get it replaced",
     done: false,
     seeded: true,
     note: "Why: battery report (2026-12-03) shows 18,810 of 41,040 mWh after only 135 cycles, down from 36k in Sept. It reads 100% then drops to 1-3% and cuts out the moment you unplug. Software cannot fix this. A swollen cell is a fire risk.\n1. Look for swelling: trackpad lifted or stiff, gap at the bottom panel seam, laptop rocks on a flat table. If yes, stop charging it overnight and go to service this week.\n2. Until it is replaced: stay plugged in, save often.\n3. Get the serial: Settings > System > About (or the sticker under the laptop).\n4. Check warranty at support.hp.com/checkwarranty (bought ~May 2025, 1-year warranty is probably just over; still push HP, this is premature failure).\n5. Run HP's test: power off, power on while tapping F2 > Component Tests > Power > Battery. Screenshot the result (a 'Replace' verdict is what HP accepts).\n6. Note the battery part number (printed on the battery, or in the F2 test result) for model HP Laptop 15-fd1xxx.\n7. Replace it: HP service centre, or a local shop / genuine part online (expect roughly Rs 2,500-5,000). It is internal, a few screws on the bottom panel.\nReply `battery = swollen`, `battery = warranty ok`, or `battery = replaced`, plus the part number if you want me to price it.",
+  },
+  {
+    id: "h-summer-ssp",
+    text: "P1 · SSP 2027: ask two teachers for letters and the school for your transcript this week. Applications open Mon 4 Jan, 8:30 PM IST",
+    done: false,
+    seeded: true,
+    note: "Why: 5 weeks of real research, need-based aid that can include airfare, and teachers disappear over winter break. Source: https://ssp.org/applicant-portal/\n1. Ask your physics or maths teacher for the REQUIRED letter (it must be a math or science teacher at your school, ideally this year's).\n2. Ask your CS teacher for the SECOND letter.\n3. Tell both: SSP emails them an upload link after 4 Jan, so you need the email address they actually check.\n4. Ask the school office for the Class 9 + 10 transcript. A school official has to send it, not you.\n5. Ask for a progress report with grades through December 2026. You upload this one.\n6. Email admissions@ssp.org the two questions in the draft (English test exemption, CS teacher). Drafts: vault Deliverables/summer-programs-2027-messages-2026-12-15.md.\n7. Book a Duolingo English Test only if they say you are not exempt.\n8. Mon 4 Jan, 8:30 PM IST: open https://ssp.org/application/, register, pick Astrophysics, and tell me the closing date and the essay prompts.\nReply `ssp = letters <names>` then `ssp = open <closing date>`.",
   },
   {
     id: "h-vayuvani-answer-key",
@@ -121,10 +135,10 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-prestige-track",
-    text: "P1 · PRESTIGE track (T20): register for INAIO now, SSP opens 4 Jan 2027, check Rise. The Bloss email is SENT",
+    text: "P1 · PRESTIGE track (T20): did you sit INAIO Stage 1 on 13 Dec? If not, send one email. Then check Rise. The Bloss email is SENT",
     done: false,
     seeded: true,
-    note: "2026-12-14: you asked for T20-prestige, not gig work. Flywheel and Pump Up are dropped. From tomorrow the daily Jobs email only picks names a T20 reader knows, and it opens with PRESTIGE DEADLINES. Full list with sources: Code/job-hunt/PRESTIGE.md.\n1. INAIO (ACM India's AI Olympiad, the route to Team India at the International Olympiad in AI): open https://india.acm.org/education/inaio. Stage 1 registration is reported open now. Check the dates and fee, then register (some schools register you; ask your CS teacher if it says school registration).\n2. SSP 2027 (Summer Science Program, international applicants OK): applications open Sun 4 Jan 2027, 10 am ET (8:30 pm IST) at https://ssp.org/application/. International deadline is expected late January. Tell me when it opens and I'll draft your essays.\n3. Rise (Rhodes Trust + Schmidt, ages 15-17 as of 1 July): open https://risefortheworld.org/ and check whether the 2027 cycle is open and whether your birthday fits. Reply with your birth month if you want me to check.\n4. Bloss email: SENT (14 Dec). If he hasn't replied by Sun 27 Dec, one follow-up in the same thread. Batra next: Tue 12 to Thu 14 Jan.\n5. Optional, mid-prestige: the Taskdesk draft in Gmail (open-source startup, paid). Send it only if you still want it: drag in Code/job-hunt/apps/2026-12-12/taskdesk/resume.pdf.\nRuled out after checking: MIT THINK (US only), RSI 2027 (closed 11 Dec), Conrad (registration closed), SIMR/Garcia/PRIMES (US only).\nReply `inaio = registered`, `ssp = open`, `rise = <birth month>`.",
+    note: "2026-12-15 CORRECTION: yesterday's note said INAIO registration was open. It was not. Stage 1 was held 13 Dec 2026 (source: https://inaio.in). SSP now has its own handoff.\n1. INAIO: if you sat Stage 1, reply with how it went. Stage 2 is 7 Feb 2027, 2 to 5 PM, in person.\n2. If you did not: there are direct routes to Stage 2, e.g. INOI 2027 qualifiers and Bebras India top scorers (list on https://inaio.in). If none fits, email inaio@acmindia.org once and ask if any late route exists. Otherwise it is gone for this cycle.\n3. Rise (Rhodes Trust + Schmidt, ages 15-17 as of 1 July): open https://risefortheworld.org/ and check whether the 2027 cycle is open. No 2027 date found yet.\n4. Bloss email: SENT (14 Dec). If he hasn't replied by Sun 27 Dec, one follow-up in the same thread. Batra next: Tue 12 to Thu 14 Jan.\n5. Optional, mid-prestige: the Taskdesk draft in Gmail (open-source startup, paid). Send it only if you still want it: drag in Code/job-hunt/apps/2026-12-12/taskdesk/resume.pdf.\nFull list with sources: Code/job-hunt/PRESTIGE.md.\nReply `inaio = sat / missed`, `rise = open / not open`.",
   },
   {
     id: "h-top3-pipecat-prs",
@@ -153,6 +167,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "2026-11-24: this is the missing Roblox connection. roblox.py and all 3 workflows already read these values, but none are set, so the smoke test and publish stages skip every run.\n1. On create.roblox.com, click Create, make a new empty Baseplate experience named 'nightcrew test'. Keep it private.\n2. Make 2 more empty experiences: 'nightcrew slot 1' and 'nightcrew slot 2'.\n3. For each one, open it in Creator Hub. The URL holds the universe id, and Places shows the place id. Write each down as universeId:placeId.\n4. Open create.roblox.com/dashboard/credentials, then API Keys, then Create API Key. Name it nightcrew.\n5. Add API system 'universe-places' with Write, and 'Luau execution session' (universe.place.luau-execution-session) with Write.\n6. Add 'assets' with Read and Write, and 'universe.thumbnail' with Read and Write.\n7. For each permission, pick only the 3 nightcrew experiences, not your whole account.\n8. Accepted IP addresses: 0.0.0.0/0 (GitHub runners change IP). Set an expiry of 90 days.\n9. Click Save, then copy the key (it is shown once).\n10. In a terminal: `gh secret set ROBLOX_API_KEY -R shauryalowkeygotaura/nightcrew`, then paste the key and press Enter.\n11. `gh variable set NIGHTCREW_TEST_SLOT -R shauryalowkeygotaura/nightcrew -b <test universeId:placeId>`\n12. `gh variable set NIGHTCREW_SLOTS -R shauryalowkeygotaura/nightcrew -b <slot1>,<slot2>`\n13. `gh variable set NIGHTCREW_CREATOR -R shauryalowkeygotaura/nightcrew -b user:<your Roblox user id>` (the number in your profile URL).\nReply `roblox key = set` and I run the smoke stage on the next game.",
+  },
+  {
+    id: "h-summer-yale-espr",
+    text: "P2 · Summer backups: decide on Yale (YYGS) by 2 Jan, and check weekly if the ESPR + PAIR form is open",
+    done: false,
+    seeded: true,
+    note: "Why: ESPR and PAIR are free UK camps with travel scholarships. Yale can waive up to 100% of tuition but usually not the flight.\n1. Open https://pair.camp/apply. Applications open in December, the closing date is not posted yet. One form covers both: tick both.\n2. Write those answers yourself. They require you to declare any AI use.\n3. Yale: ask at home whether flight + US visa is possible. If no, skip it.\n4. If yes: apply at https://globalscholars.yale.edu/how-to-apply, pick the IST track, request the fee waiver, and complete the aid section. Aid cannot be requested later.\n5. Yale closes 6 Jan 2027, 11:59 PM ET (10:29 AM IST on 7 Jan).\nReply `yale = yes/no`, `espr = open <closing date>`.",
   },
   {
     id: "h-dental-targets-tier-a",
