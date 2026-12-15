@@ -177,9 +177,12 @@ export const DEADLINE_SEED: Deadline[] = [
       ["dl:numbers-freeze", "Common App FINAL + numbers freeze", "2027-08-31", "Screenshot dashboards; activities list with numbers."],
       ["dl:pearson-nom", "Pearson school nomination (estimated)", "2027-10-09", "Student application ~Nov 6. Verify on future.utoronto.ca."],
       ["dl:oxford-ucas", "Oxford UCAS (estimated, only if doing UK)", "2027-10-15", "Reach Oxford form ~late Jan 2028."],
+      ["dl:kaist-early", "KAIST early round: submit (estimated)", "2027-10-15", "Last cycle closed Oct 22. Regular round runs ~Nov 10 to Jan 14."],
       ["dl:mit-ea", "SUBMIT MIT Early Action (real deadline Nov 1)", "2027-10-25", "Never submit on deadline day."],
-      ["dl:rd-supp", "All RD supplements final", "2027-12-15", "Stanford, Yale, Princeton, Harvard, Dartmouth, Amherst, Bowdoin."],
-      ["dl:rd-submit", "Submit RD + KAIST + NUS + HKU", "2027-12-28", "US RD due Jan 1-5; KAIST ~mid Jan; NUS ~Feb."],
+      ["dl:hku-imea", "HKU + IMEA scheme for Indian students: submit (estimated)", "2027-11-08", "Last cycle closed Nov 13; counsellor form Nov 20. Verify on admissions.hku.hk/IMEA."],
+      ["dl:hkust-priority", "HKUST priority round: submit (estimated)", "2027-11-20", "Last cycle closed Nov 25. Verify on join.hkust.edu.hk."],
+      ["dl:rd-supp", "All RD supplements final", "2027-12-15", "Harvard, Yale, Princeton, Brown, Dartmouth, Notre Dame, Amherst."],
+      ["dl:rd-submit", "Submit US RD + NTU + NUS", "2027-12-28", "US RD due early Jan; NTU safe date Jan 20; NUS ~Feb 17. All estimated."],
     ] as const
   ).map(([id, title, date, note]): Deadline => ({ id, title, date, note, done: false, seeded: true, source: "seed" })),
 ];
