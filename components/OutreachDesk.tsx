@@ -42,7 +42,13 @@ interface Person {
   name: string; role: string; company: string; category: string; link: string;
   link_type: "profile" | "search"; note: string; message: string; queued: string;
 }
+// Clinics the daily call check rang (pipeline scripts/after_hours_check.py).
+interface MissedCall {
+  company: string; phone: string; called_at: string; outcome: "rang out" | "answered";
+  score: string; rating: string; emailed: boolean; stage: Stage;
+}
 interface PrivateDesk extends PublicDesk {
+  missed_calls?: MissedCall[];
   people_today?: Person[];
   linkedin_today?: LiItem[];
   waiting_on_you: Row[]; conversations: Row[]; sends: Row[]; campaigns: Camp[]; gate_rejections: Blocked[];
@@ -67,6 +73,7 @@ const VIEWS = [
   { id: "linkedin", label: "LinkedIn" },
   { id: "conversations", label: "Conversations" },
   { id: "sends", label: "Sends" },
+  { id: "calls", label: "Missed calls" },
   { id: "campaigns", label: "Campaigns" },
   { id: "activity", label: "Activity" },
   { id: "controls", label: "Controls" },
@@ -80,6 +87,16 @@ function ago(iso: string): string {
   if (m < 60) return `${Math.max(m, 0)}m ago`;
   if (m < 1440) return `${Math.floor(m / 60)}h ago`;
   return `${Math.floor(m / 1440)}d ago`;
+}
+
+// "Mon 2:42pm" in IST, whatever the device clock says.
+function istWhen(iso: string): string {
+  const t = Date.parse(iso);
+  if (!iso || Number.isNaN(t)) return "-";
+  return new Date(t).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short",
+    hour: "numeric", minute: "2-digit", hour12: true,
+  }).replace(" am", "am").replace(" pm", "pm");
 }
 
 function Tag({ tone, children }: { tone: Tone; children: React.ReactNode }) {
@@ -421,6 +438,20 @@ export function OutreachDesk() {
               <span key="c" className="text-cream">{r.company}</span>, r.niche,
               r.channels.join(", ") || "-", r.followups,
               <Tag key="s" tone={STAGE_TONE[r.stage] ?? "idle"}>{r.stage}</Tag>, ago(r.sent_at)])} />)}
+
+        {view === "calls" && needKey(
+          <div className="grid gap-3">
+            <p className="text-cream-dim">Clinics the daily call check rang from your phone (14:05-15:55). Rang out = the
+              email opens with that exact time. Answered = you were on the line.</p>
+            <Table head={["company", "called", "result", "score", "email", "phone"]}
+              rows={(priv?.missed_calls ?? []).map((c) => [
+                <span key="c" className="text-cream">{c.company}</span>,
+                <span key="w" title={ago(c.called_at)}>{istWhen(c.called_at)}</span>,
+                <Tag key="o" tone={c.outcome === "answered" ? "good" : "wait"}>{c.outcome === "rang out" ? "missed" : "answered"}</Tag>,
+                c.score || "-",
+                c.emailed ? <Tag key="e" tone="good">sent</Tag> : <Tag key="e" tone="idle">queued</Tag>,
+                c.phone ? <a key="p" href={`tel:${c.phone}`} className="text-term underline">{c.phone}</a> : "-"])} />
+          </div>)}
 
         {view === "campaigns" && needKey(
           <Table head={["niche", "contacted", "replied", "interested", "booked", "reply rate"]}
