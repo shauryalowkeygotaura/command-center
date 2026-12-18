@@ -107,10 +107,10 @@ export function mergeChecklistSeed(
 export const HANDOFF_SEED: ChecklistItem[] = [
   {
     id: "h-summer-nontrivial",
-    text: "P1 · TONIGHT: apply to Non-Trivial (free online research program). Priority deadline is 15 Dec, about 50 minutes",
+    text: "P1 · APPLY to Non-Trivial (free online research program) before the FINAL deadline, Mon 4 Jan 2027. About 50 minutes",
     done: false,
     seeded: true,
-    note: "Why: free, best odds of the 2027 summer options, and you can do an AI/ML project or bring VayuVani. Plans for about 600 finalists and 200 fellows.\n1. Open https://www.non-trivial.org and click Apply.\n2. Part 1 (about 25 min): basic info and brainteasers.\n3. Part 2 (about 25 min): probability and game theory puzzles. No prep needed.\n4. Submit before midnight IST: deadlines are end of day in YOUR time zone.\n5. Missed tonight? The final deadline is 4 Jan 2027.\n6. If it asks for a session, pick Winter (25 Jan to 28 Feb) or Spring (1 Mar to 4 Apr). Pick the one that avoids your finals.\nReply `nontrivial = submitted`.",
+    note: "Why: free, best odds of the 2027 summer options, and you can do an AI/ML project or bring VayuVani. Plans for about 600 finalists and 200 fellows.\n1. Open https://www.non-trivial.org and click Apply.\n2. Part 1 (about 25 min): basic info and brainteasers.\n3. Part 2 (about 25 min): probability and game theory puzzles. No prep needed.\n4. Submit before midnight IST on 4 Jan: deadlines are end of day in YOUR time zone. (The 15 Dec priority deadline has passed; skip this if you already applied.)\n5. If you applied by 15 Dec, reply so and I retire this.\n6. If it asks for a session, pick Winter (25 Jan to 28 Feb) or Spring (1 Mar to 4 Apr). Pick the one that avoids your finals.\nReply `nontrivial = submitted`.",
   },
   {
     id: "h-laptop-battery",
@@ -118,6 +118,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "Why: battery report (2026-12-03) shows 18,810 of 41,040 mWh after only 135 cycles, down from 36k in Sept. It reads 100% then drops to 1-3% and cuts out the moment you unplug. Software cannot fix this. A swollen cell is a fire risk.\n1. Look for swelling: trackpad lifted or stiff, gap at the bottom panel seam, laptop rocks on a flat table. If yes, stop charging it overnight and go to service this week.\n2. Until it is replaced: stay plugged in, save often.\n3. Get the serial: Settings > System > About (or the sticker under the laptop).\n4. Check warranty at support.hp.com/checkwarranty (bought ~May 2025, 1-year warranty is probably just over; still push HP, this is premature failure).\n5. Run HP's test: power off, power on while tapping F2 > Component Tests > Power > Battery. Screenshot the result (a 'Replace' verdict is what HP accepts).\n6. Note the battery part number (printed on the battery, or in the F2 test result) for model HP Laptop 15-fd1xxx.\n7. Replace it: HP service centre, or a local shop / genuine part online (expect roughly Rs 2,500-5,000). It is internal, a few screws on the bottom panel.\nReply `battery = swollen`, `battery = warranty ok`, or `battery = replaced`, plus the part number if you want me to price it.",
+  },
+  {
+    id: "h-gmail-5-inboxes",
+    text: "P1 · MAKE 5 fresh Gmail accounts + app passwords for cold email: takes the pipeline from 10 to 150 emails a day",
+    done: false,
+    seeded: true,
+    note: "Why: 1 inbox caps you at 10 a day. 5 inboxes x 30 = 150 a day after a 3-week warmup (10, then 25, then 30 each). The per-inbox cap (30) is already live; the daily total stays 10 until the inboxes exist. Google needs a phone number + CAPTCHA per account, so only you can create them.\n1. Create each at https://accounts.google.com/signup. Never use your main or school account.\n2. Names (take whichever are free): shaurya.revengine, shauryavardhan.revengine, shaurya.builds.ai, hello.revengine.shaurya, shauryav.revengine (all @gmail.com). Do NOT put 'dpsrkp' in an address: it reads like an official school account.\n3. Name on each account: Shaurya Vardhan. The emails already mention DPS R.K. Puram in the student line.\n4. On each: Google Account > Security > turn on 2-Step Verification.\n5. Then https://myaccount.google.com/apppasswords > create one named 'pipeline' > copy the 16 letters.\n6. Drop them in the KEYS panel to project client-acquisition-pipeline as one line: GMAIL_ACCOUNTS_NEW=addr1:apppw1,addr2:apppw2,... (never in chat).\n7. Tell me; I add them to GMAIL_ACCOUNTS, raise the daily total to 150 and check each one before it sends.\n8. After week 1 (50 a day), check replies before the full ramp: last real result was 1 reply from 49.\nReply `gmail = done 5`.",
   },
   {
     id: "h-summer-ssp",
@@ -232,6 +239,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: both daily renders are live and open a review issue when they finish, but every run for a week skipped with nothing to render.\n1. vtuber-render: write a script as Code/vtuber-render/scripts/queue/YYYY-MM-DD-slug.txt (or drop the idea in INBOX and I write it).\n2. format-render: in Code/format-engine run the pipeline up to the 'brief' step for 2-3 new topics, then commit + push the brief files (or reply with topics and I do it).\nReply `vtuber = <topic>` and/or `format = <topics>`.",
   },
   {
+    id: "h-pipeline-two-decisions",
+    text: "P2 · TWO quick yes/no answers for the portfolio and cold email: the '90% call time cut' claim, and info@ addresses",
+    done: false,
+    seeded: true,
+    note: "Why: both have been waiting since 16 Dec.\n1. Portfolio hero says '90% call time cut'. Is there a real source (a client, a test, a log)? If not, I remove it: a number you can't back up is the first thing a sharp client or T20 reader checks.\n2. 14 of 81 clinic sites only list info@ / contact@ style emails, and the pipeline skips them. Should it email those too? Yes = more leads, but they reach a front desk, not the owner.\nReply `hero = keep <source>` or `hero = remove`, and `info = yes` or `info = no`.",
+  },
+  {
     id: "h-groq-cleanup",
     text: "P2 · RUN one Groq cleanup command: the revoked key still breaks autoshop's CI and 2 other projects",
     done: false,
@@ -268,10 +282,10 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-reel-brain-login",
-    text: "P2 · reel-brain's Instagram session EXPIRED: log in again so @mike_buildsai (the last of your 5 creators) can be transcribed",
+    text: "P2 \u00b7 reel-brain's Instagram login EXPIRED: log in once so I can search your niche ('top AI voice agent' and every phrasing) and learn from the top reels",
     done: false,
     seeded: true,
-    note: "4 of 5 creators are done and already turned into nightcrew code and skills.\n1. Close heavy apps (low RAM killed a run before).\n2. Open a terminal in Code/reel-brain.\n3. Run `doppler run -- python login.py`.\n4. A Chromium window opens: log in to Instagram, do any code check it asks.\n5. Wait until the terminal says the session is saved, then close the window.\nReply `reels = logged in`.",
+    note: "Why: the new `reel.py search` finds the top reels for a TOPIC across every phrasing, ranks them against each creator's own usual views, transcribes the breakouts, and vtuber-render's script writer learns from them. It needs a logged-in Instagram session (view counts are hidden when logged out). 13 top niche reels (@justyn.ai, @mike_buildsai, @trevsagents, 2 of @angus.sewell) also failed to transcribe on 18 Dec for this reason.\n1. Close heavy apps (low RAM killed a run before).\n2. Open a terminal in Code/reel-brain.\n3. Run `doppler run -- python login.py`.\n4. A Chromium window opens: log in to Instagram, do any code check it asks.\n5. Wait until the terminal says the session is saved, then close the window.\n6. Optional: list your topics in the reply. My default: AI voice agent, AI receptionist, AI automation for business, build AI agents.\nReply `reels = logged in` (+ topics). I then run the search, transcribe, rebuild the playbook and show you what it learnt.",
   },
   {
     id: "h-dental-sarvam-path",
