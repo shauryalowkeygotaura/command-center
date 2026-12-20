@@ -281,11 +281,11 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: portfolio/GITHUB_API_KEY has admin:enterprise, admin:org and delete_repo, and several automated jobs read that store.\n1. github.com, Settings, Developer settings, Personal access tokens, Tokens (classic).\n2. Generate new token (classic), name 'vault-automation', 90 days.\n3. Tick only: repo, workflow, gist.\n4. Generate and copy it.\n5. Run `doppler secrets set GITHUB_API_KEY -p portfolio -c dev` and paste.\n6. Back on GitHub, delete the old token.\nReply `pat = reissued`.",
   },
   {
-    id: "h-reel-brain-login",
-    text: "P2 \u00b7 reel-brain's Instagram login EXPIRED: log in once so I can search your niche ('top AI voice agent' and every phrasing) and learn from the top reels",
+    id: "h-ig-daily-limit",
+    text: "P2 · Instagram's DAILY TIME LIMIT stops my niche reel search: decide whether to raise it",
     done: false,
     seeded: true,
-    note: "Why: the new `reel.py search` finds the top reels for a TOPIC across every phrasing, ranks them against each creator's own usual views, transcribes the breakouts, and vtuber-render's script writer learns from them. It needs a logged-in Instagram session (view counts are hidden when logged out). 13 top niche reels (@justyn.ai, @mike_buildsai, @trevsagents, 2 of @angus.sewell) also failed to transcribe on 18 Dec for this reason.\n1. Close heavy apps (low RAM killed a run before).\n2. Open a terminal in Code/reel-brain.\n3. Run `doppler run -- python login.py`.\n4. A Chromium window opens: log in to Instagram, do any code check it asks.\n5. Wait until the terminal says the session is saved, then close the window.\n6. Optional: list your topics in the reply. My default: AI voice agent, AI receptionist, AI automation for business, build AI agents.\nReply `reels = logged in` (+ topics). I then run the search, transcribe, rebuild the playbook and show you what it learnt.",
+    note: "Why: your login works. But Instagram says 'You've reached your daily limit' after about 1 hour, and my browsing counts as your screen time. I will not click past a limit on your account. One full run (4 topics plus the saved reels) needs about 2 hours.\n1. Open Instagram on your phone.\n2. Profile > menu (3 lines) > Time management (or Your activity > Time spent).\n3. Open Daily limit and see the number.\n4. Choose: raise it, or leave it and I spread the work over several days.\nReply `ig limit = raised` or `ig limit = keep`. Either way say `run reels` on a day you can spare the Instagram time. I then search AI voice agent, AI receptionist, AI automation for business and build AI agents, transcribe the best and rebuild the script playbook.",
   },
   {
     id: "h-dental-sarvam-path",
@@ -405,7 +405,7 @@ const PHONE_HANDOFF_IDS = new Set([
   "h-revengine-ig-autopost", // posting from the Instagram app
   "h-oracle-free-server", // SMS verification at signup
   "h-mistral-free-api", // phone-number verification
-  "h-reel-brain-login", // Instagram login OTP
+  "h-ig-daily-limit", // Instagram app settings
   "h-rt-agent-mic", // talk to the Jio agent
   "h-vtuber-avatar", // record voice into the phone
   "h-clipworks-meta-app", // Meta developer phone verification
