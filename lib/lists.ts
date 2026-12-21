@@ -169,6 +169,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: the 23:00 review only reads your real day if your ticks and replies reach it.\n1. Open the Command Center, LOCK IN tab.\n2. Look at the button row at the top.\n3. 'log ✓' = working, you are done.\n4. 'log ✕' = open the KEYS panel, click the settings gear, re-enter your passphrase.\n5. Reload LOCK IN and check it says 'log ✓'.\nReply `log = ok` or `log = x`.",
   },
   {
+    id: "h-studio-sign-in",
+    text: "P1 · SIGN IN to Roblox Studio once (open a new Studio window and log in). New windows stop at the login page, so nightcrew can't playtest anything",
+    done: false,
+    seeded: true,
+    note: "2026-12-21: your open Studio window still works, but every new window goes straight to the Roblox login page and never opens the test place. Studio's own log shows LoginPageOpenTime and no project opened. The playtest station needs its own window, so every test since about 03:00 has failed.\n1. Open Roblox Studio from the Start menu (a new window, not your current one).\n2. Sign in.\n3. Close that window.\nThen I can test the menu icons (branch menu-icons-untested) and everything else.",
+  },
+  {
     id: "h-nightcrew-open-cloud",
     text: "P1 · CONNECT nightcrew to Roblox: make an Open Cloud API key + 2 empty games. Without it no nightcrew game is ever tested or published",
     done: false,
