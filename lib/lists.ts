@@ -73,6 +73,7 @@ export function mergeChecklistSeed(
 //   P1 = this week, money or a live person waiting. P2 = unblocks automation
 //   or closes a real risk. P3 = parked or nice to have. RULE: every time a
 //   handoff is added, re-rank the WHOLE list, not just prepend the new one.
+// Retired 2026-12-24: h-tapline-key (it is tapline.sh; key tested OK, in Doppler portfolio/dev as TAPLINE_API_KEY, expires 30 Jan 2027).
 // Retired 2026-12-14 (later): h-vayuvani-bloss-email (sent), h-jobs-apply-3 (gig picks dropped; became h-prestige-track).
 // 2026-12-14: RTI switched to the online Delhi portal (hostel, no post office); added h-vayuvani-bloss-email; dental walk-ins demoted to P2.
 // Retired 2026-12-11: h-portfolio-cursor-sfx (merged to master: 093f2b4 + 930e920).
@@ -219,11 +220,11 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: ClipKontrast pays Rs 25 per 1K views straight to UPI, so the clipworks payout blocker is gone. But its own counters say Rs 0 paid out so far: prove one payout before scaling.\n1. On your phone, open https://clipkontrast.com and tap 'Start earning'.\n2. Sign up and add your UPI ID (a guardian's UPI if they ask for 18+).\n3. Open Campaigns, pick ONE live campaign, copy its stream link and rules.\n4. Paste the campaign link + rules into the Command Center INBOX.\n5. I cut the clips with clipworks/publikclip; you post 3 from your accounts and submit the links.\nReply `ck = signed up` + the campaign link, or `ck = skip`.",
   },
   {
-    id: "h-tapline-key",
-    text: "P2 · TAPLINE: drop the key in KEYS and tell me what Tapline is. I can't find it anywhere, so I can't test why it says 'invalid'",
+    id: "h-clipworks-meta-app",
+    text: "P2 · LINK Instagram + Facebook so Claude can publish: about 5 clicks through Pipeboard, no developer app needed to start",
     done: false,
     seeded: true,
-    note: "Why: you said Tapline has 100k free credits but shows 'invalid key'. It's not in the vault, Doppler or a web search (closest name: Taplio, the LinkedIn tool).\n1. Open the site where you got the key and copy the API key again with its copy button (not by selecting the text).\n2. Check it is the API key, not a project or workspace id.\n3. Command Center, INBOX tab, KEYS panel, smart drop: type 'tapline api key' and paste it.\n4. Drop the Tapline website URL into the INBOX.\nReply `tapline = <site url>`.",
+    note: "Why: Muse does not replace this link, and instagrapi logins are dead. Claude already has official publish tools through Pipeboard, but the login there (Wisdom Talking) has no Page and no Instagram attached.\n1. Pick the account to start with. In the Instagram app: Settings, Account type, switch to Professional (Creator or Business).\n2. Link it to a Facebook Page you manage (create a blank one if needed).\n3. Open https://pipeboard.co/connections and reconnect Facebook with the login that manages that Page. Tick the Page AND the Instagram account when Meta asks.\n4. Tell me. I check that both show up, then show you one test post before anything goes live.\n5. Later, for unattended posting from GitHub Actions and for Threads: create an app at https://developers.facebook.com (My Apps, Create App), then paste the App ID and App Secret in the KEYS panel, not in chat.\nReply `ig link = done <account>`.",
   },
   {
     id: "h-football-autopilot-mode",
@@ -308,13 +309,6 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "Why: an agency owner with 20+ industries says simple booking (dental, salons) commoditises fast. The agent is the commodity; the MAINTENANCE retainer is the product. Starting there for first revenue is fine. Full writeup: Resources/skills/voice-agent-offer/SKILL.md.\n1. Open that file and read the 'what to avoid' and 'maintenance' sections (5 min).\n2. Decide if the 0/3k/6k tiers should price monthly maintenance instead of the agent.\nReply `dental = reprice on maintenance` or `dental = leave pricing`.",
-  },
-  {
-    id: "h-clipworks-meta-app",
-    text: "P2 · CREATE a Meta developer app (Instagram Graph API): the only Instagram path left, and it unlocks trial reels",
-    done: false,
-    seeded: true,
-    note: "Why: instagrapi logins are dead ('Your version of Instagram is out of date'). The official app posts without ban risk and pulls real Reels insights.\n1. In the Instagram app: Settings, Account type, switch to Professional (Creator).\n2. Link it to a Facebook Page (create a blank one if needed).\n3. Open developers.facebook.com, My Apps, Create App, use case 'Other', type 'Business'.\n4. Add the product 'Instagram' (Instagram API with Instagram login).\n5. Add your IG account as an Instagram Tester under App roles, then accept the invite in the IG app.\n6. App settings, Basic: copy App ID and App Secret.\n7. Paste both in the Command Center KEYS panel, not in chat.\nReply `meta = done`.",
   },
   {
     id: "h-trial-reels-loop",
