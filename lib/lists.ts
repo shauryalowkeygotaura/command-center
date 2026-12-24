@@ -221,10 +221,10 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-clipworks-meta-app",
-    text: "P2 · LINK Instagram + Facebook so Claude can publish: about 5 clicks through Pipeboard, no developer app needed to start",
+    text: "P2 · LINK all 3 Instagram accounts (shauryascales, revengine, revengine.notes) so Claude can publish. One Facebook Page each, one Pipeboard reconnect at the end",
     done: false,
     seeded: true,
-    note: "Why: Muse does not replace this link, and instagrapi logins are dead. Claude already has official publish tools through Pipeboard, but the login there (Wisdom Talking) has no Page and no Instagram attached.\n1. Pick the account to start with. In the Instagram app: Settings, Account type, switch to Professional (Creator or Business).\n2. Link it to a Facebook Page you manage (create a blank one if needed).\n3. Open https://pipeboard.co/connections and reconnect Facebook with the login that manages that Page. Tick the Page AND the Instagram account when Meta asks.\n4. Tell me. I check that both show up, then show you one test post before anything goes live.\n5. Later, for unattended posting from GitHub Actions and for Threads: create an app at https://developers.facebook.com (My Apps, Create App), then paste the App ID and App Secret in the KEYS panel, not in chat.\nReply `ig link = done <account>`.",
+    note: "Why: Claude already has official publish tools through Pipeboard, but the login there (Wisdom Talking) has no Page and no Instagram attached. You chose all 3 accounts on 24 Dec.\n1. Use ONE Facebook login for everything. On it, create 3 Pages (https://www.facebook.com/pages/create), one per account. Each Instagram account needs its own Page.\n2. In the Instagram app, for each account: Settings, Account type, switch to Professional (Creator or Business).\n3. For each account: Edit profile, Page, connect it to its matching Page.\n4. Only after all 3 are linked: open https://pipeboard.co/connections and reconnect with that Facebook login. When Meta asks, tick all 3 Pages AND all 3 Instagram accounts.\n5. Tell me. I check that all 3 show up, then show you one test post per account before anything goes live.\n6. Later, for Threads and unattended posting from GitHub Actions: create an app at https://developers.facebook.com, then paste the App ID and App Secret in the KEYS panel, not in chat.\nReply `ig link = done` (or name the one that got stuck).",
   },
   {
     id: "h-football-autopilot-mode",
