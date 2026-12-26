@@ -73,6 +73,7 @@ export function mergeChecklistSeed(
 //   P1 = this week, money or a live person waiting. P2 = unblocks automation
 //   or closes a real risk. P3 = parked or nice to have. RULE: every time a
 //   handoff is added, re-rank the WHOLE list, not just prepend the new one.
+// Retired 2026-12-26: h-portfolio-declutter (merged and live on master).
 // Retired 2026-12-24: h-tapline-key (it is tapline.sh; key tested OK, in Doppler portfolio/dev as TAPLINE_API_KEY, expires 30 Jan 2027).
 // Retired 2026-12-14 (later): h-vayuvani-bloss-email (sent), h-jobs-apply-3 (gig picks dropped; became h-prestige-track).
 // 2026-12-14: RTI switched to the online Delhi portal (hostel, no post office); added h-vayuvani-bloss-email; dental walk-ins demoted to P2.
@@ -185,6 +186,20 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "Why: ESPR and PAIR are free UK camps with travel scholarships. Yale can waive up to 100% of tuition but usually not the flight.\n1. Open https://pair.camp/apply. Applications open in December, the closing date is not posted yet. One form covers both: tick both.\n2. Write those answers yourself. They require you to declare any AI use.\n3. Yale: ask at home whether flight + US visa is possible. If no, skip it.\n4. If yes: apply at https://globalscholars.yale.edu/how-to-apply, pick the IST track, request the fee waiver, and complete the aid section. Aid cannot be requested later.\n5. Yale closes 6 Jan 2027, 11:59 PM ET (10:29 AM IST on 7 Jan).\nReply `yale = yes/no`, `espr = open <closing date>`.",
   },
   {
+    id: "h-search-console",
+    text: "P2 · GOOGLE SEARCH CONSOLE: claim the portfolio so Google indexes the new blog and we can see your rankings. About 10 minutes",
+    done: false,
+    seeded: true,
+    note: "Why: the SEO fixes and 7 blog posts went live 26 Dec, but without Search Console we cannot see which searches show your site, or ask Google to index it. Tip: if you plan to claim the domain (next handoff) this week, do that first, so you only set this up once.\n1. Open https://search.google.com/search-console and sign in with your main Gmail.\n2. Under 'URL prefix' (the right-hand box) type https://revengine-studio.vercel.app and click Continue.\n3. Open 'HTML tag'. Copy only the code inside content=\"...\". Leave that tab open.\n4. Paste the code as your reply here and send it to Claude. It is not a secret. Claude adds it to the site and deploys.\n5. When Claude says it is live, go back to the tab and click Verify.\n6. In the left menu open Sitemaps, type sitemap.xml and click Submit.\n7. In the search bar at the top paste https://revengine-studio.vercel.app and click Request indexing. Do the same for https://revengine-studio.vercel.app/blog/ai-receptionist-dental-clinic-india-cost and https://revengine-studio.vercel.app/blog/hinglish-voice-agent.\n8. Open https://www.bing.com/webmasters, sign in, and choose Import from Google Search Console. Copilot uses Bing.\nReply with the code from step 3, then 'done' after step 8.",
+  },
+  {
+    id: "h-portfolio-domain",
+    text: "P2 · CLAIM a free .dev / .studio domain for the portfolio (Name.com, GitHub Student Pack). Open now: revengine.studio, shandilya.dev",
+    done: false,
+    seeded: true,
+    note: "Why: revengine-studio.vercel.app reads like a test link; a real domain is free for year 1 through the Student Pack (Name.com offer: .dev, .app, .studio, .live and 20+ more). Checked open on 11 Dec: revengine.studio, shandilya.dev, shauryavs.dev, shauryavardhan.dev, revengineee.dev, shaurya.app, shaurya.live. Taken: revengine.dev, shaurya.dev, revengine.app. My pick: revengine.studio (matches the current URL and the @revengineee brand); shandilya.dev if you want the .dev.\n1. Open https://education.github.com/pack while logged in to GitHub, search 'Name.com', click 'Get access' (or go to https://name.com/partner/github-students).\n2. Sign in to Name.com with GitHub and approve the link. Use an email no other Name.com account has, or the offer gets flagged as a duplicate.\n3. Search your pick. In the cart the domain line must show $0.00 for year 1; if it shows a price, that TLD isn't in the free list, so try the next name. Note the renewal price shown for year 2.\n4. Check out. If it asks for a card at $0, stop and reply 'card wall' instead of entering one.\n5. Open https://vercel.com, project 'portfolio' > Settings > Domains > Add, type the domain, choose 'Add' (keep the www redirect it suggests).\n6. Vercel shows the DNS records it wants. On Name.com go to My Domains > your domain > Manage DNS Records and add exactly those (usually A @ 76.76.21.21 and CNAME www cname.vercel-dns.com). Delete any default parking A/CNAME records first.\n7. Wait until Vercel shows 'Valid Configuration' (5-30 min). HTTPS is automatic; .dev only works over HTTPS, which Vercel handles.\nReply `domain = <name>` and I switch the sitemap, metadata and NEXT_PUBLIC_BASE_URL to it.",
+  },
+  {
     id: "h-dental-targets-tier-a",
     text: "P2 · WALK INTO the 4 Tier-A Delhi clinics I handpicked (nearest 1.0 km from school). Only on a day you're out of hostel",
     done: false,
@@ -197,20 +212,6 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "Why: commit bff43ca added 4 worlds unlocked by metamorphosis (Crystal Caverns, Sky Kingdom, Ember Wastes, Cosmic Rift), 8 new eggs, cheer/flex/point/power poses, pet celebrations, form auras/trails/sigils and new halo/crown/horns/tail. All gates + 141 tests pass, but Studio was closed so nothing is visually checked.\n1. Open Roblox Studio and load C:/Users/shaur/Downloads/Place1.rbxl (or Code/nightcrew/playtest/place1.rbxlx for the newest build; backup at playtest/backups/place1-2026-12-03.rbxlx).\n2. Stay in Edit mode and keep the window visible (not minimized), so screenshots work.\n3. Start a Claude session in Code/nightcrew and say: verify bff43ca in Studio.\n4. I hot-load the bundle, use Admin (+5 rebirths, Go to each world) and screenshot portals, landmarks, sky moods, arrival cutscenes, world egg stations and form FX, then fix what looks off.\n5. After that, playtest yourself and tell me what feels wrong.\nReply `studio = open`.",
-  },
-  {
-    id: "h-portfolio-domain",
-    text: "P2 · CLAIM a free .dev / .studio domain for the portfolio (Name.com, GitHub Student Pack). Open now: revengine.studio, shandilya.dev",
-    done: false,
-    seeded: true,
-    note: "Why: revengine-studio.vercel.app reads like a test link; a real domain is free for year 1 through the Student Pack (Name.com offer: .dev, .app, .studio, .live and 20+ more). Checked open on 11 Dec: revengine.studio, shandilya.dev, shauryavs.dev, shauryavardhan.dev, revengineee.dev, shaurya.app, shaurya.live. Taken: revengine.dev, shaurya.dev, revengine.app. My pick: revengine.studio (matches the current URL and the @revengineee brand); shandilya.dev if you want the .dev.\n1. Open https://education.github.com/pack while logged in to GitHub, search 'Name.com', click 'Get access' (or go to https://name.com/partner/github-students).\n2. Sign in to Name.com with GitHub and approve the link. Use an email no other Name.com account has, or the offer gets flagged as a duplicate.\n3. Search your pick. In the cart the domain line must show $0.00 for year 1; if it shows a price, that TLD isn't in the free list, so try the next name. Note the renewal price shown for year 2.\n4. Check out. If it asks for a card at $0, stop and reply 'card wall' instead of entering one.\n5. Open https://vercel.com, project 'portfolio' > Settings > Domains > Add, type the domain, choose 'Add' (keep the www redirect it suggests).\n6. Vercel shows the DNS records it wants. On Name.com go to My Domains > your domain > Manage DNS Records and add exactly those (usually A @ 76.76.21.21 and CNAME www cname.vercel-dns.com). Delete any default parking A/CNAME records first.\n7. Wait until Vercel shows 'Valid Configuration' (5-30 min). HTTPS is automatic; .dev only works over HTTPS, which Vercel handles.\nReply `domain = <name>` and I switch the sitemap, metadata and NEXT_PUBLIC_BASE_URL to it.",
-  },
-  {
-    id: "h-portfolio-declutter",
-    text: "P2 · PORTFOLIO declutter is on branch declutter-work-pages (NOT merged): 4 featured (VayuVani, voicezero, nightcrew, Content Studio), /work pages, voice = contact. Look, then merge",
-    done: false,
-    seeded: true,
-    note: "Why: master deploys straight to production, so this waits for your eyes. Homepage is about a third shorter; easter eggs untouched. Project pages use a placeholder hero until you send inspo for each.\n1. Open https://portfolio-git-dec-9032e1-shauryavardhanshandilya-9309s-projects.vercel.app while logged in to Vercel (previews are login-protected).\n2. Scroll the homepage, click a featured card and a line under 'Also built', try the voice box at the bottom.\n3. Happy: cd \"C:/Users/shaur/OneDrive/Desktop/Vault/Code/portfolio\" then git checkout master && git merge declutter-work-pages && git push (this deploys).\nReply `declutter = merge` or what to change.",
   },
   {
     id: "h-clipkontrast-first-payout",
