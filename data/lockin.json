@@ -88,7 +88,7 @@
       "series": "Cost to run this AI system",
       "reel": "What my whole automation stack costs per month",
       "how": [
-        "SOURCE: your real bills. Groq free tier (LLM), GitHub Actions free minutes (all the crons), GitHub Pages (this dashboard), Doppler free (secrets), the voice agent runs on our own stack: Pipecat, Groq Whisper, Groq LLM, Orpheus (no per-minute platform fee).",
+        "SOURCE: your real bills. Groq free tier (LLM), GitHub Actions free minutes (all the crons), GitHub Pages (this dashboard), Doppler free (secrets), the voice agent runs on our own stack: Pipecat, Groq Whisper, Groq LLM, Andromeda (no per-minute platform fee).",
         "SHOTS: a simple overlay list with a number next to each line, then the total.",
         "ON SCREEN: 'Everything I run, every month' / each line with its cost / 'Total: Rs X'.",
         "RULE: only real numbers you can screenshot. If you do not know one, show 'checking' and fill it in on Day 11."
