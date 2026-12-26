@@ -88,7 +88,7 @@
       "series": "Cost to run this AI system",
       "reel": "What my whole automation stack costs per month",
       "how": [
-        "SOURCE: your real bills. Groq free tier (LLM), GitHub Actions free minutes (all the crons), GitHub Pages (this dashboard), Doppler free (secrets), VAPI per-minute (the clinic agent).",
+        "SOURCE: your real bills. Groq free tier (LLM), GitHub Actions free minutes (all the crons), GitHub Pages (this dashboard), Doppler free (secrets), the voice agent runs on our own stack: Pipecat, Groq Whisper, Groq LLM, Orpheus (no per-minute platform fee).",
         "SHOTS: a simple overlay list with a number next to each line, then the total.",
         "ON SCREEN: 'Everything I run, every month' / each line with its cost / 'Total: Rs X'.",
         "RULE: only real numbers you can screenshot. If you do not know one, show 'checking' and fill it in on Day 11."
@@ -312,7 +312,7 @@
       "reel": "What one AI phone call costs, to the paisa",
       "linkedin": true,
       "how": [
-        "SOURCE: VAPI call logs for the dental agent, or jio-outbound's pure-Python Rs 0/min path for comparison.",
+        "SOURCE: call logs from our own Pipecat voice agent (jio-outbound, Rs 0/min platform fee).",
         "ON SCREEN: 'One call' / per-minute cost breakdown / 'vs a receptionist's salary per call'."
       ]
     },
@@ -600,7 +600,7 @@
     "WHEN: 11 AM to 12:30 PM or 3 to 5 PM (between patients). Weekday after school works for the nearest one.",
     "WALK IN, ask for the doctor or owner. If they are busy, ask the front desk one question: 'How many calls do you miss when you are with a patient?' and come back.",
     "30-SECOND OPENER: 'Hi, I'm Shaurya, a student at DPS RK Puram. I built an AI receptionist that answers your clinic's phone when nobody can, in Hindi and English, and books the appointment. Can I show you in one minute?'",
-    "DEMO: open the VAPI dashboard on your phone, Marudhar Dental assistant, 'Talk to Assistant'. Ask it INFO questions only (timings, location, fees). Do not try a booking live: the booking webhook is not deployed and it hangs for ~20 seconds.",
+    "DEMO: open clinic-demo-blond.vercel.app on your phone and talk to it. Try it yourself once before the meeting.",
     "OFFER: a free 7-day trial on calls they already miss (after hours first). Prices only if they ask: Rs 3,000/month core, Rs 6,000/month full front desk, prepaid, any month with zero bookings is free.",
     "DO NOT SAY '2 clinics already use it' until that number is confirmed (handoff h-proof-count).",
     "LEGAL: you are a minor, so a parent or guardian signs any contract later and payments go to the guardian's UPI. The trial needs no signature.",
