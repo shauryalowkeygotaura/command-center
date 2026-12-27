@@ -1,5 +1,5 @@
 // Cross-device sync for LOCK IN ticks + outcomes, riding the same secret-gist
-// pattern and the SAME pasted PAT as INBOX and HABITS (habitsSync's token
+// pattern and the SAME pasted PAT as INBOX (habitsSync's token
 // slot): one paste per device covers all three. The vault-side end-of-day
 // review (Vault/Scripts/lockin_eod_review.py, 02:00 IST) reads this gist with
 // the Doppler GITHUB_TOKEN, so it must live on EXPECTED_OWNER's account.

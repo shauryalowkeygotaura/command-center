@@ -1,3 +1,6 @@
+// The HABITS tab is gone (2026-12-27). What stays in use is the gist plumbing:
+// token storage and the gh() helper that INBOX and LOCK IN sync import.
+//
 // Cross-device sync for the HABITS panel using a secret GitHub Gist as the
 // free "database". The write credential is a classic PAT with ONLY the `gist`
 // scope (fine-grained tokens don't cover gists), pasted once per device and

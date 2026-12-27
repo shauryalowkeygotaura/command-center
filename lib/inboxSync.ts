@@ -1,6 +1,6 @@
 // Cross-device sync for the INBOX checklist, riding the same secret-gist
 // "database" pattern — and the SAME pasted PAT (habitsSync's token slot) — as
-// the HABITS panel. One paste per device covers both panels.
+// LOCK IN. One paste per device covers both.
 //
 // Unlike habits (day-keyed grid), the inbox is a flat item list, so the merge
 // is per-item last-write-wins on `updatedAt`, with tombstones: a delete is

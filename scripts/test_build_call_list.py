@@ -170,3 +170,29 @@ def test_description_uses_the_serpapi_field_names_too():
     }])
     d = out[0]["description"]
     assert "Dental clinic" in d and "4.7*" in d and "(212)" in d and "has website" in d
+
+
+def test_tapline_maps_a_result_and_stops_on_a_dead_key(monkeypatch):
+    import io
+    import urllib.error
+
+    body = {"results": [{"name": "Bright Smile Dental", "phone": {"international": "+91 93100 00000"},
+                         "website": None, "categories": ["Dental clinic"], "rating": 4.8, "review_count": 90}],
+            "pagination": {"next_cursor": None}}
+    monkeypatch.setattr(b.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(json.dumps(body).encode()))
+    items, cursor, ok = b.fetch_tapline("dental clinic in Dwarka, Delhi")
+    assert ok and cursor == "" and items[0]["phone"] == "+91 93100 00000"
+    out, _ = _run(items)
+    assert out[0]["source"] == "tapline"
+
+    calls = []
+
+    def dead(*a, **k):
+        calls.append(1)
+        raise urllib.error.HTTPError("u", 402, "no credits", {}, None)
+
+    monkeypatch.setattr(b.urllib.request, "urlopen", dead)
+    monkeypatch.setattr(b, "TAPLINE_KEY", "k")
+    monkeypatch.setattr(b, "TAPLINE_EXPIRES", b.datetime.date.max)
+    b.collect_tapline(set(), set(), [], {}, 200)
+    assert len(calls) == 1

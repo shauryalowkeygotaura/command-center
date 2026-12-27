@@ -173,10 +173,10 @@ export const HANDOFF_SEED: ChecklistItem[] = [
   },
   {
     id: "h-lockin-log-check",
-    text: "P1 · OPEN LOCK IN and check for 'log ✓' in the button row at the top: it decides whether tonight's review reads your real day",
+    text: "P1 · OPEN LOCK IN and check the bottom line says 'Tonight's review has this'",
     done: false,
     seeded: true,
-    note: "Why: the 23:00 review only reads your real day if your ticks and replies reach it.\n1. Open the Command Center, LOCK IN tab.\n2. Look at the button row at the top.\n3. 'log ✓' = working, you are done.\n4. 'log ✕' = open the KEYS panel, click the settings gear, re-enter your passphrase.\n5. Reload LOCK IN and check it says 'log ✓'.\nReply `log = ok` or `log = x`.",
+    note: "Why: the 23:00 review only reads your real day if your ticks and replies reach it.\n1. Open the Command Center, LOCK IN tab.\n2. Scroll to the bottom line.\n3. 'Tonight's review has this' = working, you are done.\n4. 'Couldn't reach tonight's review', or nothing there = open the KEYS panel, click the settings gear, re-enter your passphrase.\n5. Reload LOCK IN and check again.\nReply `log = ok` or `log = x`.",
   },
   {
     id: "h-nightcrew-open-cloud",

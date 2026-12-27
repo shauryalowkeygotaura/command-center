@@ -3,10 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    # The Stop hook pushes the token feed every ~5min; the live panel reads it
+    # The Stop hook pushes pipeline status every ~15min; the PIPELINES tab reads it
     # from raw GitHub, so those commits must NOT trigger a full Pages rebuild.
     paths-ignore:
-      - "public/status/cc-usage.json"
+      - "public/status/pipelines.json"
       # Classroom sync commits its feed on a cron; the rail reads it from raw
       # GitHub, so it must not trigger a rebuild either.
       - "public/status/classroom-deadlines.json"

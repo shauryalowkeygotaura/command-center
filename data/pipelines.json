@@ -1,0 +1,41 @@
+[
+  {"key":"client-scrape","group":"Clients","label":"Find and email clinics","what":"Finds clinics (OpenStreetMap + Tapline Google Maps), scores them, sends the day's emails.","when":"Mon to Fri, 9:00 am","lateAfterH":80,"repo":"client-acquisition-pipeline","workflow":"pipeline.yml","branch":"master","metrics":"scrape"},
+  {"key":"client-send","group":"Clients","label":"Send queued emails","what":"Sends emails that were waiting for office hours or for the call check.","when":"hourly","lateAfterH":8,"repo":"client-acquisition-pipeline","workflow":"send.yml","branch":"master"},
+  {"key":"client-replies","group":"Clients","label":"Replies and follow-ups","what":"Reads the inbox, hands warm replies to you, sends follow-ups.","when":"Mon to Fri, 3:00 pm","lateAfterH":80,"repo":"client-acquisition-pipeline","workflow":"replies.yml","branch":"master","metrics":"replies"},
+  {"key":"call-check","group":"Clients","label":"After-hours call check","what":"Rings clinics from your phone to see who misses calls. The email then opens with that.","when":"daily, 2:00 pm (this PC)","lateAfterH":50},
+  {"key":"call-list","group":"Clients","label":"Daily call list","what":"Tapline and OpenStreetMap numbers for the CALL LIST tab, best first.","when":"daily, 6:30 am","lateAfterH":40,"repo":"command-center","workflow":"leads-daily.yml","branch":"main"},
+  {"key":"wa-keepalive","group":"Clients","label":"Demo store keepalive","what":"Pings the database behind the clinic demos so the free plan doesn't delete it.","when":"Mon and Thu","lateAfterH":130,"repo":"client-acquisition-pipeline","workflow":"upstash-keepalive.yml","branch":"master"},
+
+  {"key":"football","group":"Content","label":"Football shorts","what":"Picks a football moment, cuts and captions the short.","when":"daily, overnight","lateAfterH":40,"repo":"football-shorts-autopilot","workflow":"autopilot.yml","branch":"main","metrics":"any"},
+  {"key":"vtuber","group":"Content","label":"Talking-character reels","what":"Renders the day's character reel.","when":"daily, overnight","lateAfterH":40,"repo":"vtuber-render","workflow":"render.yml","branch":"main"},
+  {"key":"hook-stock","group":"Content","label":"Hook clip bank","what":"Collects opening clips for reels.","when":"daily","lateAfterH":40,"private":true},
+  {"key":"hook-hunt","group":"Content","label":"Hook hunt","what":"Looks for a hook clip on this PC and queues it for the next render.","when":"daily, 8:45 am (this PC)","lateAfterH":50},
+  {"key":"reels-upload","group":"Content","label":"Today's upload folders","what":"Sorts finished reels into one folder per account, ready for your 2 to 4 pm uploads.","when":"daily, 1:45 pm (this PC)","lateAfterH":50},
+  {"key":"reel-dump","group":"Content","label":"Reel Studio","what":"Turns clips you drop in ReelDump/inbox into finished reels.","when":"every 15 min (this PC)","lateAfterH":12},
+  {"key":"format-render","group":"Content","label":"Format renders","what":"Renders faceless videos from mined formats.","when":"Tue and Fri","lateAfterH":110,"repo":"format-render","workflow":"render.yml","branch":"master"},
+  {"key":"carousel","group":"Content","label":"Daily carousel","what":"Writes and renders the day's carousel.","when":"daily, 9:30 am","lateAfterH":40,"private":true},
+  {"key":"philosopher","group":"Content","label":"Philosopher reels","what":"Renders philosophy quote reels on this PC.","when":"weekly, 2:00 am (this PC)","lateAfterH":200},
+  {"key":"quotes","group":"Content","label":"Philosopher quote pool","what":"Restocks the quotes the reels use.","when":"Sundays","lateAfterH":200,"repo":"philosopher-pipeline","workflow":"quote-maintenance.yml","branch":"master"},
+
+  {"key":"kaun","group":"Products","label":"Kaun, hourly","what":"Works out what is behind each Delhi pollution spike. Feeds the KAUN tab.","when":"hourly","lateAfterH":8,"repo":"vayuvani","workflow":"kaun.yml","branch":"master"},
+  {"key":"kaun-report","group":"Products","label":"Kaun agency reports","what":"Drafts the daily reports to pollution agencies.","when":"daily, 10:11 am","lateAfterH":40,"repo":"vayuvani","workflow":"kaun-report.yml","branch":"master"},
+  {"key":"nightcrew","group":"Products","label":"Nightcrew builds","what":"Builds and tests Roblox games.","when":"every 2 hours","lateAfterH":12,"private":true},
+  {"key":"nightcrew-weekend","group":"Products","label":"Nightcrew bug fixes","what":"The weekend bug-fixing run.","when":"Sundays, 3:00 am","lateAfterH":200,"private":true},
+  {"key":"autoshop","group":"Products","label":"AutoShop","what":"Weekly product run.","when":"Sundays","lateAfterH":200,"private":true},
+  {"key":"paralang","group":"Products","label":"Paralang tests","what":"Checks the voice-tone library after each change.","when":"on every push","repo":"paralang","workflow":"ci.yml","branch":"master"},
+  {"key":"paralang-weekly","group":"Products","label":"Paralang weekly","what":"Weekly check of the voice-tone library on this PC.","when":"Sundays (this PC)","lateAfterH":200},
+
+  {"key":"job-alerts","group":"You","label":"Job alerts","what":"Watches for internships and roles worth applying to.","when":"hourly","lateAfterH":8,"private":true},
+  {"key":"job-candidates","group":"You","label":"Job shortlist","what":"Ranks the day's openings.","when":"daily, 7:55 am","lateAfterH":40,"private":true},
+  {"key":"job-digest","group":"You","label":"Job digest","what":"Emails the job summary.","when":"by hand","repo":"client-acquisition-pipeline","workflow":"jobs.yml","branch":"master"},
+  {"key":"resume","group":"You","label":"Resume autopilot","what":"Builds a tailored resume. Status is its last deploy.","when":"on every push","repo":"resume-autopilot","workflow":"deploy.yml","branch":"main","site":"https://shauryalowkeygotaura.github.io/resume-autopilot/"},
+  {"key":"paper-trade","group":"You","label":"Paper trading","what":"Forward-tests trading ideas with pretend money.","when":"daily, 8:00 pm (this PC)","lateAfterH":50},
+  {"key":"research-scout","group":"You","label":"Research scout","what":"Looks for new tools and ideas, three times a day.","when":"3 times a day (this PC)","lateAfterH":40},
+  {"key":"research-promote","group":"You","label":"Research weekly review","what":"Moves the week's best finds into long-term notes.","when":"Sundays (this PC)","lateAfterH":200},
+
+  {"key":"lockin-review","group":"Plumbing","label":"Lock In nightly review","what":"Reads your ticks and outcomes and builds tomorrow's list.","when":"daily, 2:00 am (this PC)","lateAfterH":50},
+  {"key":"inbox-sync","group":"Plumbing","label":"Inbox to vault","what":"Files what you drop in INBOX into the vault.","when":"hourly (this PC)","lateAfterH":24},
+  {"key":"context-sync","group":"Plumbing","label":"Cloud context sync","what":"Copies your notes to the private repo cloud sessions read.","when":"Sundays (this PC)","lateAfterH":200},
+  {"key":"reel-brain","group":"Plumbing","label":"Reel Brain sync","what":"Monthly refresh of the saved-reels index.","when":"monthly (this PC)","lateAfterH":800},
+  {"key":"site","group":"Plumbing","label":"This site","what":"Publishes the command center.","when":"on every push","repo":"command-center","workflow":"deploy.yml","branch":"main"}
+]

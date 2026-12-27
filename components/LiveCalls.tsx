@@ -1,10 +1,9 @@
 "use client";
 
-// LIVE CALLS — supervisor view of voice-agent calls running on THIS machine.
-// Reads paralang's local feed (paralang/live.py) at http://127.0.0.1:8765/calls.
-// The feed binds to loopback and checks the Host header, so call data never
-// leaves the machine: this page is only a viewer. On any other device (or with
-// no agent running) the panel just says "offline" and polls slowly.
+// LIVE CALLS: supervisor view of voice-agent calls, shown on phones only (Board).
+// Reads paralang's feed (paralang/live.py) at 127.0.0.1:8765. That feed is
+// loopback-only and checks the Host header, so it answers only when the agent
+// runs on the SAME device as this page.
 
 import { useEffect, useRef, useState } from "react";
 
@@ -103,8 +102,8 @@ export function LiveCalls() {
 
       {online === false && (
         <p className="mt-2 font-mono text-[11px] leading-snug text-cream-dim">
-          No agent on this machine. Start one and calls appear here as they happen:{" "}
-          <code className="text-cream">rt_agent.py</code> (paralang feed on 127.0.0.1:8765, local only).
+          Nothing to show yet. The voice agent keeps call data on the device it runs on, and it runs on your
+          PC, so this phone can&apos;t see those calls.
         </p>
       )}
       {online && calls.length === 0 && (

@@ -55,7 +55,7 @@ export function Checklist({
   replies?: boolean;
   // exportForClaude: header button that copies open items as a paste-ready block.
   exportForClaude?: boolean;
-  // sync: cross-device gist sync (inbox only) — same pasted PAT as HABITS.
+  // sync: cross-device gist sync (inbox only) — one pasted PAT per device (lib/habitsSync.ts).
   // Items get updatedAt stamps and deletes become tombstones so they merge.
   sync?: boolean;
   // phoneFilter: header chip that narrows the list to items tagged `phone`

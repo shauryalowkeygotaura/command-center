@@ -1,7 +1,7 @@
 // LOCK IN tab: the one list Shaurya opens each day.
 //
 // Content lives in data/lockin.json (brand days, senior-home calls, clinic
-// walk-ins, dated deadlines, standing habits), and every item carries its full
+// walk-ins, dated deadlines, standing items), and every item carries its full
 // instructions in `how`, so nothing needs a follow-up question to Claude.
 // P1 handoffs from HANDOFF_SEED are folded in too.
 //
@@ -13,6 +13,7 @@
 import raw from "@/data/lockin.json";
 import rawScores from "@/data/lockin-scores.json";
 import { HANDOFF_SEED } from "./lists";
+import { urgencyFor } from "./lockinPlan";
 
 export type Track = "private" | "brand" | "seniors" | "clinic" | "t20" | "systems" | "handoff";
 
@@ -273,9 +274,7 @@ export function buildLockIn(todayISO: string, state: LockState, handoffDone: Set
   return items
     .map((it) => {
       const sc = scored(it.scoreKey);
-      let urgency = 0;
-      if (it.due) urgency = it.due < todayISO ? 3 : 2;
-      return { ...it, score: sc.score, why: sc.why, rank: sc.score + urgency };
+      return { ...it, score: sc.score, why: sc.why, rank: sc.score + urgencyFor(it.due, todayISO) };
     })
     .sort((a, b) => b.rank - a.rank);
 }

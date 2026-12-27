@@ -46,7 +46,10 @@ Local run (uses Doppler-held keys):
 In CI this runs daily and commits the new file (see
 .github/workflows/leads-daily.yml).
 
-SOURCE CASCADE (2026-08-15): SerpAPI first, OpenStreetMap/Overpass as the floor.
+SOURCE CASCADE: Tapline Google Maps first (2026-12-27, TAPLINE_API_KEY, 2 credits
+per 20 clinics, plan ends 2027-01-30), then the older cascade below.
+
+(2026-08-15): SerpAPI first, OpenStreetMap/Overpass as the floor.
 SerpAPI's free quota was spent, so the script had been exiting without writing
 anything — the CALL panel read 0 every day while the workflow stayed green. The
 OSM pass is keyless and quota-free, so no-keys or spent-quota now still produces
@@ -263,11 +266,92 @@ def fetch_osm(city: str) -> list[dict]:
             "business_type": (tags.get("amenity") or tags.get("healthcare") or "").strip(),
             "speciality": (tags.get("healthcare:speciality") or "").strip(),
             "hours": (tags.get("opening_hours") or "").strip(),
+            "source": "osm",
             "operator": (tags.get("operator") or "").strip(),
             "operator_type": (tags.get("operator:type") or "").strip(),
         })
     print(f"  [osm] '{city}' -> {len(items)} listings with a phone number")
     return items
+
+
+# ── Tapline: Google Maps, paid until 2027-01-30 ─────────────────────────────
+# Nearly every row has a phone, a rating and a review count, which is exactly
+# what the ranking needs. Google caps one search at a few pages, so Delhi is
+# walked by neighbourhood, a different slice each day.
+TAPLINE_KEY = os.environ.get("TAPLINE_API_KEY", "").strip()
+TAPLINE_EXPIRES = datetime.date(2027, 1, 30)
+TAPLINE_SEARCHES = int(os.environ.get("TAPLINE_SEARCHES", "30"))  # 2 credits each
+DELHI_AREAS = [
+    "Dwarka", "Rohini", "Pitampura", "Janakpuri", "Vasant Kunj", "Saket", "Lajpat Nagar",
+    "Greater Kailash", "Karol Bagh", "Rajouri Garden", "Mayur Vihar", "Preet Vihar",
+    "Laxmi Nagar", "Paschim Vihar", "Punjabi Bagh", "Malviya Nagar", "Hauz Khas",
+    "Green Park", "Defence Colony", "Patel Nagar", "Tilak Nagar", "Shalimar Bagh",
+    "Model Town", "Vikaspuri", "Uttam Nagar", "Kalkaji", "R K Puram", "Safdarjung",
+    "Shahdara", "Najafgarh",
+]
+
+
+def fetch_tapline(query: str, cursor: str = "") -> tuple[list[dict], str, bool]:
+    """One page: (items, next cursor, keep going). Keep going is False on an
+    auth or credit error, so a dead key costs one request, not thirty."""
+    params = {"query": query, "limit": 20, "gl": "in"}
+    if cursor:
+        params["cursor"] = cursor
+    req = urllib.request.Request(
+        "https://api.tapline.sh/v1/google-maps/search?" + urllib.parse.urlencode(params),
+        headers={"X-API-Key": TAPLINE_KEY, "User-Agent": "call-list/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.load(resp)
+    except urllib.error.HTTPError as e:
+        print(f"  [tapline] '{query}' HTTP {e.code}")
+        return [], "", e.code not in (401, 402, 403, 429)
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
+        print(f"  [tapline] '{query}' failed: {type(e).__name__}")
+        return [], "", True
+    if not isinstance(data, dict):
+        return [], "", True
+    items = []
+    for x in data.get("results") or []:
+        if not isinstance(x, dict) or x.get("is_operating_business") is False:
+            continue
+        phone = x.get("phone") or {}
+        items.append({
+            "title": x.get("name") or "",
+            "phone": phone.get("international") or phone.get("number") or "",
+            "address": x.get("address") or "",
+            "website": (x.get("website") or {}).get("url") or "",
+            "business_type": (x.get("categories") or [""])[0] or "",
+            "rating": x.get("rating") or "",
+            "reviews": x.get("review_count") or "",
+            "source": "tapline",
+        })
+    return items, (data.get("pagination") or {}).get("next_cursor") or "", True
+
+
+def collect_tapline(seen, run_seen, pool, rejected, limit) -> None:
+    if not TAPLINE_KEY or datetime.date.today() > TAPLINE_EXPIRES:
+        return
+    places = []
+    for city in CITIES:
+        places += [f"{a}, Delhi" for a in DELHI_AREAS] if city.lower() == "delhi" else [city]
+    shift = datetime.date.today().toordinal() * 7 % len(places)
+    used = 0
+    for place in places[shift:] + places[:shift]:
+        cursor = ""
+        for _ in range(2):
+            if used >= TAPLINE_SEARCHES or len(pool) >= limit:
+                print(f"  [tapline] {used} searches -> pool {len(pool)}")
+                return
+            items, cursor, ok = fetch_tapline(f"dental clinic in {place}", cursor)
+            used += 1
+            if not ok:
+                return
+            _collect(items, seen, run_seen, pool, rejected, limit)
+            if not cursor:
+                break
+    print(f"  [tapline] {used} searches -> pool {len(pool)}")
 
 
 def load_keys() -> list[str]:
@@ -455,6 +539,7 @@ def _collect(items, seen: set[str], run_seen: set[str], out: list[dict],
             # What the row says under the number in the CALL panel.
             "description": describe(it, verdict),
             "kind": verdict.kind,
+            "source": it.get("source") or "maps",
         })
         # Scored on the source item, which still carries hours, rating and
         # speciality that the emitted row drops.
@@ -489,7 +574,9 @@ def main() -> None:
 
     pool_target = max(TARGET, TARGET * POOL_FACTOR)
 
-    for city in CITIES if rotator else []:
+    collect_tapline(seen, run_seen, pool, rejected, pool_target)
+
+    for city in CITIES if rotator and len(pool) < pool_target else []:
         for query in QUERIES:
             if len(pool) >= pool_target or rotator.current() is None:
                 break

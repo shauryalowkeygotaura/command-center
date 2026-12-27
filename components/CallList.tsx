@@ -14,6 +14,7 @@ import {
   parseNumbers,
   recentDates,
 } from "@/lib/callList";
+import { copyText } from "@/lib/clipboard";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -69,13 +70,25 @@ function telHref(num: string): string {
   return `tel:${d}`;
 }
 
-function waHref(entry: CallEntry): string {
+function waHref(entry: { number: string; label?: string }): string {
   // Derived from the number every time. `entry.whatsapp` can be a value
   // stored before the STD-code fix, i.e. a wa.me link to a stranger, and
   // `stored || derived` would keep preferring it.
   const wa = waDigits(entry.number);
   if (!wa) return "";
   return `https://wa.me/${wa}?text=${encodeURIComponent(WA_MSG(entry.label))}`;
+}
+
+/** One field can hold several numbers ("011-2551; 98100 00000"). Each gets its
+ *  own row of buttons, or "copy" would paste two numbers into WhatsApp at once. */
+function splitNumbers(num: string): string[] {
+  const parts = num.split(/[;,/]|\bor\b/i).map((p) => p.trim()).filter((p) => p.replace(/\D/g, "").length >= 8);
+  return parts.length ? parts : [num];
+}
+
+/** What goes on the clipboard: +91XXXXXXXXXX, which WhatsApp search accepts. */
+function pasteable(num: string): string {
+  return telHref(num).replace(/^tel:/, "") || num.trim();
 }
 
 /** Canonical key for a phone number: +91 98..., 098..., 98... collapse to one.
@@ -177,6 +190,7 @@ export function CallList({ today }: { today: string }) {
   const [showPaste, setShowPaste] = useState(false);
   const [autoLoaded, setAutoLoaded] = useState<number | null>(null);
   const [copied, setCopied] = useState<number | null>(null);
+  const [copiedNum, setCopiedNum] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -336,29 +350,17 @@ export function CallList({ today }: { today: string }) {
   function copyOutcomes() {
     const rows = outcomeExport(entries);
     if (!rows.length) return;
-    const text = JSON.stringify(rows, null, 2);
-    const fallback = () => {
-      // navigator.clipboard needs a secure context and can reject; this is
-      // the path that works on a phone.
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        setCopied(rows.length);
-      } catch {
-        setCopied(-1);
-      }
-      document.body.removeChild(ta);
-    };
-    if (!navigator.clipboard) {
-      fallback();
+    void copyText(JSON.stringify(rows, null, 2)).then((ok) => setCopied(ok ? rows.length : -1));
+  }
+
+  async function copyNumber(num: string) {
+    const text = pasteable(num);
+    if (!(await copyText(text))) {
+      window.prompt("Copy this number:", text);
       return;
     }
-    navigator.clipboard.writeText(text).then(() => setCopied(rows.length), fallback);
+    setCopiedNum(num);
+    setTimeout(() => setCopiedNum((c) => (c === num ? null : c)), 1500);
   }
 
   function addBulk() {
@@ -449,7 +451,8 @@ export function CallList({ today }: { today: string }) {
       {/* ban-safety advisory: calls are unlimited, cold WhatsApp is not */}
       <p className="px-3 pt-2 font-mono text-[10px] leading-snug text-cream-dim">
         {messageable} messageable · keep cold WhatsApp under ~{WA_DAILY_CAP}/day to
-        avoid a ban, put the rest on calls. Tap the number to call, [wa] to message.
+        avoid a ban, put the rest on calls. Tap a number to call it, Copy to paste it
+        into WhatsApp, or WhatsApp to open the chat with the message ready.
       </p>
 
       {showPaste && (
@@ -480,123 +483,104 @@ export function CallList({ today }: { today: string }) {
           or hit “+ paste” to drop today&apos;s {CALL_TARGET} manually.
         </p>
       ) : (
-        <ul className="grid gap-x-4 p-2 sm:grid-cols-2">
-          {todays.map((e, i) => {
-            const wa = waHref(e);
-            const tel = telHref(e.number);
-            return (
-              <li
-                key={e.id}
-                className="group flex items-start gap-2 rounded px-2 py-1 hover:bg-panel-2"
+        <ul className="grid gap-x-6 px-3 py-1 md:grid-cols-2">
+          {todays.map((e, i) => (
+            <li key={e.id} className="flex items-start gap-1 border-b border-line py-3">
+              <button
+                aria-label={`${e.called ? "mark not called" : "mark called"}: ${e.label || e.number}`}
+                onClick={() => toggleCalled(e.id)}
+                className="-ml-2 grid h-10 w-10 shrink-0 place-items-center font-mono text-sm text-burgundy-bright"
               >
-                <span
-                  title={
-                    e.reasons?.length
-                      ? e.reasons.join(" · ")
-                      : "no ranking data for this row"
-                  }
-                  className={`w-6 shrink-0 pt-1 text-right font-mono text-[10px] ${
-                    e.tier === "A" ? "text-burgundy-bright" : "text-cream-dim"
-                  }`}
-                >
-                  {e.tier ?? i + 1}
-                </span>
-                <button
-                  aria-label={e.called ? "mark not done" : "mark done"}
-                  onClick={() => toggleCalled(e.id)}
-                  className="pt-1 font-mono text-sm leading-none text-burgundy-bright"
-                >
-                  {e.called ? "[x]" : "[ ]"}
-                </button>
-                {/* number + name on one line, the description under it. A bare
-                    list of 50 numbers gives you nothing to choose with. */}
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <div className="flex items-center gap-2">
-                {tel ? (
-                  <a
-                    href={tel}
-                    className={`font-mono text-sm tabular-nums hover:text-burgundy-bright ${
-                      e.called ? "text-cream-dim line-through" : "text-cream"
-                    }`}
-                  >
-                    {e.number}
-                  </a>
-                ) : (
+                {e.called ? "[x]" : "[ ]"}
+              </button>
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start gap-2">
+                  <p className={`min-w-0 flex-1 font-sans text-[15px] font-semibold leading-snug ${e.called ? "text-cream-dim line-through" : "text-cream"}`}>
+                    {e.label || "No name"}
+                  </p>
                   <span
-                    className={`font-mono text-sm tabular-nums ${
-                      e.called ? "text-cream-dim line-through" : "text-cream"
+                    title={e.reasons?.length ? e.reasons.join(" · ") : "no ranking data for this row"}
+                    className={`shrink-0 rounded border border-line px-1.5 font-mono text-[11px] ${e.tier === "A" ? "text-amber" : "text-cream-dim"}`}
+                  >
+                    {e.tier ?? i + 1}
+                  </span>
+                </div>
+                {e.description && (
+                  <p className="font-sans text-xs leading-snug text-cream-dim">{e.description}</p>
+                )}
+
+                {splitNumbers(e.number).map((num) => {
+                  const tel = telHref(num);
+                  const wa = waHref({ number: num, label: e.label });
+                  const done = copiedNum === num;
+                  return (
+                    <div key={num} className="mt-1.5 flex flex-wrap items-center gap-2">
+                      <a
+                        href={tel || undefined}
+                        className="mr-1 inline-flex min-h-9 items-center font-mono text-[15px] tabular-nums text-cream underline decoration-line underline-offset-4 hover:text-amber"
+                      >
+                        {num}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => void copyNumber(num)}
+                        aria-label={`copy ${num}`}
+                        className={`min-h-9 min-w-[4.5rem] rounded border px-3 font-sans text-xs font-medium ${
+                          done ? "border-amber text-amber" : "border-line text-cream hover:border-burgundy-bright"
+                        }`}
+                      >
+                        {done ? "Copied" : "Copy"}
+                      </button>
+                      {wa && (
+                        <a
+                          href={wa}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-9 items-center rounded border border-line px-3 font-sans text-xs text-cream-dim hover:border-burgundy-bright hover:text-cream"
+                        >
+                          WhatsApp
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+
+                {/* Only after the call happened: a selector on every un-dialled
+                    row would make the list unreadable. */}
+                {e.called && (
+                  <select
+                    aria-label="what did the call do"
+                    value={e.outcome ?? ""}
+                    onChange={(ev) => setOutcome(e.id, ev.target.value as CallOutcome | "")}
+                    className={`mt-2 min-h-9 w-fit rounded border border-line bg-ink px-2 font-mono text-xs outline-none focus:border-burgundy-bright ${
+                      e.outcome ? "text-cream" : "text-cream-dim"
                     }`}
                   >
-                    {e.number}
-                  </span>
+                    <option value="">outcome?</option>
+                    {OUTCOMES.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
                 )}
-                    {e.label && (
-                      <span className="truncate font-sans text-xs text-cream-dim">
-                        {e.label}
-                      </span>
-                    )}
-                    {e.kind === "chain" && (
-                      <span
-                        title="Multi-city group — buys centrally, a cold call rarely reaches the decision"
-                        className="shrink-0 rounded border border-line px-1 font-mono text-[9px] uppercase text-cream-dim"
-                      >
-                        chain
-                      </span>
-                    )}
-                  </div>
-                  {e.description && (
-                    <span className="truncate font-sans text-[10px] leading-tight text-cream-dim">
-                      {e.description}
-                    </span>
-                  )}
-                  {/* Only after the call happened: a selector on every
-                      un-dialled row would make 50 rows unreadable. */}
-                  {e.called && (
-                    <select
-                      aria-label="what did the call do"
-                      value={e.outcome ?? ""}
-                      onChange={(ev) =>
-                        setOutcome(e.id, ev.target.value as CallOutcome | "")
-                      }
-                      className={`mt-0.5 w-fit rounded border border-line bg-ink px-1 py-0.5 font-mono text-[10px] outline-none focus:border-burgundy-bright ${
-                        e.outcome ? "text-cream" : "text-cream-dim"
-                      }`}
-                    >
-                      <option value="">outcome?</option>
-                      {OUTCOMES.map((o) => (
-                        <option key={o.value} value={o.value}>
-                          {o.label}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                </div>
-                {wa && (
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="message on WhatsApp"
-                    className="shrink-0 rounded border border-line px-1.5 font-mono text-[10px] text-cream-dim hover:border-burgundy-bright hover:text-cream"
-                  >
-                    wa
-                  </a>
-                )}
-                <button
-                  aria-label="remove"
-                  onClick={() => {
-                    // Tombstone first: the id has to outlive the row, or
-                    // the next backfill puts it straight back.
-                    dismissedStore.add(e.id);
-                    setEntries((prev) => prev.filter((x) => x.id !== e.id));
-                  }}
-                  className="ml-auto font-mono text-xs text-cream-dim opacity-0 transition group-hover:opacity-100 hover:text-burgundy-bright"
-                >
-                  ✕
-                </button>
-              </li>
-            );
-          })}
+              </div>
+
+              <button
+                aria-label={`remove ${e.label || e.number}`}
+                onClick={() => {
+                  // Tombstone first: the id has to outlive the row, or
+                  // the next backfill puts it straight back.
+                  dismissedStore.add(e.id);
+                  setEntries((prev) => prev.filter((x) => x.id !== e.id));
+                }}
+                className="-mr-2 grid h-8 w-8 shrink-0 place-items-center font-mono text-xs text-cream-dim/60 hover:text-burgundy-bright"
+              >
+                ✕
+              </button>
+            </li>
+          ))}
         </ul>
       )}
     </section>

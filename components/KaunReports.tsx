@@ -106,7 +106,8 @@ const REGIONAL_AGENCY = { name: "CAQM / DPCC (region-wide)", channel: "X, patter
 const MIN_LOCAL_TO_ROUTE = 0.4;
 function routingSource(a: Attribution): string | null {
   const loc = a.cause?.local;
-  if (loc?.top && loc.share >= MIN_LOCAL_TO_ROUTE) return loc.top;
+  // Only sources with an owner: "secondary" can top the local part and has none.
+  if (loc?.top && loc.top in AGENCY && loc.share >= MIN_LOCAL_TO_ROUTE) return loc.top;
   return a.top_source in AGENCY ? a.top_source : null;
 }
 
@@ -355,7 +356,12 @@ export function KaunReports() {
             </span>
           </div>
         </div>
-        <p className="mt-1 font-mono text-[11px] text-cream-dim">
+        <p className="mt-2 max-w-[70ch] font-sans text-[15px] leading-relaxed text-cream">
+          Kaun (&quot;who?&quot;) is VayuVani&apos;s pollution detective. When a Delhi air monitor spikes, it guesses the cause
+          and finds the agency that handles it. The guess is unverified, so read it before you send it. Each card is one
+          spike with a complaint already written: press Fill, check it, and submit it yourself.
+        </p>
+        <p className="mt-2 font-mono text-[11px] text-cream-dim">
           Last 7 days, high confidence first. Each spike is split into a local part (source, wind direction, named
           sites from OpenStreetMap) and a region-wide part (stagnant air, transported smoke) with what that shared
           air is made of. &quot;Fill&quot; opens a grievance portal with the complaint ready; you log in, check,

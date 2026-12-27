@@ -30,6 +30,9 @@ jobs:
 
       - name: Build today's lead list
         env:
+          # Google Maps via Tapline: up to 30 searches (60 credits) a day, off
+          # by itself after 2027-01-30.
+          TAPLINE_API_KEY: ${{ secrets.TAPLINE_API_KEY }}
           # Comma-separated SerpAPI keys (rotated to stay on the free tier).
           SERPAPI_KEYS: ${{ secrets.SERPAPI_KEYS }}
           CALL_CITIES: Delhi

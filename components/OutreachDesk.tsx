@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { GH_OWNER } from "@/lib/pipelines";
 import { decryptDesk, EncBlob, WrongPassphrase } from "./desk/crypto";
 import { LiComments } from "./desk/LiComments";
+import { LeadList, SOURCE_LABEL } from "./LeadList";
 
 // DESK: Harvey's dashboard (Today / Conversations / Sends / Campaigns /
 // Activity / Controls), rebranded into the Command Center and fed by
@@ -33,6 +34,7 @@ interface PublicDesk {
   ts: string; sending: { paused: boolean; by?: string; reason?: string; since?: string };
   funnel: Record<string, number>; sent_14d: number; bounced_14d: number; replied_14d: number;
   waiting: number; gate_blocks: number;
+  sources?: Record<string, { found: number; contacted: number; replied: number }>;
 }
 interface LiItem {
   company: string; city: string; niche: string; link: string; link_type: "profile" | "search";
@@ -53,7 +55,10 @@ interface PrivateDesk extends PublicDesk {
   linkedin_today?: LiItem[];
   waiting_on_you: Row[]; conversations: Row[]; sends: Row[]; campaigns: Camp[]; gate_rejections: Blocked[];
 }
-interface Run { ts: string; mode: string; status: string; summary: string }
+interface Run {
+  ts: string; mode: string; status: string; summary: string;
+  budgets?: { tapline?: { left?: number } };
+}
 
 // One status vocabulary everywhere (Harvey's rule): a hue always means the same thing.
 const STAGE_TONE: Record<Stage, Tone> = {
@@ -70,6 +75,7 @@ const FUNNEL = ["found", "contacted", "replied", "interested", "handoff", "booke
 
 const VIEWS = [
   { id: "today", label: "Today" },
+  { id: "leads", label: "New leads" },
   { id: "linkedin", label: "LinkedIn" },
   { id: "conversations", label: "Conversations" },
   { id: "sends", label: "Sends" },
@@ -275,7 +281,7 @@ export function OutreachDesk() {
       .then((x: Partial<PublicDesk>) => setPub({
         ts: x.ts ?? "", sending: x.sending ?? { paused: false }, funnel: x.funnel ?? {},
         sent_14d: x.sent_14d ?? 0, bounced_14d: x.bounced_14d ?? 0, replied_14d: x.replied_14d ?? 0,
-        waiting: x.waiting ?? 0, gate_blocks: x.gate_blocks ?? 0,
+        waiting: x.waiting ?? 0, gate_blocks: x.gate_blocks ?? 0, sources: x.sources,
       })).catch((e: Error) => setErr(e.message));
     get("desk.enc.json").then((r) => (r.ok ? r.json() : null)).then((b) => b && setBlob(b)).catch(() => {});
     get("history.jsonl").then((r) => (r.ok ? r.text() : ""))
@@ -324,6 +330,8 @@ export function OutreachDesk() {
       : <p className="text-cream-dim">No encrypted desk yet: it is written by the next replies run (needs the DESK_PASSPHRASE repo secret).</p>;
   const rate = d.sent_14d ? d.bounced_14d / d.sent_14d : 0;
   const lastRun = runs[0];
+  const sources = Object.entries((priv?.sources ?? pub?.sources) ?? {}).filter(([, n]) => n.found > 0);
+  const credits = runs.find((r) => r.budgets?.tapline?.left !== undefined)?.budgets?.tapline?.left;
 
   return (
     <div className="font-mono text-sm">
@@ -405,6 +413,19 @@ export function OutreachDesk() {
                   );
                 })}
               </ul>
+              <h2 className="mt-6 text-xs uppercase tracking-wide text-cream-dim">Where leads come from</h2>
+              {sources.length > 0 ? sources.map(([s, n]) => (
+                <div key={s} className="flex justify-between gap-3 border-b border-cream-dim/15 py-1.5">
+                  <span className="text-cream-dim">{SOURCE_LABEL[s] ?? s}</span>
+                  <span className="tabular-nums text-cream">{n.found} found, {n.replied} replied</span>
+                </div>
+              )) : <p className="mt-2 text-cream-dim">Tapline (Google Maps) and OpenStreetMap. Counts appear after the next weekday run.</p>}
+              {credits !== undefined && (
+                <div className="flex justify-between gap-3 border-b border-cream-dim/15 py-1.5">
+                  <span className="text-cream-dim">Tapline credits left</span>
+                  <span className="tabular-nums text-cream">{credits.toLocaleString("en-IN")} (ends 30 Jan)</span>
+                </div>
+              )}
               <h2 className="mt-6 text-xs uppercase tracking-wide text-cream-dim">Last 14 days</h2>
               {[["sent", `${d.sent_14d}`, false], ["replied", `${d.replied_14d}`, false],
                 ["bounced", `${d.bounced_14d} (${(rate * 100).toFixed(1)}%)`, rate >= 0.05],
@@ -417,6 +438,8 @@ export function OutreachDesk() {
             </aside>
           </div>
         )}
+
+        {view === "leads" && <LeadList />}
 
         {view === "linkedin" && <div className="mb-8"><LiComments /></div>}
         {view === "linkedin" && needKey(

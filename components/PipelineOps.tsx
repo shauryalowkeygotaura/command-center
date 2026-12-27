@@ -1,298 +1,121 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  PIPELINES,
-  PipelineState,
-  CCUsage,
-  CC_RAW_URL,
-  fetchActions,
-  fetchMetrics,
-  severity,
-  relTime,
-} from "@/lib/pipelines";
+import { useCallback, useEffect, useState } from "react";
+import { Feed, PIPELINES, RunMetrics, RunState, State, fetchFeed, fetchLive, fetchSummary, relTime, stateOf } from "@/lib/pipelines";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const FEED_STALE_MS = 2 * 3_600_000;
 
-// `term` green is the brand's reserved code/status color (see globals.css);
-// the "no green chrome" rule is about surfaces, not a health indicator.
-const DOT: Record<string, string> = {
-  ok: "bg-term",
-  warn: "bg-amber",
-  bad: "bg-burgundy-bright",
-  idle: "bg-cream-dim",
+// Green is the brand's reserved status color (globals.css), so it is only a dot.
+const LOOK: Record<State, { word: string; dot: string; text: string }> = {
+  ok: { word: "working", dot: "bg-term", text: "text-cream-dim" },
+  running: { word: "running now", dot: "bg-amber animate-pulse motion-reduce:animate-none", text: "text-amber" },
+  skipped: { word: "skipped", dot: "bg-cream-dim", text: "text-cream-dim" },
+  late: { word: "overdue", dot: "bg-amber", text: "text-amber" },
+  failed: { word: "failed", dot: "bg-burgundy-bright", text: "text-[#e08a95]" },
+  off: { word: "switched off", dot: "bg-line", text: "text-cream-dim" },
+  none: { word: "no runs yet", dot: "bg-line", text: "text-cream-dim" },
 };
-const WORD: Record<string, string> = {
-  ok: "live",
-  warn: "degraded",
-  bad: "failed",
-  idle: "no data",
-};
-
-function fmt(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-  return `${n}`;
-}
+const BROKEN: State[] = ["failed", "late", "off"];
 
 export function PipelineOps() {
-  const [states, setStates] = useState<PipelineState[]>(
-    PIPELINES.map((cfg) => ({ cfg })),
-  );
-  const [cc, setCc] = useState<CCUsage | null>(null);
-  const [mounted, setMounted] = useState(false);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
-  const alive = useRef(true);
+  const [feed, setFeed] = useState<Feed | null>(null);
+  const [live, setLive] = useState<Record<string, RunState>>({});
+  const [summary, setSummary] = useState<Record<string, RunMetrics>>({});
+  const [loaded, setLoaded] = useState(false);
 
-  // Token usage comes from raw GitHub (the Stop hook pushes cc-usage.json after
-  // your Claude turns), so the live deployed site stays current without a Pages
-  // rebuild. Fall back to the file baked into this build if raw is unreachable.
-  const refreshCc = useCallback(() => {
-    (async () => {
-      for (const url of [CC_RAW_URL, `${BASE}/status/cc-usage.json`]) {
-        try {
-          const r = await fetch(url, { cache: "no-store" });
-          if (!r.ok) continue;
-          const d: CCUsage = await r.json();
-          if (alive.current && d) {
-            setCc(d);
-            return;
-          }
-        } catch {
-          /* try next source */
-        }
-      }
-    })();
+  const refresh = useCallback(async (askGithub: boolean) => {
+    const d = await fetchFeed();
+    if (d) setFeed(d);
+    setLoaded(true);
+    if (askGithub || !d || Date.now() - Date.parse(d.ts) > FEED_STALE_MS) {
+      const got = await Promise.all(PIPELINES.map(async (p) => [p.key, await fetchLive(p)] as const));
+      setLive(Object.fromEntries(got.filter((x): x is [string, RunState] => x[1] !== null)));
+    }
+    const sums = await Promise.all(PIPELINES.map(async (p) => [p.key, await fetchSummary(p)] as const));
+    setSummary(Object.fromEntries(sums.filter((x): x is [string, RunMetrics] => x[1] !== null)));
   }, []);
 
-  const refresh = useCallback(() => {
-    PIPELINES.forEach(async (cfg, i) => {
-      const [actions, metrics] = await Promise.all([
-        fetchActions(cfg),
-        fetchMetrics(cfg),
-      ]);
-      if (!alive.current) return;
-      setStates((prev) => {
-        const next = [...prev];
-        next[i] = { cfg, actions, metrics };
-        return next;
-      });
-    });
-
-    refreshCc();
-    setUpdatedAt(new Date().toISOString());
-  }, [refreshCc]);
-
   useEffect(() => {
-    alive.current = true;
-    setMounted(true);
-    refresh();
-
-    // Everything is now a remote GitHub fetch (raw cc-usage caches ~5min), so a
-    // single 60s poll is plenty; refresh() already pulls the token feed too. Also
-    // refresh on tab focus so the board is current the moment you look at it.
-    const pipeId = setInterval(refresh, 60_000);
-    const onVis = () => {
-      if (document.visibilityState === "visible") refresh();
-    };
-    document.addEventListener("visibilitychange", onVis);
-
-    return () => {
-      alive.current = false;
-      clearInterval(pipeId);
-      document.removeEventListener("visibilitychange", onVis);
-    };
+    void refresh(false);
+    const id = setInterval(() => void refresh(false), 10 * 60_000);
+    return () => clearInterval(id);
   }, [refresh]);
 
+  const items = PIPELINES.map((p) => {
+    const run = live[p.key] ?? feed?.states[p.key];
+    return { p, run, state: stateOf(p, run) };
+  });
+  const broken = items.filter((i) => BROKEN.includes(i.state));
+  const groups = [...new Set(PIPELINES.map((p) => p.group))];
+
   return (
-    <section className="rounded-lg border border-line bg-panel">
-      <div className="flex items-center justify-between border-b border-line px-3 py-2">
-        <span className="font-mono text-sm font-bold text-burgundy-bright">
-          PIPELINES
-        </span>
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] text-cream-dim">
-            {mounted && updatedAt
-              ? `auto · updated ${relTime(updatedAt)}`
-              : "live from GitHub Actions"}
-          </span>
-          <button
-            onClick={refresh}
-            aria-label="refresh now"
-            className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-cream hover:border-burgundy-bright"
-          >
-            ↻
+    <div className="flex flex-col gap-6">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-sans text-2xl font-bold tracking-tight text-cream">Pipelines</h1>
+          <p className="mt-1 font-sans text-sm text-cream-dim">
+            {!loaded ? "Checking…" : broken.length ? `${broken.length} of ${items.length} need a look.` : `All ${items.length} are fine.`}
+          </p>
+        </div>
+        <div className="flex items-center gap-3 font-mono text-xs text-cream-dim">
+          {feed && <span>checked {relTime(feed.ts)}</span>}
+          <button onClick={() => void refresh(true)} className="min-h-9 rounded border border-line px-3 text-cream hover:border-burgundy-bright">
+            Refresh
           </button>
         </div>
-      </div>
+      </header>
 
-      <ul className="divide-y divide-line">
-        {states.map((s) => {
-          const sev = severity(s);
-          const m = s.metrics;
-          return (
-            <li key={s.cfg.key} className="px-3 py-2.5">
-              <div className="flex items-center gap-2">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${DOT[sev]}`} />
-                <span className="font-mono text-sm font-bold text-cream">
-                  {s.cfg.label}
-                </span>
-                <span className="font-mono text-[10px] uppercase text-cream-dim">
-                  {WORD[sev]}
-                </span>
-                <span className="ml-auto font-mono text-[10px] text-cream-dim">
-                  {relTime(m?.ts || s.actions?.createdAt)}
-                </span>
-                {s.cfg.site && (
-                  <a
-                    href={s.cfg.site}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-[10px] text-cream-dim underline hover:text-burgundy-bright"
-                  >
-                    open
-                  </a>
-                )}
-                {s.actions?.url && (
-                  <a
-                    href={s.actions.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-mono text-[10px] text-cream-dim underline hover:text-burgundy-bright"
-                  >
-                    logs
-                  </a>
-                )}
-              </div>
+      {broken.length > 0 && <Group title="Needs a look" items={broken} summary={summary} />}
+      {groups.map((g) => {
+        const rest = items.filter((i) => i.p.group === g && !BROKEN.includes(i.state));
+        return rest.length ? <Group key={g} title={g} items={rest} summary={summary} /> : null;
+      })}
 
-              <p className="ml-4 mt-1 font-sans text-xs leading-snug text-cream-dim">
-                {mounted
-                  ? m?.summary || "Waiting for first metrics commit…"
-                  : "loading…"}
+      <p className="font-sans text-xs text-cream-dim">
+        Jobs marked &quot;this PC&quot; and private ones update only while the PC is on.
+      </p>
+    </div>
+  );
+}
+
+function Group({ title, items, summary }: {
+  title: string;
+  items: { p: (typeof PIPELINES)[number]; run?: RunState; state: State }[];
+  summary: Record<string, RunMetrics>;
+}) {
+  return (
+    <section>
+      <h2 className="mb-2 font-sans text-sm font-semibold text-cream">{title}</h2>
+      <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
+        {items.map(({ p, run, state }) => (
+          <li key={p.key} className="grid gap-x-6 gap-y-1 px-4 py-3 sm:grid-cols-[1fr_auto]">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2">
+                <span className={`h-2 w-2 shrink-0 rounded-full ${LOOK[state].dot}`} aria-hidden />
+                <span className="font-sans text-[15px] font-medium text-cream">{p.label}</span>
               </p>
-
-              {/* free-tier budget chips from the run's budgets block */}
-              {m?.budgets && Object.keys(m.budgets).length > 0 && (
-                <div className="ml-4 mt-1.5 flex flex-wrap gap-1.5">
-                  {Object.entries(m.budgets).map(([svc, b]) => {
-                    const exhausted = b.note === "exhausted";
-                    return (
-                      <span
-                        key={svc}
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${
-                          exhausted
-                            ? "border-burgundy-bright text-burgundy-bright"
-                            : "border-line text-cream-dim"
-                        }`}
-                      >
-                        {svc}
-                        {b.limit ? ` ·${b.limit}/mo` : ""}
-                        {b.note ? ` · ${b.note}` : ""}
-                      </span>
-                    );
-                  })}
-                </div>
+              <p className="ml-4 mt-0.5 font-sans text-[13px] leading-snug text-cream-dim">{p.what}</p>
+              {summary[p.key]?.summary && (
+                <p className="ml-4 mt-1 font-mono text-xs text-cream">
+                  Last run: {summary[p.key].summary}
+                </p>
               )}
-            </li>
-          );
-        })}
+            </div>
+            <div className="ml-4 flex flex-wrap items-baseline gap-x-3 font-mono text-xs text-cream-dim sm:ml-0 sm:flex-col sm:items-end sm:gap-y-1">
+              <span className={LOOK[state].text}>
+                {LOOK[state].word}{run?.at ? `, ${relTime(run.at)}` : ""}
+              </span>
+              <span>{p.when}</span>
+              {(run?.url || p.site) && (
+                <span className="flex gap-3">
+                  {run?.url && <a href={run.url} target="_blank" rel="noreferrer" className="underline hover:text-cream">log</a>}
+                  {p.site && <a href={p.site} target="_blank" rel="noreferrer" className="underline hover:text-cream">open</a>}
+                </span>
+              )}
+            </div>
+          </li>
+        ))}
       </ul>
-
-      {/* Token / free-budget footer: Claude Code usage + free model note */}
-      <div className="border-t border-line px-3 py-2.5">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] font-bold text-cream">
-            TOKENS &amp; LIMITS
-          </span>
-          <span className="font-mono text-[10px] text-cream-dim">
-            {cc ? `Claude Code · as of ${relTime(cc.ts)}` : "Claude Code · no data"}
-          </span>
-        </div>
-
-        {/* Live 5-hour token burn — the headline gauge, polled every 15s. */}
-        {cc?.live5hTokens != null && (
-          <div className="mt-1.5 rounded border border-line bg-ink px-2 py-1.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-wide text-cream-dim">
-                  5h burn
-                </span>
-                <span className="font-mono text-base font-bold tabular-nums text-cream">
-                  {fmt(cc.live5hTokens)} tok
-                </span>
-                {cc.live5hCostUsd != null && (
-                  <span className="font-mono text-[11px] tabular-nums text-cream-dim">
-                    ${cc.live5hCostUsd.toFixed(2)}
-                  </span>
-                )}
-              </div>
-              {cc.burnTokPerMin != null && (
-                <span
-                  className={`font-mono text-[11px] tabular-nums ${
-                    cc.burnTokPerMin > 0 ? "text-amber" : "text-cream-dim"
-                  }`}
-                >
-                  ↑ {fmt(cc.burnTokPerMin)}/min
-                  {cc.burnCostPerHour != null && cc.burnCostPerHour > 0
-                    ? ` · $${cc.burnCostPerHour.toFixed(0)}/hr`
-                    : ""}
-                </span>
-              )}
-            </div>
-
-            {/* Gauge bar: current 5h window vs this week's peak 5h burn (the
-                de facto rate-limit ceiling). Amber from 70%, burgundy from 90%. */}
-            {cc.peak5hTokens != null && cc.peak5hTokens > 0 && (
-              <div className="mt-1.5 flex items-center gap-2">
-                <div className="h-1.5 flex-1 overflow-hidden rounded bg-line">
-                  <div
-                    className={`h-full transition-all duration-500 ${
-                      cc.live5hTokens / cc.peak5hTokens >= 0.9
-                        ? "bg-burgundy-bright"
-                        : cc.live5hTokens / cc.peak5hTokens >= 0.7
-                          ? "bg-amber"
-                          : "bg-term"
-                    }`}
-                    style={{
-                      width: `${Math.min(100, (cc.live5hTokens / cc.peak5hTokens) * 100)}%`,
-                    }}
-                  />
-                </div>
-                <span className="font-mono text-[10px] tabular-nums text-cream-dim">
-                  {Math.min(100, Math.round((cc.live5hTokens / cc.peak5hTokens) * 100))}%
-                  <span className="text-cream-dim/60"> of wk peak</span>
-                </span>
-              </div>
-            )}
-          </div>
-        )}
-
-        <div className="mt-1.5 grid gap-1 font-mono text-[11px] text-cream-dim sm:grid-cols-2">
-          <div className="flex justify-between gap-2">
-            <span>Claude Code · today</span>
-            <span className="tabular-nums text-cream">
-              {cc ? `${fmt(cc.todayTokens)} tok · $${cc.todayCostUsd.toFixed(2)}` : "—"}
-            </span>
-          </div>
-          {cc?.weekTokens != null && (
-            <div className="flex justify-between gap-2">
-              <span>Claude Code · 7d</span>
-              <span className="tabular-nums text-cream">{fmt(cc.weekTokens)} tok</span>
-            </div>
-          )}
-          <div className="flex justify-between gap-2">
-            <span>Groq · edge-tts</span>
-            <span className="text-cream">free tier</span>
-          </div>
-          <div className="flex justify-between gap-2">
-            <span>SerpAPI</span>
-            <span className="text-cream">100 searches/mo</span>
-          </div>
-        </div>
-        {cc?.limitNote && (
-          <p className="mt-1 font-mono text-[10px] text-cream-dim">{cc.limitNote}</p>
-        )}
-      </div>
     </section>
   );
 }
