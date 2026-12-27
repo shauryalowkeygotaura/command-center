@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-27T14:30:00Z",
+ "ts": "2026-12-27T15:34:32Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -8,8 +8,8 @@
   },
   "client-send": {
    "state": "ok",
-   "at": "2026-12-27T07:11:47Z",
-   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52073420903"
+   "at": "2026-12-27T14:32:52Z",
+   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52123391865"
   },
   "client-replies": {
    "state": "ok",
@@ -36,9 +36,9 @@
    "url": "https://github.com/shauryalowkeygotaura/football-shorts-autopilot/actions/runs/52071224316"
   },
   "vtuber": {
-   "state": "ok",
-   "at": "2026-12-27T09:12:41Z",
-   "url": "https://github.com/shauryalowkeygotaura/vtuber-render/actions/runs/52086368579"
+   "state": "running",
+   "at": "2026-12-27T15:33:20Z",
+   "url": "https://github.com/shauryalowkeygotaura/vtuber-render/actions/runs/52130872770"
   },
   "hook-stock": {
    "state": "ok",
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-27T14:16:19Z"
+   "at": "2026-12-27T15:31:19Z"
   },
   "format-render": {
    "state": "ok",
@@ -76,8 +76,8 @@
   },
   "kaun": {
    "state": "ok",
-   "at": "2026-12-27T07:49:53Z",
-   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52077362230"
+   "at": "2026-12-27T14:31:42Z",
+   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52123244957"
   },
   "kaun-report": {
    "state": "ok",
@@ -107,7 +107,7 @@
   },
   "job-alerts": {
    "state": "ok",
-   "at": "2026-12-27T07:21:57Z"
+   "at": "2026-12-27T15:25:53Z"
   },
   "job-candidates": {
    "state": "ok",
@@ -120,7 +120,7 @@
   },
   "paper-trade": {
    "state": "ok",
-   "at": "2026-12-26T14:30:01Z"
+   "at": "2026-12-27T14:30:01Z"
   },
   "research-scout": {
    "state": "ok",
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-27T13:47:02Z"
+   "at": "2026-12-27T14:47:01Z"
   },
   "context-sync": {
    "state": "ok",
