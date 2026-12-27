@@ -28,8 +28,8 @@
   "brand-d4": {
    "score": 2,
    "goal": "brand",
-   "why": "Low impact, just a cost reel",
-   "hash": "5ef552a5269d"
+   "why": "Promotes brand, minimal direct impact on core goals",
+   "hash": "43a3ac1cec29"
   },
   "brand-d5": {
    "score": 2,
@@ -173,7 +173,7 @@
    "score": 3,
    "goal": "brand",
    "why": "Promotes brand, not direct revenue",
-   "hash": "294aebefb717"
+   "hash": "e29ea4a04ada"
   },
   "brand-d27": {
    "score": 2,
@@ -271,41 +271,11 @@
    "why": "Directly pitches to first potential paying client",
    "hash": "832fd0ba1a94"
   },
-  "d-auto-2026-11-13-call-dua-care-homes-for-scam-safety-sess": {
-   "score": 4,
-   "goal": "seniors",
-   "why": "Direct customer outreach, unlocks session delivery",
-   "hash": "1a9779672310"
-  },
-  "d-diamond-team": {
-   "score": 8,
-   "goal": "t20",
-   "why": "Unblocks competition entry, advancing T20 progress",
-   "hash": "67e47113aa55"
-  },
-  "d-exun-national-youth-robotics-challenge-nyrc-2027": {
-   "score": 8,
-   "goal": "t20",
-   "why": "Early sign‑up gates competition entry, advancing T20 progress",
-   "hash": "d3794362d870"
-  },
   "d-iris-result": {
    "score": 8,
    "goal": "brand",
    "why": "Quick check gates announcement, boosts public visibility",
    "hash": "fedc8d75897c"
-  },
-  "d-roblox-2fa": {
-   "score": 6,
-   "goal": "systems",
-   "why": "Unlocks publishing, gating future passive income",
-   "hash": "b0afe27cf9f0"
-  },
-  "d-vayuvani-answer-key": {
-   "score": 8,
-   "goal": "t20",
-   "why": "Unblocks key data for T20 development",
-   "hash": "37bf7de74556"
   },
   "d-auto-2026-10-28-pick-niche-for-revengineee": {
    "score": 4,
@@ -332,10 +302,40 @@
    "hash": "41892fa7085b"
   },
   "d-li-comments-2026-12": {
-   "score": 2,
+   "score": 4,
    "goal": "brand",
-   "why": "Quick visibility, low impact on core deliverables",
-   "hash": "0c741d198ab9"
+   "why": "Boosts profile visibility, modest brand impact",
+   "hash": "375f48a3c893"
+  },
+  "d-auto-2026-11-13-call-dua-care-homes-for-scam-safety-sess": {
+   "score": 4,
+   "goal": "seniors",
+   "why": "Initiates session, unlocks community impact and future content",
+   "hash": "abb7f8f3a9f7"
+  },
+  "d-auto-2026-11-27-20-minute-brand-engagement-reply-to-comm": {
+   "score": 3,
+   "goal": "brand",
+   "why": "Quick engagement, modest brand visibility boost",
+   "hash": "e090d01702fa"
+  },
+  "d-auto-2026-11-27-walk-to-new-delhi-dental-centre-and-intr": {
+   "score": 9,
+   "goal": "clinic",
+   "why": "Direct demo to potential paying client",
+   "hash": "474b02787841"
+  },
+  "d-diamond-team": {
+   "score": 8,
+   "goal": "t20",
+   "why": "Unblocks Diamond Challenge entry, critical for competition progress",
+   "hash": "c2ff2adb4379"
+  },
+  "d-roblox-2fa": {
+   "score": 6,
+   "goal": "systems",
+   "why": "Unlocks publishing, enabling passive income pipeline.",
+   "hash": "7976d61678c6"
   },
   "d-li-comments-2027-01": {
    "score": 2,
@@ -379,23 +379,65 @@
    "why": "Low impact, just replies, no real audience",
    "hash": "5df6137ecd53"
   },
-  "handoff:h-lockin-log-check": {
+  "handoff:h-summer-nontrivial": {
+   "score": 2,
+   "goal": "brand",
+   "why": "Potential future exposure, but minimal immediate impact",
+   "hash": "578b8bc4d1f1"
+  },
+  "handoff:h-laptop-battery": {
+   "score": 2,
+   "goal": "systems",
+   "why": "Enables uninterrupted work for future tasks",
+   "hash": "207c2b92d62a"
+  },
+  "handoff:h-plivo-setup": {
    "score": 8,
    "goal": "clinic",
-   "why": "Critical gate for daily review, ensures progress visibility",
-   "hash": "9b0df5c095ad"
+   "why": "Directly enables first paying clinic",
+   "hash": "4d726d0c169a"
+  },
+  "handoff:h-gmail-5-inboxes": {
+   "score": 6,
+   "goal": "clinic",
+   "why": "Enables bulk outreach to secure first clinic client",
+   "hash": "37d77f73ccbd"
+  },
+  "handoff:h-summer-ssp": {
+   "score": 9,
+   "goal": "t20",
+   "why": "Gate for T20 application, unlocks major project funding",
+   "hash": "ba0c980755ae"
   },
   "handoff:h-vayuvani-answer-key": {
+   "score": 1,
+   "goal": "systems",
+   "why": "Administrative task, minimal direct impact",
+   "hash": "a6bbcf5ce527"
+  },
+  "handoff:h-prestige-track": {
    "score": 8,
    "goal": "t20",
-   "why": "Quick gate for competition deadline",
-   "hash": "6fdb0fdcc590"
+   "why": "Quick gate for competition entry",
+   "hash": "e0c89ea3d671"
   },
-  "handoff:h-roblox-creator-ready": {
+  "handoff:h-top3-pipecat-prs": {
+   "score": 8,
+   "goal": "clinic",
+   "why": "Directly advances first paying clinic",
+   "hash": "5cb2e5309954"
+  },
+  "handoff:h-lockin-log-check": {
+   "score": 1,
+   "goal": "systems",
+   "why": "Minor admin check, little direct progress",
+   "hash": "c15748b4f5e2"
+  },
+  "handoff:h-nightcrew-open-cloud": {
    "score": 8,
    "goal": "systems",
-   "why": "Unlocks nightcrew games, enabling passive income",
-   "hash": "606975e6e989"
+   "why": "Enables game testing/publishing, gates future automation",
+   "hash": "9903cc949245"
   }
  }
 }
