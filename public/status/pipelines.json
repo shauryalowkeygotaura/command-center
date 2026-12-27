@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-27T13:39:32Z",
+ "ts": "2026-12-27T14:30:00Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-27T13:31:19Z"
+   "at": "2026-12-27T14:16:19Z"
   },
   "format-render": {
    "state": "ok",
@@ -86,7 +86,7 @@
   },
   "nightcrew": {
    "state": "ok",
-   "at": "2026-12-27T06:33:37Z"
+   "at": "2026-12-27T13:58:00Z"
   },
   "nightcrew-weekend": {
    "state": "ok",
@@ -94,7 +94,7 @@
   },
   "autoshop": {
    "state": "ok",
-   "at": "2026-12-20T13:09:05Z"
+   "at": "2026-12-27T14:22:00Z"
   },
   "paralang": {
    "state": "ok",
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-27T12:47:01Z"
+   "at": "2026-12-27T13:47:02Z"
   },
   "context-sync": {
    "state": "ok",
