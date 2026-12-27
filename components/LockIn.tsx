@@ -1,18 +1,22 @@
 "use client";
 
-// LOCK IN tab: one task at a time. A focus card with a timer, the few picks that
-// fit the time you have (lib/lockinPlan.ts), and everything else under "Later".
-// Ticks + outcome boxes sync on their own and the 02:00 review reads them to
-// build tomorrow; "backup copy" is only for when sync is down.
+// LOCK IN tab: today's whole job in one ranked list. Each row expands into the
+// full instructions (scripts, phone numbers, shot lists), so nothing needs a
+// question to Claude. Ticks + outcome boxes sync on their own and the 02:00
+// review reads them to build tomorrow; "backup copy" is only for when sync is down.
 //
-// Interaction details follow the interaction-craft skill: 44px hit targets,
-// optimistic ticks with an undo toast, a hit stop per tick and a boss stop when
-// the picks are cleared, all muted under prefers-reduced-motion.
+// Layout follows Apple's "Today" pattern (large title, progress ring, inset
+// grouped glass sections: Non-negotiables / Do this now / Up next / Done) with
+// a web approximation of Liquid Glass (.glass in globals.css). Interaction
+// details follow the interaction-craft skill (Enrico Tartarotti): 44px hit
+// targets, a fixed chevron that opens content below it, optimistic ticks with
+// an undo toast instead of a confirm, a hit stop per tick and a boss stop
+// when the whole day is cleared, all muted under prefers-reduced-motion.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isoDate } from "@/lib/day";
 import { useToday } from "@/lib/useToday";
-import { handoffStore } from "@/lib/lists";
+import { HANDOFF_SEED, handoffStore, mergeChecklistSeed } from "@/lib/lists";
 import {
   LOCKIN,
   LockItem,
@@ -26,50 +30,25 @@ import {
   lockStore,
   privateStore,
 } from "@/lib/lockin";
-import { DaySnapshot, applyEntries, mergeDays, mergeEntries, snapshotDay, toEntries } from "@/lib/lockinMerge";
+import { DaySnapshot, RemoteTicks, applyEntries, foldRemote, mergeDays, mergeEntries, snapshotDay, toEntries } from "@/lib/lockinMerge";
 import { findOrCreateLockinGist, loadSyncToken, pullLockin, pushLockin, verifyOwner } from "@/lib/lockinSync";
-import { BUDGETS, DEFAULT_BUDGET, DayChoice, needsOf, planDay } from "@/lib/lockinPlan";
-import { PhoneWindow, phoneWindow } from "@/lib/phoneWindow";
 import { daylogEndpoint, pushDaylog, repliesFrom } from "@/lib/daylogRelay";
 
 type SyncStatus = "off" | "syncing" | "synced" | "error";
 
-const TRACK_STYLE: Record<Track, { label: string }> = {
-  private: { label: "Non-neg" },
-  clinic: { label: "Clinic" },
-  seniors: { label: "Senior homes" },
-  t20: { label: "T20 application" },
-  brand: { label: "Brand" },
-  handoff: { label: "Handoff" },
-  systems: { label: "Systems" },
+const TRACK_STYLE: Record<Track, { label: string; cls: string }> = {
+  private: { label: "Non-neg", cls: "bg-amber/15 text-amber" },
+  clinic: { label: "Clinic", cls: "bg-burgundy-bright/20 text-[#e08a95]" },
+  seniors: { label: "Seniors", cls: "bg-amber/12 text-amber" },
+  t20: { label: "T20", cls: "bg-indigo/18 text-[#a99bff]" },
+  brand: { label: "Brand", cls: "bg-cream/10 text-cream" },
+  handoff: { label: "Handoff", cls: "bg-burgundy-bright/20 text-[#e08a95]" },
+  systems: { label: "Ops", cls: "bg-cream/5 text-cream-dim" },
 };
 
 const UNDO_MS = 5000;
 
-// Per-device view state: how long you have, what you skipped or pulled up today,
-// and the running timer. Not synced: it describes this sitting, not the work.
-const VIEW_KEY = "revengine.command-center.lockin.view.v1";
-interface ViewState extends DayChoice {
-  date: string;
-  budget: number;
-  timer: { key: string; startedAt: number; minutes: number } | null;
-}
-
-function loadView(today: string): ViewState {
-  const fresh: ViewState = { date: today, budget: DEFAULT_BUDGET, skip: [], pin: null, timer: null };
-  try {
-    const v = JSON.parse(localStorage.getItem(VIEW_KEY) ?? "null") as Partial<ViewState> | null;
-    if (!v) return fresh;
-    const budget = BUDGETS.some((b) => b.min === v.budget) ? (v.budget as number) : DEFAULT_BUDGET;
-    return v.date === today
-      ? { ...fresh, budget, skip: Array.isArray(v.skip) ? v.skip : [], pin: v.pin ?? null, timer: v.timer ?? null }
-      : { ...fresh, budget };
-  } catch {
-    return fresh;
-  }
-}
-
-export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
+export function LockIn() {
   const [state, setState] = useState<LockState>({ done: {}, outcome: {} });
   const [handoffDone, setHandoffDone] = useState<Set<string>>(new Set());
   const [mounted, setMounted] = useState(false);
@@ -83,8 +62,6 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
   const [undo, setUndo] = useState<{ key: string; title: string } | null>(null);
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const today = useToday();
-  const [view, setView] = useState<ViewState | null>(null);
-  const [phone, setPhone] = useState<PhoneWindow>({ open: false, label: "" });
   // Gist sync (same PAT as INBOX). Off until a token has been pasted.
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("off");
   const syncRef = useRef<{ token: string; gist: string; ready: boolean; days: Record<string, DaySnapshot> }>({
@@ -122,7 +99,7 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
       })();
     }
     setPrivText(privateStore.load());
-    setHandoffDone(new Set(handoffStore.load().filter((h) => h.done).map((h) => h.id)));
+    adopt({}); // HANDOFFS ticks made on this device since last time
     setMounted(true);
     return () => {
       if (undoTimer.current) clearTimeout(undoTimer.current);
@@ -130,25 +107,18 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
     };
   }, []);
 
-  // New day: yesterday's skips, pin and timer don't carry over.
-  useEffect(() => setView(loadView(today)), [today]);
-  useEffect(() => {
-    const check = () => setPhone(phoneWindow());
-    check();
-    const id = setInterval(check, 60_000);
-    return () => clearInterval(id);
-  }, []);
-
-  function patchView(p: Partial<ViewState>) {
-    setView((v) => {
-      if (!v) return v;
-      const next = { ...v, ...p };
-      try {
-        localStorage.setItem(VIEW_KEY, JSON.stringify(next));
-      } catch {
-        /* private mode: lasts for this visit */
-      }
-      return next;
+  // Take in ticks from elsewhere: the HANDOFFS tab and, via the relay, his other
+  // devices. Reads the stores, not React state, so a late reply can't undo a tick.
+  function adopt(remote: RemoteTicks) {
+    const r = foldRemote(lockStore.load(), mergeChecklistSeed(handoffStore.load(), HANDOFF_SEED), remote, new Date().toISOString());
+    if (r.changed) {
+      lockStore.save(r.state);
+      handoffStore.save(r.handoffs);
+      setState(r.state);
+    }
+    setHandoffDone((prev) => {
+      const ids = r.handoffs.filter((h) => h.done).map((h) => h.id);
+      return ids.length === prev.size && ids.every((id) => prev.has(id)) ? prev : new Set(ids);
     });
   }
 
@@ -191,26 +161,36 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
   // reads what actually happened. Runs alongside the gist, not instead of it.
   const relayTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [relayOk, setRelayOk] = useState<boolean | null>(null);
+  const firstPush = useRef(true);
+  // Coming back to an open tab: ask again, the other device may have moved on.
+  const [visit, setVisit] = useState(0);
+  useEffect(() => {
+    const onShow = () => document.visibilityState === "visible" && setVisit((v) => v + 1);
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
+  }, []);
   useEffect(() => {
     if (!mounted || !daylogEndpoint().url) return;
     if (relayTimer.current) clearTimeout(relayTimer.current);
     relayTimer.current = setTimeout(async () => {
       const now = new Date().toISOString();
       try {
-        await pushDaylog({
+        const remote = await pushDaylog({
           entries: toEntries(state),
           days: { [today]: snapshotDay(items, state, now) },
           replies: repliesFrom(handoffStore.load(), now),
         });
+        adopt(remote);
         setRelayOk(true);
       } catch {
         setRelayOk(false);
       }
-    }, 3000);
+    }, firstPush.current ? 0 : 3000);
+    firstPush.current = false;
     return () => {
       if (relayTimer.current) clearTimeout(relayTimer.current);
     };
-  }, [mounted, state, items, today]);
+  }, [mounted, state, items, today, visit]);
 
   function update(next: LockState) {
     setState(next);
@@ -227,30 +207,21 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
     // A P1 handoff ticked here is ticked on the HANDOFFS tab too.
     if (it.track === "handoff") {
       const id = it.key.replace(/^handoff:/, "");
-      const all = handoffStore.load();
-      if (all.some((h) => h.id === id)) {
-        handoffStore.save(all.map((h) => (h.id === id ? { ...h, done: nowDone } : h)));
-      }
+      const all = mergeChecklistSeed(handoffStore.load(), HANDOFF_SEED);
+      const updatedAt = new Date().toISOString();
+      handoffStore.save(all.map((h) => (h.id === id ? { ...h, done: nowDone, updatedAt } : h)));
     }
     return done;
   }
-
-  const isDone = (i: LockItem) => Boolean(state.done[i.key]);
-  const plan = planDay(items.filter((i) => i.track !== "private"), isDone, {
-    budget: view?.budget ?? DEFAULT_BUDGET,
-    phoneOpen: phone.open,
-    choice: view ?? { skip: [], pin: null },
-  });
 
   function toggle(it: LockItem) {
     const nowDone = !state.done[it.key];
     const done = setDone(it, nowDone);
     if (!nowDone) return;
-    if (view?.timer?.key === it.key) patchView({ timer: null });
-    // Hit stop on the row; boss stop if that tick cleared today's picks.
+    // Hit stop on the row; boss stop if that tick cleared the whole day.
     setPopKey(it.key);
     setTimeout(() => setPopKey((k) => (k === it.key ? null : k)), 260);
-    if (it.track !== "private" && plan.picks.length > 0 && plan.picks.every((i) => done[i.key])) {
+    if (items.every((i) => done[i.key])) {
       setBoss(true);
       setTimeout(() => setBoss(false), 950);
     }
@@ -284,24 +255,28 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
     }
   }
 
-  if (!mounted || !view) return <SkeletonLockIn />;
+  if (!mounted) return <SkeletonLockIn />;
 
+  // Plan position comes from the brand queue, not the calendar: days away
+  // push the plan (and the Day-21 milestone) back instead of skipping reels.
   const day = brandQueueDay(state, today);
   const milestoneOn = projectedDate(state, today, 21);
+  const isDone = (i: LockItem) => Boolean(state.done[i.key]);
   const privItems = items.filter((i) => i.track === "private");
-  const { picks, later, focus } = plan;
-  const thenList = picks.filter((i) => i !== focus);
+  const privGroups = [...new Set(privItems.map((i) => i.group ?? "Non-negotiables"))];
+  const ranked = items.filter((i) => i.track !== "private");
+  const pending = ranked.filter((i) => !isDone(i));
+  const now = pending[0];
+  const upNext = pending.slice(1);
   // Every tick of the day (private + ranked), newest first, for the corner sheet.
   const finishedItems = items
     .filter(isDone)
     .sort((x, y) => (state.done[y.key] ?? "").localeCompare(state.done[x.key] ?? ""));
-  const picksDone = picks.filter(isDone).length;
-  const minutesLeft = picks.filter((i) => !isDone(i)).reduce((s, i) => s + i.minutes, 0);
-  const dateLine = new Date(today + "T00:00:00").toLocaleDateString("en-IN", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+  const doneCount = items.filter(isDone).length;
+  const minutesLeft = items.filter((i) => !isDone(i)).reduce((s, i) => s + i.minutes, 0);
+  const dateLine = new Date(today + "T00:00:00")
+    .toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })
+    .toUpperCase();
 
   const rowProps = (it: LockItem) => ({
     it,
@@ -313,96 +288,76 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
     onToggle: () => toggle(it),
     onOpen: () => setOpen(open === it.key ? null : it.key),
     onOutcome: (t: string) => setOutcome(it.key, t),
-    onFocus: () => {
-      patchView({ pin: it.key, skip: view.skip.filter((k) => k !== it.key) });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    },
   });
 
   return (
     <div className={`mx-auto flex max-w-3xl flex-col gap-7 rounded-3xl pb-24 ${boss ? "cc-boss" : ""}`}>
+      {/* ── Large title header ─────────────────────────────── */}
       <header className="flex items-end justify-between gap-4 pt-2">
         <div className="min-w-0">
-          <p className="font-sans text-[13px] text-cream-dim">{dateLine}</p>
+          <p className="font-mono text-[11px] tracking-[0.14em] text-cream-dim">
+            {dateLine} · <span className="whitespace-nowrap">{day === null ? "PLAN COMPLETE" : `DAY ${day} OF 30`}</span>
+          </p>
           <h1 className="mt-1 font-sans text-[34px] font-bold leading-none tracking-tight text-cream">Lock In</h1>
+          <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-amber/10 px-3 py-1 font-sans text-[12px] text-amber">
+            <span aria-hidden>◎</span>
+            <span className="truncate">
+              Day 21{milestoneOn ? ` · on track for ${milestoneOn.slice(5)}` : " · reached"}: {LOCKIN.milestone.label}
+            </span>
+          </p>
         </div>
-        <ProgressRing done={picksDone} total={picks.length} minutesLeft={minutesLeft} />
+        <ProgressRing done={doneCount} total={items.length} minutesLeft={minutesLeft} />
       </header>
 
-      {/* ── How long have you got? Sets how many tasks show up ──── */}
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="How long do you have?">
-        <span className="mr-1 font-sans text-[14px] text-cream-dim">I have</span>
-        {BUDGETS.map((b) => (
-          <button
-            key={b.min}
-            onClick={() => patchView({ budget: b.min })}
-            aria-pressed={view.budget === b.min}
-            className={`min-h-10 rounded-full border px-4 font-sans text-[13px] font-medium transition ${
-              view.budget === b.min ? "border-amber bg-amber/10 text-amber" : "border-cream/15 text-cream hover:border-cream/40"
-            }`}
+      {/* ── 12-month vision: read-only, always on screen ──────── */}
+      {LOCKIN.vision && (
+        <section className="glass glass-tint rounded-2xl px-5 py-4">
+          <h2 className="font-sans text-[13px] font-semibold uppercase tracking-wide text-amber">
+            {LOCKIN.vision.title}
+          </h2>
+          <ol className="mt-2 grid gap-x-6 gap-y-1.5 font-sans text-[14.5px] text-cream sm:grid-cols-2">
+            {LOCKIN.vision.lines.map((v, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="font-mono text-[11px] tabular-nums leading-6 text-cream-dim">{i + 1}</span>
+                <span>{v}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* ── Actions: glass capsules ─────────────────────────── */}
+      <div className="-mt-3 flex flex-wrap gap-2">
+        <Capsule onClick={() => setEditingPriv((v) => !v)} active={editingPriv}>
+          {editingPriv ? "Close private list" : "Private list"}
+        </Capsule>
+        {syncStatus !== "off" && (
+          <span
+            title="Ticks and outcomes sync to a secret gist; Claude's 02:00 review reads it"
+            className={`self-center font-mono text-[11px] ${syncStatus === "error" ? "text-[#e08a95]" : "text-cream-dim"}`}
           >
-            {b.label}
-          </button>
-        ))}
+            {syncStatus === "synced" ? "sync ✓" : syncStatus === "syncing" ? "sync…" : "sync ✕"}
+          </span>
+        )}
+        {relayOk !== null && (
+          <span
+            title="Ticks, outcomes and handoff replies reach Claude's 02:00 review (via the KEYS passphrase)"
+            className={`self-center font-mono text-[11px] ${relayOk ? "text-cream-dim" : "text-[#e08a95]"}`}
+          >
+            {relayOk ? "log ✓" : "log ✕"}
+          </span>
+        )}
+        {/* Fallback only: the 02:00 review reads synced ticks on its own. Paste
+            this to Claude when sync/log shows ✕. */}
+        <button
+          onClick={copyForClaude}
+          title="Only needed if sync or log shows ✕: copies today's list to paste to Claude"
+          className="ml-auto min-h-9 self-center px-1 font-mono text-[11px] text-cream-dim underline decoration-dotted underline-offset-4 hover:text-amber"
+        >
+          {copied ? "copied ✓" : "backup copy"}
+        </button>
       </div>
 
-      {phone.open && (
-        <div className="-mt-2 flex flex-wrap items-center justify-between gap-3 border-l-2 border-amber pl-4 font-sans text-[14px] text-cream">
-          <span>You have your phone ({phone.label.replace("phone time · ", "")}). Make calls first.</span>
-          <button onClick={onOpenCalls} className="min-h-10 rounded-full border border-cream/20 px-4 text-[13px] font-medium hover:border-amber hover:text-amber">
-            Open call list
-          </button>
-        </div>
-      )}
-
-      {focus ? (
-        <FocusCard
-          key={focus.key}
-          it={focus}
-          today={today}
-          phoneLabel={phone.open ? "" : phone.label}
-          outcome={state.outcome[focus.key] ?? ""}
-          timer={view.timer?.key === focus.key ? view.timer : null}
-          onStart={() => patchView({ timer: { key: focus.key, startedAt: Date.now(), minutes: focus.minutes || 15 }, pin: focus.key })}
-          onStop={() => patchView({ timer: null })}
-          onExtend={() => view.timer && patchView({ timer: { ...view.timer, minutes: view.timer.minutes + 10 } })}
-          onDone={() => toggle(focus)}
-          onSkip={() =>
-            patchView({
-              skip: [...view.skip, focus.key],
-              pin: view.pin === focus.key ? null : view.pin,
-              timer: view.timer?.key === focus.key ? null : view.timer,
-            })
-          }
-          onOutcome={(t) => setOutcome(focus.key, t)}
-        />
-      ) : (
-        <div className="glass rounded-2xl px-6 py-9 font-sans">
-          <p className="text-[24px] font-semibold text-cream">
-            {picks.length ? "Everything you picked is done." : "Nothing left for today."}
-          </p>
-          <p className="mt-1 text-[14px] text-cream-dim">
-            {later.length ? "Stop here, or choose more time above for more tasks." : "Come back tomorrow."}
-          </p>
-        </div>
-      )}
-
-      {thenList.length > 0 && (
-        <Section title="Then">
-          {thenList.map((it) => (
-            <Row key={it.key} {...rowProps(it)} />
-          ))}
-        </Section>
-      )}
-
-      <DailyList
-        items={privItems}
-        isDone={isDone}
-        popKey={popKey}
-        editing={editingPriv}
-        onToggle={toggle}
-        onEdit={() => setEditingPriv((v) => !v)}
-      />
       {editingPriv && (
         <PrivateEditor
           initial={privText}
@@ -414,51 +369,53 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
         />
       )}
 
-      {later.length > 0 && (
-        <Fold title="Later" count={later.length}>
-          <div className="glass divide-y divide-cream/[0.06] overflow-hidden rounded-2xl">
-            {later.map((it) => (
-              <Row key={it.key} {...rowProps(it)} note={view.skip.includes(it.key) ? "not today" : undefined} />
-            ))}
-          </div>
-        </Fold>
+      {/* ── Non-negotiables (private, browser-only) ──────────── */}
+      {privItems.length === 0 ? (
+        <Section title="Non-negotiables" count="0/0">
+          <button
+            onClick={() => setEditingPriv(true)}
+            className="flex min-h-11 w-full items-center gap-3 px-4 py-3 text-left font-sans text-[14px] text-cream-dim transition hover:text-cream"
+          >
+            <span className="grid h-6 w-6 place-items-center rounded-lg border border-dashed border-cream-dim/50">+</span>
+            Add your morning formula, training and daily rules. Saved only in this browser.
+          </button>
+        </Section>
+      ) : (
+        privGroups.map((g) => {
+          const rows = privItems.filter((i) => (i.group ?? "Non-negotiables") === g);
+          return (
+            <Section key={g} title={g} count={`${rows.filter(isDone).length}/${rows.length}`}>
+              {rows.map((it) => (
+                <Row key={it.key} {...rowProps(it)} compact />
+              ))}
+            </Section>
+          );
+        })
       )}
 
-      <Fold title="The bigger picture">
-        <div className="px-1 font-sans text-[14px] leading-relaxed text-cream">
-          {LOCKIN.vision && (
-            <p>
-              <span className="text-cream-dim">{LOCKIN.vision.title}: </span>
-              {LOCKIN.vision.lines.join(", ")}.
-            </p>
-          )}
-          <p className="mt-2">
-            <span className="text-cream-dim">30-day reel plan: </span>
-            {day === null ? "all 30 done." : `day ${day}.`}
-            {milestoneOn && ` At one a day, day 21 lands on ${milestoneOn.slice(8)}/${milestoneOn.slice(5, 7)}: ${LOCKIN.milestone.label}.`}
-          </p>
+      {/* ── Do this now: the single biggest target (Fitts) ───── */}
+      {now ? (
+        <section>
+          <SectionLabel title="Do this now" />
+          <div className="glass glass-tint overflow-hidden rounded-2xl">
+            <Row {...rowProps(now)} hero />
+          </div>
+        </section>
+      ) : (
+        <div className="glass rounded-2xl px-5 py-8 text-center font-sans">
+          <p className="text-[22px] font-semibold text-cream">Day cleared.</p>
+          <p className="mt-1 text-[13px] text-cream-dim">Fill the outcome boxes. Tonight&apos;s review reads them.</p>
         </div>
-      </Fold>
+      )}
 
-      <div className="flex flex-wrap items-center gap-3 px-1 font-sans text-[12px] text-cream-dim">
-        {syncStatus !== "off" && (
-          <span className={syncStatus === "error" ? "text-[#e08a95]" : ""}>
-            {syncStatus === "synced" ? "Synced" : syncStatus === "syncing" ? "Syncing…" : "Sync failed"}
-          </span>
-        )}
-        {relayOk !== null && (
-          <span className={relayOk ? "" : "text-[#e08a95]"}>
-            {relayOk ? "Tonight's review has this" : "Couldn't reach tonight's review"}
-          </span>
-        )}
-        <button
-          onClick={copyForClaude}
-          title="Only needed if syncing fails: copies today's list to paste to Claude"
-          className="min-h-9 underline decoration-dotted underline-offset-4 hover:text-amber"
-        >
-          {copied ? "Copied" : "Backup copy"}
-        </button>
-      </div>
+      {/* ── Up next: ranked by goal score + urgency ─────────── */}
+      {upNext.length > 0 && (
+        <Section title="Up next" count={`${upNext.length}`} hint="ranked by goal score, deadlines first">
+          {upNext.map((it) => (
+            <Row key={it.key} {...rowProps(it)} />
+          ))}
+        </Section>
+      )}
 
       {/* ── Finished: corner button + sheet, every tick of the day is
           one tap from being undone, long after the 5s toast is gone ─── */}
@@ -467,11 +424,10 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
           {showDone && (
             <div className="cc-toast max-h-[60vh] w-[min(360px,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-cream/10 bg-panel py-2 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
               <p className="px-4 pb-1 pt-1 font-sans text-[12px] font-semibold uppercase tracking-wide text-cream-dim">
-                Finished today
+                Finished today · tap Untick to fix a mistake
               </p>
               {finishedItems.map((it) => (
-                <div key={it.key} className="border-t border-cream/[0.06] px-4 py-2">
-                 <div className="flex min-h-11 items-center gap-3">
+                <div key={it.key} className="flex min-h-11 items-center gap-3 border-t border-cream/[0.06] px-4 py-2">
                   <span className="min-w-0 flex-1 truncate font-sans text-[13.5px] text-cream-dim line-through decoration-cream-dim/40">
                     {it.title}
                   </span>
@@ -481,15 +437,6 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
                   >
                     Untick
                   </button>
-                 </div>
-                 {it.track !== "private" && (
-                   <input
-                     defaultValue={state.outcome[it.key] ?? ""}
-                     onBlur={(e) => setOutcome(it.key, e.target.value)}
-                     placeholder="What happened? (one line)"
-                     className="mb-1 min-h-9 w-full rounded-lg border border-cream/10 bg-ink/40 px-3 font-sans text-[13px] text-cream placeholder:text-cream-dim/70 focus:border-amber/60 focus:outline-none"
-                   />
-                 )}
                 </div>
               ))}
             </div>
@@ -528,199 +475,35 @@ export function LockIn({ onOpenCalls }: { onOpenCalls: () => void }) {
 
 // ── pieces ──────────────────────────────────────────────────────────────────
 
-function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
+function SectionLabel({ title, count, hint }: { title: string; count?: string; hint?: string }) {
+  return (
+    <div className="mb-2 flex items-baseline gap-2 px-1">
+      <h2 className="font-sans text-[13px] font-semibold uppercase tracking-wide text-cream-dim">{title}</h2>
+      {count && <span className="font-mono text-[11px] tabular-nums text-cream-dim/70">{count}</span>}
+      {hint && <span className="ml-auto font-sans text-[11px] text-cream-dim/60">{hint}</span>}
+    </div>
+  );
+}
+
+function Section({ title, count, hint, children }: { title: string; count?: string; hint?: string; children: React.ReactNode }) {
   return (
     <section>
-      <div className="mb-2 flex min-h-9 items-center justify-between gap-2 px-1">
-        <h2 className="font-sans text-[15px] font-semibold text-cream">{title}</h2>
-        {action}
-      </div>
+      <SectionLabel title={title} count={count} hint={hint} />
       <div className="glass divide-y divide-cream/[0.06] overflow-hidden rounded-2xl">{children}</div>
     </section>
   );
 }
 
-function Fold({ title, count, children }: { title: string; count?: number; children: React.ReactNode }) {
-  const [on, setOn] = useState(false);
+function Capsule({ children, onClick, active }: { children: React.ReactNode; onClick: () => void; active?: boolean }) {
   return (
-    <section>
-      <button
-        onClick={() => setOn((v) => !v)}
-        aria-expanded={on}
-        className="flex min-h-11 items-center gap-2 px-1 font-sans text-[15px] font-semibold text-cream hover:text-amber"
-      >
-        <Chevron open={on} />
-        {title}
-        {count !== undefined && <span className="font-normal tabular-nums text-cream-dim">{count}</span>}
-      </button>
-      {on && <div className="mt-2">{children}</div>}
-    </section>
-  );
-}
-
-/** The one task to do, with a timer. Shows the first steps, not the whole brief. */
-function FocusCard({ it, today, phoneLabel, outcome, timer, onStart, onStop, onExtend, onDone, onSkip, onOutcome }: {
-  it: LockItem;
-  today: string;
-  phoneLabel: string;
-  outcome: string;
-  timer: { startedAt: number; minutes: number } | null;
-  onStart: () => void;
-  onStop: () => void;
-  onExtend: () => void;
-  onDone: () => void;
-  onSkip: () => void;
-  onOutcome: (t: string) => void;
-}) {
-  const [all, setAll] = useState(false);
-  const steps = it.how.filter((h) => h.trim());
-  const shown = all ? it.how.join("\n") : steps.slice(0, 3).join("\n");
-  const btn = "min-h-11 rounded-full px-5 font-sans text-[14px] font-semibold transition active:translate-y-px";
-  return (
-    <section className="glass glass-tint rounded-2xl px-5 py-5 sm:px-7 sm:py-6">
-      <p className="font-sans text-[13px] font-medium text-amber">Do this now</p>
-      <h2 className="mt-1.5 font-sans text-[22px] font-semibold leading-snug text-cream">{it.title}</h2>
-      <p className="mt-2 flex flex-wrap gap-x-3 font-sans text-[13px] text-cream-dim">
-        <span>{TRACK_STYLE[it.track].label}</span>
-        {it.minutes > 0 && <span>{it.minutes} min</span>}
-        {it.due && <DueText due={it.due} today={today} />}
-        {needsOf(it) === "phone" && phoneLabel && <span className="text-amber">needs your phone ({phoneLabel})</span>}
-      </p>
-      {it.why && <p className="mt-3 font-sans text-[14px] leading-relaxed text-cream">{it.why}</p>}
-      {steps.length > 0 && (
-        <div className="mt-4 whitespace-pre-wrap break-words rounded-xl bg-ink/60 px-4 py-3 font-sans text-[13.5px] leading-relaxed text-cream">
-          {shown}
-        </div>
-      )}
-      {all && (
-        <textarea
-          defaultValue={outcome}
-          onBlur={(e) => onOutcome(e.target.value)}
-          placeholder="What happened? Who you spoke to, what they said, what's next"
-          rows={2}
-          className="mt-3 w-full rounded-xl border border-cream/10 bg-ink/40 px-3 py-2 font-sans text-[13px] text-cream placeholder:text-cream-dim/70 focus:border-amber/60 focus:outline-none"
-        />
-      )}
-      <button onClick={() => setAll((v) => !v)} className="mt-1 min-h-11 font-sans text-[13px] text-cream-dim underline underline-offset-4 hover:text-cream">
-        {all ? "Show less" : steps.length > 3 ? `Show all ${steps.length} steps` : "Add a note"}
-      </button>
-
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        {timer ? (
-          <>
-            <Countdown timer={timer} />
-            <button onClick={onDone} className={`${btn} bg-amber text-ink hover:brightness-110`}>Done</button>
-            <button onClick={onExtend} className={`${btn} border border-cream/20 text-cream hover:border-cream/50`}>+10 min</button>
-            <button onClick={onStop} className={`${btn} text-cream-dim hover:text-cream`}>Stop timer</button>
-          </>
-        ) : (
-          <>
-            <button onClick={onStart} className={`${btn} bg-amber text-ink hover:brightness-110`}>
-              Start {it.minutes || 15} min
-            </button>
-            <button onClick={onDone} className={`${btn} border border-cream/20 text-cream hover:border-cream/50`}>Done</button>
-            <button onClick={onSkip} className={`${btn} text-cream-dim hover:text-cream`}>Not today</button>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function Countdown({ timer }: { timer: { startedAt: number; minutes: number } }) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const left = Math.round((timer.startedAt + timer.minutes * 60_000 - now) / 1000);
-  const abs = Math.abs(left);
-  return (
-    <span role="timer" className={`mr-2 font-mono text-[26px] font-bold tabular-nums ${left < 0 ? "text-[#e08a95]" : "text-cream"}`}>
-      {left < 0 && "+"}
-      {Math.floor(abs / 60)}:{String(abs % 60).padStart(2, "0")}
-      {left < 0 && <span className="ml-2 font-sans text-[13px] font-medium">over</span>}
-    </span>
-  );
-}
-
-function DueText({ due, today }: { due: string; today: string }) {
-  if (due === today) return <span className="text-amber">due today</span>;
-  const days = Math.round((Date.parse(today) - Date.parse(due)) / 86_400_000);
-  return <span className="text-amber">{days} day{days === 1 ? "" : "s"} late</span>;
-}
-
-/** Daily rules as tap-to-tick chips. An item with steps opens them below. */
-function DailyList({ items, isDone, popKey, editing, onToggle, onEdit }: {
-  items: LockItem[];
-  isDone: (i: LockItem) => boolean;
-  popKey: string | null;
-  editing: boolean;
-  onToggle: (i: LockItem) => void;
-  onEdit: () => void;
-}) {
-  const [openKey, setOpenKey] = useState<string | null>(null);
-  const groups = [...new Set(items.map((i) => i.group ?? "Non-negotiables"))];
-  const opened = items.find((i) => i.key === openKey);
-  return (
-    <section>
-      <div className="flex min-h-11 items-center justify-between px-1">
-        <h2 className="font-sans text-[15px] font-semibold text-cream">
-          Every day{" "}
-          <span className="font-normal tabular-nums text-cream-dim">
-            {items.filter(isDone).length} of {items.length}
-          </span>
-        </h2>
-        <button onClick={onEdit} className="min-h-11 px-2 font-sans text-[13px] text-cream-dim hover:text-amber">
-          {editing ? "Close" : "Edit"}
-        </button>
-      </div>
-      {groups.map((g) => (
-        <div key={g} className="mb-3">
-          <p className="mb-1.5 px-1 font-sans text-[13px] text-cream-dim">{g}</p>
-          <div className="flex flex-wrap gap-2">
-            {items.filter((i) => (i.group ?? "Non-negotiables") === g).map((i) => {
-              const done = isDone(i);
-              return (
-                <span
-                  key={i.key}
-                  className={`inline-flex max-w-full items-stretch overflow-hidden rounded-xl border ${
-                    done ? "border-amber/50 bg-amber/10" : "border-cream/15 bg-panel"
-                  } ${popKey === i.key ? "cc-hit" : ""}`}
-                >
-                  <button
-                    onClick={() => onToggle(i)}
-                    aria-pressed={done}
-                    className={`min-h-11 px-3.5 text-left font-sans text-[13.5px] ${done ? "text-amber" : "text-cream hover:text-amber"}`}
-                  >
-                    {done && "✓ "}
-                    {i.title}
-                  </button>
-                  {i.how.length > 0 && (
-                    <button
-                      onClick={() => setOpenKey(openKey === i.key ? null : i.key)}
-                      aria-expanded={openKey === i.key}
-                      aria-label={`steps for ${i.title}`}
-                      className="grid min-w-10 place-items-center border-l border-cream/10 text-cream-dim hover:text-cream"
-                    >
-                      <Chevron open={openKey === i.key} />
-                    </button>
-                  )}
-                </span>
-              );
-            })}
-          </div>
-          {opened && (opened.group ?? "Non-negotiables") === g && (
-            <div className="mt-2 whitespace-pre-wrap rounded-xl bg-panel px-4 py-3 font-sans text-[13.5px] leading-relaxed text-cream">
-              {opened.how.join("\n")}
-            </div>
-          )}
-        </div>
-      ))}
-      {items.length === 0 && (
-        <p className="px-1 font-sans text-[13px] text-cream-dim">Nothing here. Press Edit to add your daily rules.</p>
-      )}
-    </section>
+    <button
+      onClick={onClick}
+      className={`glass min-h-9 rounded-full px-4 font-sans text-[13px] font-medium transition active:translate-y-px ${
+        active ? "text-amber" : "text-cream hover:text-amber"
+      }`}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -740,6 +523,7 @@ function ProgressRing({ done, total, minutesLeft }: { done: number; total: numbe
   const r = 30;
   const c = 2 * Math.PI * r;
   const pct = total ? done / total : 0;
+  const hours = Math.round(minutesLeft / 6) / 10;
   return (
     <div className="flex shrink-0 flex-col items-center gap-1">
       <div className="relative h-[76px] w-[76px]">
@@ -771,7 +555,7 @@ function ProgressRing({ done, total, minutesLeft }: { done: number; total: numbe
           </span>
         </div>
       </div>
-      <span className="font-sans text-[12px] tabular-nums text-cream-dim">{minutesLeft} min left</span>
+      <span className="font-mono text-[10px] tabular-nums text-cream-dim">~{hours}h left</span>
     </div>
   );
 }
@@ -786,8 +570,8 @@ function Row({
   onToggle,
   onOpen,
   onOutcome,
-  onFocus,
-  note,
+  hero,
+  compact,
 }: {
   it: LockItem;
   done: boolean;
@@ -798,13 +582,13 @@ function Row({
   onToggle: () => void;
   onOpen: () => void;
   onOutcome: (t: string) => void;
-  onFocus: () => void;
-  note?: string;
+  hero?: boolean;
+  compact?: boolean;
 }) {
   const ts = TRACK_STYLE[it.track];
-  const needs = needsOf(it);
+  const hasDetail = it.how.length > 0 || it.track !== "private";
   return (
-    <div>
+    <div className={hero ? "px-2 py-3" : ""}>
       <div className="flex items-start">
         {/* 44px hit area around a 22px squircle (round would read as a radio button) */}
         <button
@@ -826,58 +610,60 @@ function Row({
         </button>
 
         <button
-          onClick={onOpen}
-          aria-expanded={open}
-          className={`flex min-h-11 min-w-0 flex-1 items-start gap-3 py-2.5 pb-3 pr-4 text-left`}
+          onClick={hasDetail ? onOpen : onToggle}
+          aria-expanded={hasDetail ? open : undefined}
+          className={`flex min-h-11 min-w-0 flex-1 items-start gap-3 py-2.5 pr-4 text-left ${compact ? "" : "pb-3"}`}
         >
           <span className="min-w-0 flex-1">
             <span
-              className={`block font-sans text-[15px] leading-snug ${
+              className={`block font-sans leading-snug ${hero ? "text-[19px] font-semibold" : "text-[15px]"} ${
                 done ? "text-cream-dim line-through decoration-cream-dim/50" : "text-cream"
               }`}
             >
               {it.title}
             </span>
-            <span className="mt-1 flex flex-wrap items-center gap-x-3 font-sans text-[12.5px] text-cream-dim">
-              <span>{ts.label}</span>
-              {it.minutes > 0 && <span>{it.minutes} min</span>}
-              {it.due && <DueText due={it.due} today={today} />}
-              {needs && <span>{needs === "phone" ? "needs your phone" : "needs you to go out"}</span>}
-              {note && <span>{note}</span>}
+            {!compact && (
+              <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] text-cream-dim">
+                <span className={`rounded-full px-2 py-0.5 font-sans text-[11px] font-medium ${ts.cls}`}>{ts.label}</span>
+                {it.track !== "private" && (
+                  <span className={it.score >= 8 ? "text-amber" : ""} title={it.why ?? "not scored yet"}>
+                    {it.score}/10
+                  </span>
+                )}
+                {it.due && <span className="text-amber">{it.due < today ? `overdue · ${it.due.slice(5)}` : "due today"}</span>}
+                {it.minutes > 0 && <span>{it.minutes} min</span>}
+              </span>
+            )}
+            {hero && it.why && <span className="mt-2 block font-sans text-[12.5px] italic text-cream-dim">{it.why}</span>}
+          </span>
+          {hasDetail && (
+            <span className="mt-1 text-cream-dim">
+              <Chevron open={open} />
             </span>
-          </span>
-          <span className="mt-1 text-cream-dim">
-            <Chevron open={open} />
-          </span>
+          )}
         </button>
       </div>
 
-      <div className="cc-expand" data-open={open} inert={!open}>
+      {hasDetail && (
+        <div className="cc-expand" data-open={open}>
           <div>
             <div className="ml-11 mr-4 flex flex-col gap-3 pb-4">
               {it.how.length > 0 && (
-                <div className="whitespace-pre-wrap rounded-xl bg-ink/60 px-3.5 py-3 font-sans text-[13px] leading-relaxed text-cream">
+                <div className="whitespace-pre-wrap rounded-xl bg-ink/60 px-3.5 py-3 font-mono text-[11.5px] leading-relaxed text-cream-dim">
                   {it.how.join("\n")}
                 </div>
               )}
               <textarea
                 defaultValue={outcome}
                 onBlur={(e) => onOutcome(e.target.value)}
-                placeholder="What happened? Who you spoke to, what they said, what's next"
+                placeholder="Outcome: who you spoke to, what they said, next step"
                 rows={2}
                 className="w-full rounded-xl border border-cream/10 bg-ink/40 px-3 py-2 font-sans text-[13px] text-cream placeholder:text-cream-dim/50 focus:border-amber/60 focus:outline-none"
               />
-              {!done && (
-                <button
-                  onClick={onFocus}
-                  className="min-h-11 self-start rounded-full border border-cream/20 px-5 font-sans text-[13px] font-semibold text-cream hover:border-amber hover:text-amber"
-                >
-                  Do this now
-                </button>
-              )}
             </div>
           </div>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

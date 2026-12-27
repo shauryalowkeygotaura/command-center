@@ -185,7 +185,7 @@ export function Checklist({
   );
 
   function stamp(p: Partial<ChecklistItem>): Partial<ChecklistItem> {
-    return sync ? { ...p, updatedAt: new Date().toISOString() } : p;
+    return sync || replies ? { ...p, updatedAt: new Date().toISOString() } : p;
   }
 
   function add() {

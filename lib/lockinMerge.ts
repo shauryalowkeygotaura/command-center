@@ -106,6 +106,70 @@ export function applyEntries(state: LockState, entries: Record<string, LockEntry
   return { done, outcome, stamps };
 }
 
+/** Ticks as the relay returns them: no outcomes, no reply text. */
+export interface RemoteTicks {
+  ticks?: Record<string, { done: string | null; updatedAt: string }>;
+  handoffs?: Record<string, { done: boolean; updatedAt: string }>;
+}
+interface Handoff {
+  id: string;
+  done: boolean;
+  updatedAt?: string;
+}
+
+/** Fold another device's ticks into this one, and keep LOCK IN's P1 handoffs and
+ *  the HANDOFFS tab agreeing. Newest edit wins; an item from before edits were
+ *  stamped counts as done if either side says so. */
+export function foldRemote<H extends Handoff>(
+  state: LockState,
+  handoffs: H[],
+  remote: RemoteTicks,
+  nowISO: string,
+): { state: LockState; handoffs: H[]; changed: boolean } {
+  const incoming: Record<string, LockEntry> = {};
+  for (const [k, t] of Object.entries(remote.ticks ?? {})) {
+    if (t && typeof t.updatedAt === "string") {
+      incoming[k] = { done: t.done ?? null, outcome: state.outcome[k] ?? null, updatedAt: t.updatedAt };
+    }
+  }
+  const next = applyEntries(state, mergeEntries(toEntries(state), incoming));
+  const stamps = (next.stamps ??= {});
+
+  const list = handoffs.map((h) => {
+    let done = h.done;
+    let at = h.updatedAt;
+    const r = remote.handoffs?.[h.id];
+    if (at === undefined) {
+      if (r?.done && !done) [done, at] = [true, r.updatedAt];
+      else if (done) at = r?.done ? r.updatedAt : nowISO;
+    } else if (r && newer(r.updatedAt, at)) [done, at] = [r.done, r.updatedAt];
+
+    const key = `handoff:${h.id}`;
+    const entryAt = stamps[key] ?? next.done[key];
+    if (entryAt && !newer(at, entryAt)) [done, at] = [Boolean(next.done[key]), entryAt];
+    else if (at && (done || next.done[key])) {
+      if (done) next.done[key] ??= at;
+      else delete next.done[key];
+      stamps[key] = at;
+    }
+    return done === h.done && at === h.updatedAt ? h : { ...h, done, updatedAt: at };
+  });
+
+  const sorted = (o: Record<string, string>) => JSON.stringify(Object.entries(o).sort());
+  const changed = sorted(next.done) !== sorted(state.done) || list.some((h, i) => h !== handoffs[i]);
+  return { state: next, handoffs: list, changed };
+}
+
+/** Same job, two keys: whichever was ticked first ticks the other. */
+export function shareTicks(state: LockState, twins: Record<string, string>): LockState {
+  const done = { ...state.done };
+  for (const [a, b] of Object.entries(twins)) {
+    const at = [done[a], done[b]].filter(Boolean).sort()[0];
+    if (at) done[a] = done[b] = at;
+  }
+  return { ...state, done };
+}
+
 /** What today's list showed, for the vault-side review. */
 export function snapshotDay(items: LockItem[], state: LockState, nowISO: string): DaySnapshot {
   const priv = items.filter((i) => i.track === "private");

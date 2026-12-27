@@ -1,7 +1,7 @@
 // LOCK IN tab: the one list Shaurya opens each day.
 //
 // Content lives in data/lockin.json (brand days, senior-home calls, clinic
-// walk-ins, dated deadlines, standing items), and every item carries its full
+// walk-ins, dated deadlines, standing habits), and every item carries its full
 // instructions in `how`, so nothing needs a follow-up question to Claude.
 // P1 handoffs from HANDOFF_SEED are folded in too.
 //
@@ -12,8 +12,9 @@
 
 import raw from "@/data/lockin.json";
 import rawScores from "@/data/lockin-scores.json";
+import { isoDate } from "./day";
 import { HANDOFF_SEED } from "./lists";
-import { urgencyFor } from "./lockinPlan";
+import { shareTicks } from "./lockinMerge";
 
 export type Track = "private" | "brand" | "seniors" | "clinic" | "t20" | "systems" | "handoff";
 
@@ -90,8 +91,9 @@ function scored(scoreKey: string): Scored {
   return SCORES[scoreKey] ?? { score: DEFAULT_SCORE };
 }
 
+// Local date: a tick at 1 AM IST is still "yesterday" in UTC.
 const doneOn = (state: LockState, key: string, iso: string) =>
-  (state.done[key] ?? "").slice(0, 10) === iso;
+  Boolean(state.done[key]) && isoDate(new Date(state.done[key])) === iso;
 
 /** Persistent queue (homes, clinics, prep steps): keep what was ticked TODAY
  *  visible as done, then top up with the next undone ones, so ticking an item
@@ -151,7 +153,10 @@ export function nextReelPeek(day: number): string[] {
   ];
 }
 
-export function buildLockIn(todayISO: string, state: LockState, handoffDone: Set<string>): LockItem[] {
+export function buildLockIn(todayISO: string, rawState: LockState, handoffDone: Set<string>): LockItem[] {
+  // The same job under two names (lockin.json `sameAs`): a tick on either counts for both.
+  const twins = (raw as { sameAs?: Record<string, string> }).sameAs ?? {};
+  const state = shareTicks(rawState, twins);
   const items: Omit<LockItem, "score" | "why" | "rank">[] = [];
   const day = brandQueueDay(state, todayISO) ?? 0;
 
@@ -234,9 +239,12 @@ export function buildLockIn(todayISO: string, state: LockState, handoffDone: Set
   }
 
   // ---- DATED: due today or overdue and not done ----
+  // Monthly repeats (d-li-comments-2026-11, -12): only the newest due one shows.
+  const series = (id: string) => id.match(/^(.*)-\d{4}-\d{2}$/)?.[1];
   for (const d of raw.dated) {
-    const due = d.date <= todayISO;
-    if (!due) continue;
+    if (d.date > todayISO || twins[d.id]) continue;
+    const s = series(d.id);
+    if (s && raw.dated.some((o) => series(o.id) === s && o.date <= todayISO && o.date > d.date)) continue;
     if (state.done[d.id] && !doneOn(state, d.id, todayISO)) continue;
     items.push({ key: d.id, scoreKey: d.id, track: d.track as Track, title: d.title, how: d.how, minutes: d.minutes, due: d.date });
   }
@@ -253,9 +261,9 @@ export function buildLockIn(todayISO: string, state: LockState, handoffDone: Set
 
   // ---- P1 handoffs (done state shared with the HANDOFFS tab) ----
   for (const h of HANDOFF_SEED) {
-    if (!h.text.startsWith("P1") || COVERED_HANDOFFS.has(h.id)) continue;
     const key = `handoff:${h.id}`;
-    if (handoffDone.has(h.id) && !doneOn(state, key, todayISO)) continue;
+    if (!h.text.startsWith("P1") || COVERED_HANDOFFS.has(h.id) || twins[key]) continue;
+    if ((handoffDone.has(h.id) || state.done[key]) && !doneOn(state, key, todayISO)) continue;
     items.push({
       key,
       scoreKey: key,
@@ -274,7 +282,9 @@ export function buildLockIn(todayISO: string, state: LockState, handoffDone: Set
   return items
     .map((it) => {
       const sc = scored(it.scoreKey);
-      return { ...it, score: sc.score, why: sc.why, rank: sc.score + urgencyFor(it.due, todayISO) };
+      let urgency = 0;
+      if (it.due) urgency = it.due < todayISO ? 3 : 2;
+      return { ...it, score: sc.score, why: sc.why, rank: sc.score + urgency };
     })
     .sort((a, b) => b.rank - a.rank);
 }

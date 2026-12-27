@@ -90,7 +90,7 @@ export function Board() {
           <p className="font-mono text-sm text-cream-dim">loading board…</p>
         ) : (
           <>
-            {tab === "lockin" && <LockIn onOpenCalls={() => selectTab("calls")} />}
+            {tab === "lockin" && <LockIn />}
 
             {tab === "cp50" && <CP50 />}
 
