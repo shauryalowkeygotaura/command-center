@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-28T08:23:54Z",
+ "ts": "2026-12-28T08:41:02Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -17,8 +17,8 @@
    "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/51816353063"
   },
   "call-check": {
-   "state": "ok",
-   "at": "2026-12-27T08:30:01Z"
+   "state": "failed",
+   "at": "2026-12-28T08:30:01Z"
   },
   "call-list": {
    "state": "ok",
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-28T08:16:19Z"
+   "at": "2026-12-28T08:31:19Z"
   },
   "format-render": {
    "state": "ok",
