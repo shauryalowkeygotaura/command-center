@@ -1,15 +1,15 @@
 {
- "ts": "2026-12-29T07:25:12Z",
+ "ts": "2026-12-29T13:40:56Z",
  "states": {
   "client-scrape": {
-   "state": "ok",
-   "at": "2026-12-28T11:59:26Z",
-   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52290276961"
+   "state": "running",
+   "at": "2026-12-29T11:24:24Z",
+   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52510241951"
   },
   "client-send": {
    "state": "ok",
-   "at": "2026-12-29T01:52:05Z",
-   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52428519482"
+   "at": "2026-12-29T09:31:41Z",
+   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52491822864"
   },
   "client-replies": {
    "state": "ok",
@@ -17,13 +17,13 @@
    "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52376362956"
   },
   "call-check": {
-   "state": "failed",
-   "at": "2026-12-28T08:30:01Z"
+   "state": "ok",
+   "at": "2026-12-29T08:30:01Z"
   },
   "call-list": {
    "state": "ok",
-   "at": "2026-12-28T07:52:00Z",
-   "url": "https://github.com/shauryalowkeygotaura/command-center/actions/runs/52251441967"
+   "at": "2026-12-29T07:57:52Z",
+   "url": "https://github.com/shauryalowkeygotaura/command-center/actions/runs/52477223820"
   },
   "wa-keepalive": {
    "state": "ok",
@@ -50,20 +50,20 @@
   },
   "reels-upload": {
    "state": "ok",
-   "at": "2026-12-28T09:15:01Z"
+   "at": "2026-12-29T09:15:01Z"
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-29T07:16:40Z"
+   "at": "2026-12-29T13:31:19Z"
   },
   "format-render": {
    "state": "ok",
-   "at": "2026-12-29T05:04:48Z",
-   "url": "https://github.com/shauryalowkeygotaura/format-render/actions/runs/52453601590"
+   "at": "2026-12-29T07:43:10Z",
+   "url": "https://github.com/shauryalowkeygotaura/format-render/actions/runs/52475149378"
   },
   "carousel": {
    "state": "failed",
-   "at": "2026-12-28T12:42:31Z"
+   "at": "2026-12-29T11:53:37Z"
   },
   "philosopher": {
    "state": "failed",
@@ -76,17 +76,17 @@
   },
   "kaun": {
    "state": "ok",
-   "at": "2026-12-29T02:05:43Z",
-   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52430341107"
+   "at": "2026-12-29T10:05:24Z",
+   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52497319525"
   },
   "kaun-report": {
    "state": "ok",
-   "at": "2026-12-28T13:38:19Z",
-   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52306607668"
+   "at": "2026-12-29T12:59:31Z",
+   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52525783103"
   },
   "nightcrew": {
    "state": "ok",
-   "at": "2026-12-29T03:12:41Z"
+   "at": "2026-12-29T13:04:02Z"
   },
   "nightcrew-weekend": {
    "state": "ok",
@@ -107,11 +107,11 @@
   },
   "job-alerts": {
    "state": "ok",
-   "at": "2026-12-29T03:45:31Z"
+   "at": "2026-12-29T12:44:50Z"
   },
   "job-candidates": {
    "state": "ok",
-   "at": "2026-12-28T09:57:44Z"
+   "at": "2026-12-29T09:44:52Z"
   },
   "resume": {
    "state": "ok",
@@ -123,7 +123,7 @@
    "at": "2026-12-28T14:30:01Z"
   },
   "research-scout": {
-   "state": "running",
+   "state": "ok",
    "at": "2026-12-29T07:10:46Z"
   },
   "research-promote": {
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-29T07:16:40Z"
+   "at": "2026-12-29T12:47:01Z"
   },
   "context-sync": {
    "state": "ok",
@@ -148,8 +148,8 @@
   },
   "site": {
    "state": "ok",
-   "at": "2026-12-28T07:52:49Z",
-   "url": "https://github.com/shauryalowkeygotaura/command-center/actions/runs/52251555946"
+   "at": "2026-12-29T07:58:33Z",
+   "url": "https://github.com/shauryalowkeygotaura/command-center/actions/runs/52477316288"
   }
  }
 }
