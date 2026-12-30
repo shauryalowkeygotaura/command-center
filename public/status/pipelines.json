@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-30T14:26:07Z",
+ "ts": "2026-12-30T15:00:17Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-30T14:16:19Z"
+   "at": "2026-12-30T14:46:19Z"
   },
   "format-render": {
    "state": "ok",
@@ -120,7 +120,7 @@
   },
   "paper-trade": {
    "state": "ok",
-   "at": "2026-12-29T14:30:01Z"
+   "at": "2026-12-30T14:36:54Z"
   },
   "research-scout": {
    "state": "failed",
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-30T13:47:01Z"
+   "at": "2026-12-30T14:47:01Z"
   },
   "context-sync": {
    "state": "ok",
