@@ -1,10 +1,10 @@
 {
- "ts": "2026-12-30T10:52:06Z",
+ "ts": "2026-12-30T14:26:07Z",
  "states": {
   "client-scrape": {
    "state": "ok",
-   "at": "2026-12-29T11:24:24Z",
-   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52510241951"
+   "at": "2026-12-30T10:59:24Z",
+   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52735841661"
   },
   "client-send": {
    "state": "ok",
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-30T10:46:19Z"
+   "at": "2026-12-30T14:16:19Z"
   },
   "format-render": {
    "state": "ok",
@@ -62,8 +62,8 @@
    "url": "https://github.com/shauryalowkeygotaura/format-render/actions/runs/52718941339"
   },
   "carousel": {
-   "state": "failed",
-   "at": "2026-12-29T11:53:37Z"
+   "state": "ok",
+   "at": "2026-12-30T11:27:56Z"
   },
   "philosopher": {
    "state": "failed",
@@ -81,12 +81,12 @@
   },
   "kaun-report": {
    "state": "ok",
-   "at": "2026-12-29T12:59:31Z",
-   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52525783103"
+   "at": "2026-12-30T12:12:18Z",
+   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52747411690"
   },
   "nightcrew": {
    "state": "ok",
-   "at": "2026-12-30T03:00:07Z"
+   "at": "2026-12-30T12:16:38Z"
   },
   "nightcrew-weekend": {
    "state": "ok",
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-30T10:47:01Z"
+   "at": "2026-12-30T13:47:01Z"
   },
   "context-sync": {
    "state": "ok",
