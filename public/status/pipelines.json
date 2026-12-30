@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-30T07:51:36Z",
+ "ts": "2026-12-30T08:41:19Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -17,8 +17,8 @@
    "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52574634469"
   },
   "call-check": {
-   "state": "ok",
-   "at": "2026-12-29T08:30:01Z"
+   "state": "running",
+   "at": "2026-12-30T08:30:01Z"
   },
   "call-list": {
    "state": "ok",
@@ -50,11 +50,11 @@
   },
   "reels-upload": {
    "state": "ok",
-   "at": "2026-12-29T09:15:01Z"
+   "at": "2026-12-30T08:15:01Z"
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-30T07:46:19Z"
+   "at": "2026-12-30T08:31:19Z"
   },
   "format-render": {
    "state": "ok",
@@ -148,8 +148,8 @@
   },
   "site": {
    "state": "ok",
-   "at": "2026-12-30T07:44:19Z",
-   "url": "https://github.com/shauryalowkeygotaura/command-center/actions/runs/52705472089"
+   "at": "2026-12-30T08:38:30Z",
+   "url": "https://github.com/shauryalowkeygotaura/command-center/actions/runs/52713512311"
   }
  }
 }
