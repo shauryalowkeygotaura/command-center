@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-30T09:15:38Z",
+ "ts": "2026-12-30T10:14:08Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -17,7 +17,7 @@
    "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52574634469"
   },
   "call-check": {
-   "state": "running",
+   "state": "ok",
    "at": "2026-12-30T08:30:01Z"
   },
   "call-list": {
@@ -54,10 +54,10 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-30T09:01:19Z"
+   "at": "2026-12-30T10:01:19Z"
   },
   "format-render": {
-   "state": "running",
+   "state": "ok",
    "at": "2026-12-30T09:13:40Z",
    "url": "https://github.com/shauryalowkeygotaura/format-render/actions/runs/52718941339"
   },
@@ -107,11 +107,11 @@
   },
   "job-alerts": {
    "state": "ok",
-   "at": "2026-12-30T01:54:53Z"
+   "at": "2026-12-30T09:29:59Z"
   },
   "job-candidates": {
    "state": "ok",
-   "at": "2026-12-29T09:44:52Z"
+   "at": "2026-12-30T09:34:13Z"
   },
   "resume": {
    "state": "ok",
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-30T08:47:01Z"
+   "at": "2026-12-30T09:47:01Z"
   },
   "context-sync": {
    "state": "ok",
