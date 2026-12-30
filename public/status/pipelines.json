@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-30T15:54:09Z",
+ "ts": "2026-12-30T16:20:30Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -36,7 +36,7 @@
    "url": "https://github.com/shauryalowkeygotaura/football-shorts-autopilot/actions/runs/52650327512"
   },
   "vtuber": {
-   "state": "running",
+   "state": "ok",
    "at": "2026-12-30T15:52:53Z",
    "url": "https://github.com/shauryalowkeygotaura/vtuber-render/actions/runs/52785322860"
   },
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-30T15:46:19Z"
+   "at": "2026-12-30T16:16:20Z"
   },
   "format-render": {
    "state": "ok",
