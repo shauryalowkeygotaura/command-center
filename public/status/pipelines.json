@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-30T15:00:17Z",
+ "ts": "2026-12-30T15:54:09Z",
  "states": {
   "client-scrape": {
    "state": "ok",
@@ -8,8 +8,8 @@
   },
   "client-send": {
    "state": "ok",
-   "at": "2026-12-30T06:20:38Z",
-   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52693834648"
+   "at": "2026-12-30T15:06:15Z",
+   "url": "https://github.com/shauryalowkeygotaura/client-acquisition-pipeline/actions/runs/52776857913"
   },
   "client-replies": {
    "state": "ok",
@@ -36,9 +36,9 @@
    "url": "https://github.com/shauryalowkeygotaura/football-shorts-autopilot/actions/runs/52650327512"
   },
   "vtuber": {
-   "state": "failed",
-   "at": "2026-12-30T03:04:19Z",
-   "url": "https://github.com/shauryalowkeygotaura/vtuber-render/actions/runs/52667905180"
+   "state": "running",
+   "at": "2026-12-30T15:52:53Z",
+   "url": "https://github.com/shauryalowkeygotaura/vtuber-render/actions/runs/52785322860"
   },
   "hook-stock": {
    "state": "ok",
@@ -54,7 +54,7 @@
   },
   "reel-dump": {
    "state": "ok",
-   "at": "2026-12-30T14:46:19Z"
+   "at": "2026-12-30T15:46:19Z"
   },
   "format-render": {
    "state": "ok",
@@ -76,8 +76,8 @@
   },
   "kaun": {
    "state": "ok",
-   "at": "2026-12-30T07:22:30Z",
-   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52702404037"
+   "at": "2026-12-30T15:35:40Z",
+   "url": "https://github.com/shauryalowkeygotaura/vayuvani/actions/runs/52782242964"
   },
   "kaun-report": {
    "state": "ok",
@@ -136,7 +136,7 @@
   },
   "inbox-sync": {
    "state": "ok",
-   "at": "2026-12-30T14:47:01Z"
+   "at": "2026-12-30T15:47:01Z"
   },
   "context-sync": {
    "state": "ok",
