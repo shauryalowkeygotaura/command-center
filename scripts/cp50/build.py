@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import part1
 import part2
 import part3
+from videos import V
 
 OUT = Path(__file__).resolve().parents[2] / "data" / "cp50.json"
 FUZZ_ROUNDS = 300
@@ -42,6 +43,7 @@ def main() -> int:
     probs = part1.P + part2.P + part3.P
     bad = 0
     assert len({q["id"] for q in probs}) == len(probs), "duplicate problem id"
+    assert {q["id"] for q in probs} == set(V), "every problem needs one video in videos.py"
     out = []
     for q in probs:
         sol = load(q["sol"], q["id"])
@@ -73,7 +75,8 @@ def main() -> int:
         checked = "fuzz" if q["fuzz"] and brute else "brute" if brute else "examples"
         print(f"{q['week']:>4} {q['id']:<24} {checked:<9} {ms:7.0f} ms")
         out.append({k: q[k] for k in ("id", "week", "title", "diff", "args", "ask", "hints", "why", "gen", "norm")}
-                   | {"sol": q["sol"].strip(),
+                   | {"video": dict(zip(("id", "by", "min", "note"), V[q["id"]])),
+                      "sol": q["sol"].strip(),
                       # JSON text, not a list: some answers are above 2^53 and the
                       # browser would round them. Python parses it in the worker.
                       "tests": json.dumps(tests, ensure_ascii=False, separators=(",", ":")),

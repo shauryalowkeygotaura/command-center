@@ -8,7 +8,12 @@
 // Progress and drafts live in this browser only.
 
 import { KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { CheckResult, Runner, TestResult } from "@/lib/cp50Runner";
+
+const MyProjects = dynamic(() => import("./MyProjects").then((m) => m.MyProjects), {
+  loading: () => <p className="font-sans text-sm text-cream-dim">Loading…</p>,
+});
 
 interface Week {
   id: string;
@@ -30,6 +35,7 @@ interface Problem {
   gen: string | null;
   norm: string | null;
   sol: string;
+  video: { id: string; by: string; min: number; note: string };
   tests: string;
   examples: { call: string; want: string }[];
 }
@@ -86,7 +92,29 @@ function Code({ children }: { children: string }) {
   );
 }
 
+/** The Python course, and next to it how to explain your own projects. */
 export function CP50() {
+  const [view, setView] = useState<"course" | "projects">("course");
+  return (
+    <div>
+      <div role="group" aria-label="CP50 section" className="mx-auto mb-6 flex max-w-3xl gap-6 border-b border-line">
+        {([["course", "Problems"], ["projects", "My projects"]] as const).map(([id, label]) => (
+          <button
+            key={id}
+            aria-pressed={view === id}
+            onClick={() => setView(id)}
+            className={`-mb-px min-h-11 border-b-2 font-sans text-[15px] font-semibold ${view === id ? "border-amber text-cream" : "border-transparent text-cream-dim hover:text-cream"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {view === "course" ? <CourseView /> : <div className="mx-auto max-w-3xl"><MyProjects /></div>}
+    </div>
+  );
+}
+
+function CourseView() {
   const [course, setCourse] = useState<Course | null>(null);
   const [failed, setFailed] = useState(false);
   const [progress, setProgress] = useState<Progress>(EMPTY);
@@ -267,6 +295,7 @@ function ProblemView({ problem: p, week, next, progress, patch, getRunner, onOpe
   const [result, setResult] = useState<CheckResult | null>(null);
   const [showNotes, setShowNotes] = useState(false);
   const [showSol, setShowSol] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -341,6 +370,9 @@ function ProblemView({ problem: p, week, next, progress, patch, getRunner, onOpe
                   {hints ? "Another hint" : "Give me a hint"}
                 </Link>
               )}
+              <Link onClick={() => setShowVideo((v) => !v)}>
+                {showVideo ? "Hide video" : `Watch it explained (${p.video.min} min)`}
+              </Link>
               <Link onClick={() => setShowNotes((v) => !v)}>{showNotes ? "Hide notes" : "Week's notes"}</Link>
               {canPeek ? (
                 <Link
@@ -359,6 +391,29 @@ function ProblemView({ problem: p, week, next, progress, patch, getRunner, onOpe
               </p>
             )}
           </div>
+          {showVideo && (
+            <div className="mt-3">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${p.video.id}`}
+                title={`${p.title}, explained by ${p.video.by}`}
+                allow="encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="aspect-video w-full rounded-lg border border-line"
+              />
+              <p className="mt-2 max-w-[60ch] font-sans text-[13.5px] leading-relaxed text-cream-dim">
+                By {p.video.by}. It gives away the answer, so try the problem first. {p.video.note}{" "}
+                <a
+                  href={`https://www.youtube.com/watch?v=${p.video.id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-cream underline decoration-line underline-offset-4 hover:text-amber"
+                >
+                  Open on YouTube
+                </a>
+              </p>
+            </div>
+          )}
           {showSol && canPeek && (
             <div className="mt-3 flex flex-col gap-3">
               <Code>{p.sol}</Code>
