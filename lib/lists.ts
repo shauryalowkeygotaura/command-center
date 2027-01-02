@@ -73,6 +73,7 @@ export function mergeChecklistSeed(
 //   P1 = this week, money or a live person waiting. P2 = unblocks automation
 //   or closes a real risk. P3 = parked or nice to have. RULE: every time a
 //   handoff is added, re-rank the WHOLE list, not just prepend the new one.
+// Retired 2027-01-02: h-summer-nontrivial (applied, confirmed 2026-12-30).
 // Retired 2026-12-26: h-portfolio-declutter (merged and live on master).
 // Retired 2026-12-24: h-tapline-key (it is tapline.sh; key tested OK, in Doppler portfolio/dev as TAPLINE_API_KEY, expires 30 Jan 2027).
 // Retired 2026-12-14 (later): h-vayuvani-bloss-email (sent), h-jobs-apply-3 (gig picks dropped; became h-prestige-track).
@@ -108,13 +109,6 @@ export function mergeChecklistSeed(
 //   (connected: 28 Nov sessions hot-reloaded nightcrew into live Studio).
 // Retired 2026-12-21: Roblox Studio sign-in (done, playtests run again).
 export const HANDOFF_SEED: ChecklistItem[] = [
-  {
-    id: "h-summer-nontrivial",
-    text: "P1 · APPLY to Non-Trivial (free online research program) before the FINAL deadline, Mon 4 Jan 2027. About 50 minutes",
-    done: false,
-    seeded: true,
-    note: "Why: free, best odds of the 2027 summer options, and you can do an AI/ML project or bring VayuVani. Plans for about 600 finalists and 200 fellows.\n1. Open https://www.non-trivial.org and click Apply.\n2. Part 1 (about 25 min): basic info and brainteasers.\n3. Part 2 (about 25 min): probability and game theory puzzles. No prep needed.\n4. Submit before midnight IST on 4 Jan: deadlines are end of day in YOUR time zone. (The 15 Dec priority deadline has passed; skip this if you already applied.)\n5. If you applied by 15 Dec, reply so and I retire this.\n6. If it asks for a session, pick Winter (25 Jan to 28 Feb) or Spring (1 Mar to 4 Apr). Pick the one that avoids your finals.\nReply `nontrivial = submitted`.",
-  },
   {
     id: "h-laptop-battery",
     text: "P1 · LAPTOP BATTERY is dying (46% health, losing ~1,000 mWh a day): it shuts off on unplug. Check for swelling today, then get it replaced",
@@ -158,6 +152,20 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     note: "2026-12-15 CORRECTION: yesterday's note said INAIO registration was open. It was not. Stage 1 was held 13 Dec 2026 (source: https://inaio.in). SSP now has its own handoff.\n1. INAIO: if you sat Stage 1, reply with how it went. Stage 2 is 7 Feb 2027, 2 to 5 PM, in person.\n2. If you did not: there are direct routes to Stage 2, e.g. INOI 2027 qualifiers and Bebras India top scorers (list on https://inaio.in). If none fits, email inaio@acmindia.org once and ask if any late route exists. Otherwise it is gone for this cycle.\n3. Rise (Rhodes Trust + Schmidt, ages 15-17 as of 1 July): open https://risefortheworld.org/ and check whether the 2027 cycle is open. No 2027 date found yet.\n4. Bloss email: SENT (14 Dec). If he hasn't replied by Sun 27 Dec, one follow-up in the same thread. Batra next: Tue 12 to Thu 14 Jan.\n5. Optional, mid-prestige: the Taskdesk draft in Gmail (open-source startup, paid). Send it only if you still want it: drag in Code/job-hunt/apps/2026-12-12/taskdesk/resume.pdf.\nFull list with sources: Code/job-hunt/PRESTIGE.md.\nReply `inaio = sat / missed`, `rise = open / not open`.",
   },
   {
+    id: "h-li-dm-pratyush",
+    text: "P1 · LINKEDIN DM 1 of 3: Pratyush Kumar (\"Building voice\"). Check he is the Sarvam co-founder, then send the message",
+    note: "Why: Sarvam is target 2 in your job plan, and this person is already a connection. The name is common, so check first.\n1. Open https://www.linkedin.com/in/pratyux/ and look for Sarvam under Experience.\n2. If it is not Sarvam, stop and reply `pratyush = wrong person`.\n3. If it is, click Message and check you have not already messaged him.\n4. Paste: \"Hi Pratyush, I'm a high schooler in Delhi building Hinglish phone agents on Pipecat. I'd like to test Sarvam's speech models on real code-switched calls and send your team what breaks. Who's the right person to share that with?\"\n5. Send it.\nReply `pratyush = sent` or `pratyush = <what he said>`.",
+    done: false,
+    seeded: true,
+  },
+  {
+    id: "h-li-dm-shehin",
+    text: "P1 · LINKEDIN DM 2 of 3: Shehin Shihab (Respan AI, YC W24). Offer to try Respan on your voice agents",
+    note: "Why: Respan helps AI teams catch production failures, and you have real voice-agent failures to show.\n1. Open https://www.linkedin.com/in/shehinshihab/ and click Message.\n2. Paste: \"Hey Shehin, I build Hinglish voice agents, and they fail in ways transcripts don't show: tone, pauses, language switching. I open-sourced a library for it called paralang. Does Respan handle voice yet? I'd happily try it and send you honest feedback.\"\n3. Add the paralang GitHub link on the last line, then send.\nReply `shehin = sent` or `shehin = <what they said>`.",
+    done: false,
+    seeded: true,
+  },
+  {
     id: "h-top3-pipecat-prs",
     text: "P1 · PIPECAT #7388 is CLAIMED and FIXED (branch on your fork, 3 new tests). Waiting for a maintainer OK on the issue, then open the PR",
     done: false,
@@ -191,6 +199,13 @@ export const HANDOFF_SEED: ChecklistItem[] = [
     done: false,
     seeded: true,
     note: "Why: ESPR and PAIR are free UK camps with travel scholarships. Yale can waive up to 100% of tuition but usually not the flight.\n1. Open https://pair.camp/apply. Applications open in December, the closing date is not posted yet. One form covers both: tick both.\n2. Write those answers yourself. They require you to declare any AI use.\n3. Yale: ask at home whether flight + US visa is possible. If no, skip it.\n4. If yes: apply at https://globalscholars.yale.edu/how-to-apply, pick the IST track, request the fee waiver, and complete the aid section. Aid cannot be requested later.\n5. Yale closes 6 Jan 2027, 11:59 PM ET (10:29 AM IST on 7 Jan).\nReply `yale = yes/no`, `espr = open <closing date>`.",
+  },
+  {
+    id: "h-li-dm-james",
+    text: "P2 · LINKEDIN DM 3 of 3: James Hush (Deepgram). Get the Hinglish benchmark done BEFORE 15 Jan, then message him",
+    note: "Why: he is your warmest lead, so open with a finished result. The message itself is already a LOCK IN card for 15 Jan.\n1. Reply `james = build benchmark` and I build the Hinglish test (Deepgram nova-3 vs Whisper).\n2. Read the result and check you can explain it yourself.\n3. On 15 Jan open https://www.linkedin.com/in/jameshush/ and follow the LOCK IN card. If the benchmark is not ready, move the message to February.\nReply `james = build benchmark`.",
+    done: false,
+    seeded: true,
   },
   {
     id: "h-search-console",

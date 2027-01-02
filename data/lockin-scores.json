@@ -379,12 +379,6 @@
    "why": "Low impact, just replies, no real audience",
    "hash": "5df6137ecd53"
   },
-  "handoff:h-summer-nontrivial": {
-   "score": 2,
-   "goal": "brand",
-   "why": "Potential future exposure, but minimal immediate impact",
-   "hash": "578b8bc4d1f1"
-  },
   "handoff:h-laptop-battery": {
    "score": 2,
    "goal": "systems",
@@ -438,6 +432,18 @@
    "goal": "systems",
    "why": "Enables game testing/publishing, gates future automation",
    "hash": "9903cc949245"
+  },
+  "handoff:h-li-dm-pratyush": {
+   "score": 6,
+   "goal": "t20",
+   "why": "Possible door into Sarvam, job-plan target 2",
+   "hash": "ddd5687b7920"
+  },
+  "handoff:h-li-dm-shehin": {
+   "score": 6,
+   "goal": "t20",
+   "why": "YC voice-agent contact, could lead to work or a referral",
+   "hash": "1626a25ecc40"
   }
  }
 }
